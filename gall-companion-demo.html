@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gall Companion — 低保真交互原型</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --surface:#f5f5f6;
+    --surface-2:#ececee;
+    --border:#dcdce0;
+    --border-strong:#c3c3ca;
+    --text:#1a1a1d;
+    --text-2:#5b5b63;
+    --text-3:#8b8b94;
+    --accent:#2e7d43;
+    --accent-dark:#245f34;
+    --accent-tint:#e7f2ea;
+    --warn-border:#1a1a1d;
+    --radius:12px;
+    --radius-sm:8px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    --nav-h:58px;
+    --sb-h:30px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font);
+    background:#e9e9ec;
+    color:var(--text);
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  #stage{display:flex;justify-content:center;align-items:stretch;min-height:100vh;}
+  #phone{
+    position:relative;
+    width:100%;
+    max-width:400px;
+    background:var(--bg);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 40px rgba(0,0,0,.12);
+  }
+  @media (min-width:480px){
+    #phone{min-height:min(860px,100vh);margin:12px auto;border-radius:28px;overflow:hidden;}
+    body{background:#dcdce0;}
+  }
+  #statusbar{
+    height:var(--sb-h);
+    flex:0 0 var(--sb-h);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 18px;
+    font-size:12px;color:var(--text-2);
+    border-bottom:1px solid var(--surface-2);
+    background:var(--bg);
+  }
+  #statusbar .sb-right{display:flex;align-items:center;gap:5px;}
+  .sb-dot{width:14px;height:9px;border:1px solid var(--text-3);border-radius:2px;position:relative;}
+  .sb-dot::after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:60%;background:var(--text-2);border-radius:1px;}
+  #screen{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding-bottom:12px;}
+  #screen.has-nav{padding-bottom:calc(var(--nav-h) + 14px);}
+  #screen.no-nav{padding-bottom:16px;}
+  .screen-inner{padding:14px 16px 8px;}
+  #bottomnav{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+    width:100%;max-width:400px;
+    height:var(--nav-h);
+    display:flex;
+    background:var(--bg);
+    border-top:1px solid var(--border);
+    padding-bottom:env(safe-area-inset-bottom,0);
+    z-index:40;
+  }
+  #bottomnav.hidden{display:none;}
+  .nav-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    color:var(--text-3);font-size:10.5px;cursor:pointer;border:none;background:none;
+    min-height:44px;
+  }
+  .nav-item.active{color:var(--accent);}
+  .nav-item .n-icon{display:flex;align-items:center;justify-content:center;}
+  .t-title{font-size:20px;font-weight:700;letter-spacing:-.2px;}
+  .t-sub{font-size:14px;color:var(--text-2);}
+  .t-caption{font-size:12px;color:var(--text-3);}
+  .t-num{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .muted{color:var(--text-3);}
+  .accent{color:var(--accent);}
+  .bold{font-weight:600;}
+  .mono{font-variant-numeric:tabular-nums;}
+  .row{display:flex;align-items:center;}
+  .col{display:flex;flex-direction:column;}
+  .grow{flex:1 1 auto;min-width:0;}
+  .gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}
+  .wrap{flex-wrap:wrap;}
+  .between{justify-content:space-between;}
+  .center{justify-content:center;}
+  .align-start{align-items:flex-start;}
+  .mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+  .mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}
+  .ph{padding-left:16px;padding-right:16px;}
+  .divider{height:1px;background:var(--border);margin:12px 0;}
+  .ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .appbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--surface-2);position:sticky;top:0;background:var(--bg);z-index:20;}
+  .appbar .ab-title{font-size:17px;font-weight:600;flex:1;text-align:center;}
+  .ab-side{min-width:44px;display:flex;align-items:center;}
+  .ab-side.right{justify-content:flex-end;}
+  .iconbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--text);border-radius:10px;cursor:pointer;}
+  .iconbtn:active{background:var(--surface-2);}
+  .textbtn{border:none;background:none;color:var(--accent);font-size:15px;font-weight:600;padding:10px 4px;cursor:pointer;min-height:44px;}
+  .textbtn.dark{color:var(--text-2);}
+  .textbtn:disabled{color:var(--text-3);cursor:default;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:11px;font-size:15px;font-weight:600;cursor:pointer;min-height:48px;padding:0 18px;font-family:inherit;}
+  .btn:active{opacity:.85;}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary.dark{background:var(--accent-dark);}
+  .btn-secondary{background:var(--bg);color:var(--text);border:1px solid var(--border-strong);}
+  .btn-ghost{background:var(--surface);color:var(--text);}
+  .btn-danger{background:var(--text);color:#fff;}
+  .btn-block{width:100%;}
+  .btn-sm{min-height:40px;font-size:14px;padding:0 14px;border-radius:9px;}
+  .btn-xs{min-height:32px;font-size:13px;padding:0 12px;border-radius:8px;}
+  .btn[disabled]{opacity:.4;cursor:default;}
+  .card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+  .card.pad-sm{padding:12px;}
+  .card.flat{background:var(--surface);border:1px solid transparent;}
+  .card.dashed{border-style:dashed;}
+  .card.tap{cursor:pointer;}
+  .card.tap:active{background:var(--surface);}
+  .list{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+  .list-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--surface-2);cursor:pointer;min-height:56px;}
+  .list-item:last-child{border-bottom:none;}
+  .list-item:active{background:var(--surface);}
+  .list-item .li-icon{width:34px;height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:9px;color:var(--text-2);}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--surface);color:var(--text-2);white-space:nowrap;}
+  .badge.accent{background:var(--accent-tint);color:var(--accent-dark);}
+  .badge.outline{background:var(--bg);border:1px solid var(--border-strong);color:var(--text-2);}
+  .badge.warn{background:var(--bg);border:1px dashed var(--text);color:var(--text);}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:8px 13px;border-radius:99px;border:1px solid var(--border-strong);background:var(--bg);color:var(--text-2);cursor:pointer;min-height:40px;}
+  .chip.active{background:var(--text);color:#fff;border-color:var(--text);}
+  .chip.green.active{background:var(--accent);border-color:var(--accent);}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:6px;}
+  .input{width:100%;min-height:48px;border:1px solid var(--border-strong);border-radius:10px;padding:0 13px;font-size:16px;font-family:inherit;background:var(--bg);color:var(--text);}
+  .input:focus{outline:none;border-color:var(--accent);}
+  textarea.input{min-height:88px;padding:11px 13px;resize:vertical;}
+  .seg{display:flex;background:var(--surface);border-radius:10px;padding:3px;gap:3px;}
+  .seg button{flex:1;border:none;background:none;min-height:40px;border-radius:8px;font-size:14px;font-weight:600;color:var(--text-2);cursor:pointer;font-family:inherit;}
+  .seg button.active{background:var(--bg);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08);}
+  .meter{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;}
+  .meter > span{display:block;height:100%;background:var(--accent);border-radius:99px;}
+  .meter.dark > span{background:var(--text);}
+  .nut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .nut-tile{background:var(--surface);border-radius:10px;padding:10px 8px;text-align:center;}
+  .nut-tile .v{font-size:16px;font-weight:700;}
+  .nut-tile .k{font-size:11px;color:var(--text-3);}
+  .ph-img{background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:13px;overflow:hidden;}
+  .steps{display:flex;flex-direction:column;gap:0;}
+  .step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;}
+  .step .dot{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .step.done .dot{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .step.now .dot{border-color:var(--accent);}
+  .step.now .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1s infinite;}
+  .step .st-title{font-size:14px;font-weight:600;}
+  .step .st-sub{font-size:12.5px;color:var(--text-3);}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  #modal-root{position:fixed;inset:0;z-index:60;display:none;}
+  #modal-root.open{display:block;}
+  .scrim{position:absolute;inset:0;background:rgba(20,20,24,.42);}
+  .sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:400px;background:var(--bg);border-radius:18px 18px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom,0));max-height:86vh;overflow-y:auto;animation:slideUp .22s ease;}
+  .sheet .handle{width:40px;height:4px;border-radius:99px;background:var(--border-strong);margin:6px auto 10px;}
+  .dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,320px);background:var(--bg);border-radius:16px;padding:20px;animation:fadeIn .18s ease;}
+  @keyframes slideUp{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .sheet-title{font-size:17px;font-weight:700;text-align:center;}
+  #toast-root{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(90%,360px);}
+  .toast{background:var(--text);color:#fff;font-size:14px;padding:11px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);animation:fadeIn .18s ease;max-width:100%;}
+  .toast.ok{background:var(--accent-dark);}
+  .ob{padding:24px 20px;min-height:calc(100vh - var(--sb-h));display:flex;flex-direction:column;}
+  .ob-hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;}
+  .ob-dots{display:flex;gap:6px;justify-content:center;}
+  .ob-dots span{width:7px;height:7px;border-radius:50%;background:var(--border-strong);}
+  .ob-dots span.active{background:var(--text);width:20px;border-radius:99px;}
+  .logo-mark{width:72px;height:72px;border-radius:20px;background:var(--accent-tint);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent);}
+  .empty{padding:36px 16px;text-align:center;color:var(--text-3);}
+  .empty .e-icon{color:var(--border-strong);margin-bottom:8px;}
+  .diff-row{border-left:3px solid var(--text);}
+  .pill-num{font-variant-numeric:tabular-nums;}
+  .legend{font-size:12px;color:var(--text-3);}
+  /* toggle switch */
+  .switch{position:relative;width:46px;height:28px;flex:0 0 46px;}
+  .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2;}
+  .switch .track{position:absolute;inset:0;background:var(--border-strong);border-radius:99px;transition:background .15s;}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2);}
+  .switch input:checked + .track{background:var(--accent);}
+  .switch input:checked + .track::after{transform:translateX(18px);}
+  /* scan platform visual */
+  .scan-pad{border:1px solid var(--border-strong);border-radius:16px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-3);padding:22px;}
+  .scan-pad .sp-weight{font-size:34px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;}
+  .trend-bar{display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px;}
+  .trend-bar .tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .trend-bar .tb .bar{width:100%;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px;}
+  .kbd-hint{font-size:12px;color:var(--text-3);text-align:center;padding:8px 16px;}
+</style>
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen"></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   Gall Companion — 低保真交互原型 (single-file, no build)
+   验证：信息架构 / 核心流程 / 页面层级 / 交互逻辑
+   ============================================================ */
+
+/*===ICONS===*/
+const ICONS = {
+  back:'<path d="M15 18l-6-6 6-6"/>',
+  chevR:'<path d="M9 18l6-6-6-6"/>',
+  chevD:'<path d="M6 9l6 6 6-6"/>',
+  close:'<path d="M18 6L6 18M6 6l12 12"/>',
+  check:'<path d="M20 6L9 17l-5-5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/>',
+  diary:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>',
+  scan:'<path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><path d="M7 12h10"/>',
+  community:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/>',
+  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0116 0"/>',
+  scale:'<path d="M12 4v3M6 21h12M12 7l-6 4M12 7l6 4"/><path d="M6 11l-3.2 6.4A3.5 3.5 0 006 22M18 11l3.2 6.4A3.5 3.5 0 0118 22"/>',
+  camera:'<path d="M4 8h3l2-2h6l2 2h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/>',
+  wifi:'<path d="M5 12.5a10 10 0 0114 0M8 15.5a6 6 0 018 0M11 18.5a1.8 1.8 0 012 0"/>',
+  filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+  heart:'<path d="M12 20s-7-4.6-9.2-9A5.2 5.2 0 0112 6.6 5.2 5.2 0 0121.2 11C19 15.4 12 20 12 20z"/>',
+  comment:'<path d="M21 12a8 8 0 01-8 8 8.5 8.5 0 01-3-.5L4 21l1.5-4A8 8 0 1121 12z"/>',
+  bell:'<path d="M6 9a6 6 0 0112 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 19a2 2 0 004 0"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/>',
+  alert:'<path d="M12 3l10 18H2z"/><path d="M12 9v5M12 17h.01"/>',
+  refresh:'<path d="M21 12a9 9 0 11-2.6-6.3"/><path d="M21 3v6h-6"/>',
+  bowl:'<path d="M4 12h16a8 8 0 01-16 0z"/><path d="M12 4v2M8 4c0 1 .5 2 1.5 2M16 4c0 1-.5 2-1.5 2"/>',
+  flame:'<path d="M12 3c1 3 5 5 5 9a5 5 0 01-10 0c0-2 1-3.5 2-5 .5 1 1 1.5 1 1.5C10 6 11 4 12 3z"/>',
+  leaf:'<path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z"/><path d="M4 20c4-6 8-10 12-12"/>',
+  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/>',
+  more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+  arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  minus:'<path d="M5 12h14"/>',
+  spoon:'<path d="M7 3c0 3-1 4-1 7 0 2 1 3 3 3v8M14 3c2 1.5 3 3 3 6 0 3-1.5 5-4 5-1.5 0-2.5-1-3-2"/>',
+  swap:'<path d="M7 4v13M7 17l-3-3M17 20V7M17 7l3 3"/>',
+  doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+  dot:'<circle cx="12" cy="12" r="4"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6-5.4-2.9L6.6 19.7l1.1-6L3.2 9.4l6.1-.8z"/>'
+};
+function icon(name,size){
+  size = size || 22;
+  const p = ICONS[name] || ICONS.dot;
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+}
+
+/* ---------- 1. Food database (per 100g) ---------- */
+const FOOD_DB = {
+  '鸡胸肉':{kcal:165,fat:3.6,protein:31,carbs:0,fiber:0,cat:'肉类'},
+  '猪里脊':{kcal:143,fat:6.2,protein:20,carbs:0,fiber:0,cat:'肉类'},
+  '牛里脊':{kcal:125,fat:4.2,protein:20,carbs:0,fiber:0,cat:'肉类'},
+  '鸡蛋':{kcal:144,fat:9.5,protein:13,carbs:1.1,fiber:0,cat:'蛋类'},
+  '北豆腐':{kcal:82,fat:4.8,protein:8.1,carbs:2,fiber:0.4,cat:'豆制品'},
+  '西兰花':{kcal:34,fat:0.4,protein:2.8,carbs:6.6,fiber:2.6,cat:'蔬菜'},
+  '胡萝卜':{kcal:41,fat:0.2,protein:0.9,carbs:9.6,fiber:2.8,cat:'蔬菜'},
+  '番茄':{kcal:18,fat:0.2,protein:0.9,carbs:3.9,fiber:1.2,cat:'蔬菜'},
+  '菠菜':{kcal:23,fat:0.4,protein:2.9,carbs:3.6,fiber:2.2,cat:'蔬菜'},
+  '青椒':{kcal:22,fat:0.2,protein:1,carbs:5.4,fiber:1.4,cat:'蔬菜'},
+  '洋葱':{kcal:40,fat:0.1,protein:1.1,carbs:9.3,fiber:1.7,cat:'蔬菜'},
+  '土豆':{kcal:77,fat:0.1,protein:2,carbs:17,fiber:2.2,cat:'根茎'},
+  '香菇':{kcal:26,fat:0.3,protein:2.2,carbs:5.2,fiber:2.5,cat:'菌菇'},
+  '大米':{kcal:346,fat:0.7,protein:7.4,carbs:77,fiber:0.8,cat:'主食'},
+  '燕麦':{kcal:389,fat:6.9,protein:16.9,carbs:66,fiber:10.6,cat:'主食'},
+  '玉米':{kcal:96,fat:1.2,protein:3.4,carbs:21,fiber:2.4,cat:'主食'},
+  '香蕉':{kcal:89,fat:0.3,protein:1.1,carbs:22.8,fiber:2.6,cat:'水果'},
+  '苹果':{kcal:52,fat:0.2,protein:0.3,carbs:13.8,fiber:2.4,cat:'水果'},
+  '橄榄油':{kcal:884,fat:100,protein:0,carbs:0,fiber:0,cat:'油脂'},
+  '生抽':{kcal:63,fat:0,protein:8.9,carbs:6.5,fiber:0,cat:'调味'},
+  '盐':{kcal:0,fat:0,protein:0,carbs:0,fiber:0,cat:'调味'},
+  '白糖':{kcal:400,fat:0,protein:0,carbs:100,fiber:0,cat:'调味'},
+  '香醋':{kcal:31,fat:0,protein:0.3,carbs:1,fiber:0,cat:'调味'},
+  '大蒜':{kcal:149,fat:0.5,protein:6.4,carbs:33,fiber:2.1,cat:'香辛'},
+  '姜':{kcal:46,fat:0.7,protein:1.3,carbs:10,fiber:2,cat:'香辛'}
+};
+const FOOD_KEYS = Object.keys(FOOD_DB);
+const SEASONING_KEYS = ['盐','生抽','白糖','香醋','橄榄油','大蒜','姜'];
+
+/* ---------- 2. Helpers ---------- */
+const uid = () => 'id' + Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-3);
+const r1 = n => Math.round(n*10)/10;
+const r0 = n => Math.round(n);
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function nowTime(){ const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function zeroNut(){ return {kcal:0,fat:0,protein:0,carbs:0,fiber:0}; }
+function calcNutrition(items){
+  const t = zeroNut();
+  (items||[]).forEach(it=>{
+    const f = FOOD_DB[it.name];
+    if(!f) return;
+    const k = (it.grams||0)/100;
+    t.kcal += f.kcal*k; t.fat += f.fat*k; t.protein += f.protein*k; t.carbs += f.carbs*k; t.fiber += f.fiber*k;
+  });
+  return {kcal:r0(t.kcal), fat:r1(t.fat), protein:r1(t.protein), carbs:r1(t.carbs), fiber:r1(t.fiber)};
+}
+function addNut(a,b){ return {kcal:a.kcal+b.kcal, fat:r1(a.fat+b.fat), protein:r1(a.protein+b.protein), carbs:r1(a.carbs+b.carbs), fiber:r1(a.fiber+b.fiber)}; }
+function scaleNut(n, p){ return {kcal:r0(n.kcal*p), fat:r1(n.fat*p), protein:r1(n.protein*p), carbs:r1(n.carbs*p), fiber:r1(n.fiber*p)}; }
+function recipeItems(r){ return [].concat((r.ingredients||[]).map(i=>({name:i.name,grams:i.grams})), (r.seasonings||[]).map(s=>({name:s.name,grams:s.grams}))); }
+function recipeTotal(r){ return calcNutrition(recipeItems(r)); }
+function recipePerServing(r){ const t=recipeTotal(r); const s=Math.max(1,r.servings||1); return {kcal:r0(t.kcal/s),fat:r1(t.fat/s),protein:r1(t.protein/s),carbs:r1(t.carbs/s),fiber:r1(t.fiber/s)}; }
+function foodTip(name){
+  const f=FOOD_DB[name]; if(!f) return '该食材营养信息来自食品数据库，仅供参考。';
+  if(f.fat>=20) return '该食材脂肪含量较高，建议控制用量并注意总脂肪摄入。';
+  if(f.fat>=8) return '该食材脂肪含量中等，注意当日总脂肪摄入。';
+  if(f.protein>=15) return '该食材蛋白质含量较高，是优质蛋白来源。';
+  if(f.fiber>=2) return '该食材膳食纤维较丰富，有助于日常膳食均衡。';
+  return '该食材可作为日常均衡饮食的一部分。';
+}
+function nutTip(){ return '营养提示仅供参考，不构成医疗诊断或治疗建议。'; }
+const MEALS = [ {id:'breakfast',label:'早餐'}, {id:'lunch',label:'午餐'}, {id:'dinner',label:'晚餐'}, {id:'snack',label:'加餐'} ];
+const mealLabel = id => (MEALS.find(m=>m.id===id)||{}).label || '未分类';
+const PORTIONS = [ {v:0.25,label:'1/4'}, {v:0.5,label:'1/2'}, {v:0.75,label:'3/4'}, {v:1,label:'全部'} ];
+const METHODS = ['蒸','煮','炖','炒','煎','炸','烤','凉拌'];
+const SCAN_STATES = [
+  {id:'waiting',label:'等待食材放置',sub:'将食材放到秤盘上'},
+  {id:'detected',label:'检测到重量',sub:'已感应到食材'},
+  {id:'stabilized',label:'重量稳定',sub:'正在稳定读数'},
+  {id:'capturing',label:'自动拍摄',sub:'拍摄食材照片'},
+  {id:'uploading',label:'上传中',sub:'上传图片与重量'},
+  {id:'processing',label:'AI 识别中',sub:'匹配食品数据库'},
+  {id:'result',label:'结果已就绪',sub:'请确认识别结果'}
+];
+
+/* ---------- 3. Seed data ---------- */
+const SEED_RECIPES = [
+  { id:'r1', name:'番茄炒蛋', img:'tomato-egg', category:'家常菜', method:'炒', servings:2, tags:['低脂','快手'],
+    ingredients:[{name:'番茄',grams:300},{name:'鸡蛋',grams:100},{name:'橄榄油',grams:10}],
+    seasonings:[{name:'盐',grams:2}],
+    steps:['番茄切块，鸡蛋打散备用','热锅少油，倒入蛋液炒至凝固盛出','下番茄翻炒出汁，加入鸡蛋与盐翻匀'],
+    intro:'酸甜开胃的家常菜，油脂可控。' },
+  { id:'r2', name:'西兰花炒鸡胸', img:'broccoli-chicken', category:'高蛋白', method:'炒', servings:2, tags:['高蛋白','低脂'],
+    ingredients:[{name:'鸡胸肉',grams:200},{name:'西兰花',grams:250},{name:'大蒜',grams:5},{name:'橄榄油',grams:8}],
+    seasonings:[{name:'盐',grams:2},{name:'生抽',grams:5}],
+    steps:['鸡胸肉切丁，用少许生抽抓匀','西兰花焯水后沥干','热锅少油爆香蒜末，下鸡胸炒至变色，加入西兰花与盐炒匀'],
+    intro:'高蛋白低脂，适合日常健康饮食。' },
+  { id:'r3', name:'菠菜豆腐汤', img:'spinach-tofu', category:'清淡', method:'煮', servings:2, tags:['清淡','低脂'],
+    ingredients:[{name:'菠菜',grams:200},{name:'北豆腐',grams:150}],
+    seasonings:[{name:'盐',grams:2}],
+    steps:['豆腐切块，菠菜洗净','锅中加水烧开，下豆腐煮 3 分钟','加入菠菜与盐，煮至菠菜变软即可'],
+    intro:'清淡易消化，油盐可控。' },
+  { id:'r4', name:'香菇鸡胸炖菜', img:'mushroom-chicken', category:'高蛋白', method:'炖', servings:2, tags:['高蛋白','炖菜'],
+    ingredients:[{name:'鸡胸肉',grams:200},{name:'香菇',grams:50},{name:'胡萝卜',grams:100},{name:'洋葱',grams:50}],
+    seasonings:[{name:'生抽',grams:10},{name:'盐',grams:2}],
+    steps:['鸡胸肉切块，香菇泡发，胡萝卜洋葱切块','锅中少油炒香洋葱，加入鸡胸翻炒','加入香菇、胡萝卜与调味料，加水炖 15 分钟'],
+    intro:'炖煮少油，食材丰富。' }
+];
+const SEED_ARTICLES = [
+  { id:'a1', title:'胆囊健康人群的饮食原则', author:'李医生 · 注册营养师', role:'营养师', type:'科普', tags:['胆囊','科普'], likes:128, comments:12, fav:true,
+    body:'胆囊健康人群通常建议控制脂肪摄入、保持规律进餐、增加膳食纤维。具体建议请结合个人情况，并咨询医生或营养师。本文为一般性健康科普，不构成医疗建议。' },
+  { id:'a2', title:'术后第一周饮食怎么安排', author:'王医生 · 消化内科', role:'医生', type:'科普', tags:['术后','科普'], likes:89, comments:8, fav:false,
+    body:'术后饮食应由清淡流质、半流质逐步过渡到软食，避免油腻和产气食物。每个人的恢复情况不同，请遵医嘱。' },
+  { id:'a3', title:'我的低脂饮食一个月记录', author:'@小鹿', role:'用户', type:'经验', tags:['经验','低脂'], likes:56, comments:15, fav:true,
+    body:'坚持记录每一餐之后，我才发现自己每天摄入的油脂主要来自炒菜用油。改用少油做法后，体重和身体感受都有改善。' },
+  { id:'a4', title:'看懂营养成分表的三步', author:'李医生 · 注册营养师', role:'营养师', type:'科普', tags:['科普','标签'], likes:203, comments:21, fav:0,
+    body:'一看每份克重，二看能量与脂肪，三看营养素参考值百分比。关注每 100g 而不是每份，避免被包装误导。' },
+  { id:'a5', title:'低脂高蛋白家常菜推荐', author:'@阿哲', role:'用户', type:'经验', tags:['经验','菜谱'], likes:77, comments:9, fav:true,
+    body:'鸡胸、豆腐、鱼虾都是不错的低脂蛋白来源。搭配大量蔬菜，用蒸煮炖代替煎炸，能明显降低油脂。' },
+  { id:'a6', title:'橄榄油和动物油怎么选', author:'王医生 · 消化内科', role:'医生', type:'科普', tags:['科普','油脂'], likes:64, comments:6, fav:false,
+    body:'不饱和脂肪酸比例更高的植物油通常更合适，但无论哪种油，总量控制才是关键。' }
+];
+const SAMPLE_FOODS = [ {name:'番茄',grams:180}, {name:'鸡蛋',grams:50}, {name:'西兰花',grams:150}, {name:'鸡胸肉',grams:120}, {name:'胡萝卜',grams:80}, {name:'北豆腐',grams:100}, {name:'菠菜',grams:60}, {name:'橄榄油',grams:10}, {name:'香菇',grams:40}, {name:'洋葱',grams:50} ];
+const SEED_COMMENTS = [
+  {author:'@小鹿', text:'很实用的提醒，收藏了。'},
+  {author:'@阿哲', text:'控制总脂肪确实比纠结种类更关键。'}
+];
+
+/* ---------- 4. Persistent state ---------- */
+const LS_KEY = 'gall-companion-demo-v2';
+const store = {
+  get(){ try{ const s = localStorage.getItem(LS_KEY); return s?JSON.parse(s):null; }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem(LS_KEY, JSON.stringify(v)); }catch(e){} },
+  clear(){ try{ localStorage.removeItem(LS_KEY); }catch(e){} }
+};
+function seedState(){
+  return {
+    onboardingDone:false,
+    onboardStep:0,
+    communityTab:'推荐',
+    recipeFilter:{ category:'全部', method:'全部', sort:'推荐', q:'' },
+    user:{ name:'陈晓', email:'demo@gall.app', avatarInit:'晓' },
+    healthProfile:{ condition:'胆囊健康关注', heightCm:168, weightKg:60, sex:'女', goal:'控制脂肪摄入', allergies:['花生'], avoid:['油炸','肥肉'] },
+    goals:{ kcal:1800, fat:45, protein:70, carbs:220, fiber:25 },
+    recipes: SEED_RECIPES.map(r=>({...r, ingredients:r.ingredients.map(i=>({...i})), seasonings:r.seasonings.map(s=>({...s})), steps:(r.steps||[]).slice()})),
+    customRecipes:[],
+    cookingSessions:[],
+    dishes:[],
+    consumptions:[],
+    device:{ name:'Gall Scale 01', model:'GS-100', connected:true, online:true, battery:78, wifi:'Home-WiFi' },
+    reminders:{ mealEnabled:true, afterMeal:'30 分钟后' },
+    favorites:{ recipes:[], articles:[] },
+    articles: SEED_ARTICLES.map(a=>({...a}))
+  };
+}
+function normalize(s){
+  const d = seedState();
+  if(s.communityTab==null) s.communityTab='推荐';
+  if(!s.recipeFilter) s.recipeFilter={ category:'全部', method:'全部', sort:'推荐', q:'' };
+  if(!s.favorites) s.favorites={recipes:[],articles:[]};
+  if(!s.device) s.device=d.device;
+  if(!s.reminders) s.reminders=d.reminders;
+  return s;
+}
+let state = store.get() ? normalize(store.get()) : seedState();
+let view = null;      // {name, params}
+let stack = [];       // back history
+let modal = null;     // {type, params, query, grams}
+let scan = null;      // runtime scan session
+let scanTimer = null;
+let recipeDraft = null;
+let consumeDraft = {};
+let lastRenderKey = null;
+
+/* ---------- 5. Persistence ---------- */
+function save(){ store.set(state); }
+
+/* ---------- 6. Router ---------- */
+const TAB_NAMES = ['home','diary','scan','community','profile'];
+function isTab(name){ return TAB_NAMES.includes(name); }
+function goTab(name, params){
+  view = {name, params: params||{}};
+  stack = [];
+  modal = null;
+  render();
+}
+function push(name, params){
+  if(view) stack.push(view);
+  view = {name, params: params||{}};
+  modal = null;
+  render();
+}
+function replace(name, params){
+  view = {name, params: params||{}};
+  render();
+}
+function back(){
+  if(modal){ modal=null; render(); return; }
+  if(stack.length){ view = stack.pop(); render(); }
+  else if(isTab(view.name)){ /* already at root */ }
+  else { goTab('home'); }
+}
+function openModal(type, params){
+  modal = {type, params: params||{}, query:'', grams: params&&params.grams!=null?params.grams:''};
+  render();
+}
+function closeModal(){ modal = null; render(); }
+
+/* ---------- 7. Toast ---------- */
+function toast(msg, kind){
+  const root = document.getElementById('toast-root');
+  const el = document.createElement('div');
+  el.className = 'toast ' + (kind||'');
+  el.textContent = msg;
+  root.appendChild(el);
+  setTimeout(()=>{ if(el.parentNode) el.parentNode.removeChild(el); }, 2600);
+}
+
+/* ---------- 8. Data helpers ---------- */
+function allRecipes(){ return state.recipes.concat(state.customRecipes); }
+function getRecipe(id){ return allRecipes().find(r=>r.id===id); }
+function getSession(id){ return state.cookingSessions.find(s=>s.id===id); }
+function getDish(id){ return state.dishes.find(d=>d.id===id); }
+function getConsumption(id){ return state.consumptions.find(c=>c.id===id); }
+function sessionMode(s){ return s && s.isFree ? 'free' : 'linked'; }
+function sessionNutrition(s){
+  const items = (s.actualIngredients||[]).map(i=>({name:i.name,grams:i.grams}))
+    .concat((s.seasonings||[]).map(x=>({name:x.name,grams:x.grams})));
+  return calcNutrition(items);
+}
+function dishNutrition(d){
+  const items = (d.ingredients||[]).map(i=>({name:i.name,grams:i.grams}))
+    .concat((d.seasonings||[]).map(x=>({name:x.name,grams:x.grams})));
+  return calcNutrition(items);
+}
+function pendingDishes(){ return state.dishes.filter(d=>!d.confirmed); }
+function todayConsumptions(){ const t=todayStr(); return state.consumptions.filter(c=>c.date===t); }
+function confirmedToday(){ return todayConsumptions().reduce((a,c)=>addNut(a,c.nutrition), zeroNut()); }
+function pendingToday(){ return pendingDishes().reduce((a,d)=>addNut(a,d.nutrition), zeroNut()); }
+function goalLeft(){
+  const c=confirmedToday(); const g=state.goals;
+  return { kcal:g.kcal-c.kcal, fat:r1(g.fat-c.fat), protein:r1(g.protein-c.protein), carbs:r1(g.carbs-c.carbs), fiber:r1(g.fiber-c.fiber) };
+}
+function pct(cur,goal){ return goal>0 ? Math.max(0,Math.min(100, Math.round(cur/goal*100))) : 0; }
+
+/* ---------- 9. Actions ---------- */
+function startCookingSession(recipeId){
+  const r = getRecipe(recipeId);
+  if(!r) return;
+  const s = {
+    id: uid(), name: r.name, recipeId: r.id,
+    plannedIngredients: r.ingredients.map(i=>({name:i.name, grams:i.grams})),
+    plannedMethod: r.method, plannedServings: r.servings||1,
+    actualMethod:null, actualIngredients:[], seasonings:[],
+    status:'planned', createdAt: nowTime(), mealTypeHint:'dinner', isFree:false
+  };
+  state.cookingSessions.unshift(s);
+  save();
+  toast('已创建烹饪任务：'+s.name,'ok');
+  push('cooking-plan', {sessionId:s.id});
+}
+function startFreeScan(){
+  const s = {
+    id: uid(), name:'自由扫描', recipeId:null,
+    plannedIngredients:[], plannedMethod:null, plannedServings:1,
+    actualMethod:null, actualIngredients:[], seasonings:[],
+    status:'prepping', createdAt: nowTime(), mealTypeHint:null, isFree:true
+  };
+  state.cookingSessions.unshift(s);
+  save();
+  push('device-connection', {sessionId:s.id, mode:'free'});
+}
+function startLinkedScan(sessionId){
+  const s = getSession(sessionId);
+  if(s){ s.status = s.status==='planned' ? 'prepping' : s.status; save(); }
+  push('device-connection', {sessionId, mode:'linked'});
+}
+function beginScan(sessionId, mode){
+  clearScanTimer();
+  scan = { sessionId, mode, status:'waiting', weight:null, measurement:null };
+  push('active-scan', {sessionId, mode});
+}
+function clearScanTimer(){ if(scanTimer){ clearInterval(scanTimer); scanTimer=null; } }
+function simulatePlacement(name, grams){
+  if(!scan) return;
+  clearScanTimer();
+  scan.status='detected'; scan.weight=grams;
+  render();
+  const seq=['stabilized','capturing','uploading','processing'];
+  let i=0;
+  scanTimer = setInterval(()=>{
+    if(i<seq.length){ scan.status=seq[i++]; render(); }
+    else {
+      clearScanTimer();
+      scan.status='result';
+      const m = { id:uid(), foodName:name, weight:grams, unit:'g',
+        nutrition: calcNutrition([{name:name,grams:grams}]), imageLabel:name, sessionId:scan.sessionId, ts:nowTime(), status:'result' };
+      scan.measurement = m;
+      render();
+      setTimeout(()=>{
+        if(scan && scan.measurement && scan.measurement.id===m.id){
+          push('recognition-result', {sessionId:scan.sessionId, mode:scan.mode, measurementId:m.id});
+        }
+      }, 550);
+    }
+  }, 430);
+}
+function getMeasurement(id){ return scan && scan.measurement && scan.measurement.id===id ? scan.measurement : null; }
+function confirmMeasurement(measurementId){
+  const m = getMeasurement(measurementId);
+  if(!m) return;
+  if(m.status==='confirmed'){ toast('该食材已保存','ok'); replace('ingredient-list',{sessionId:m.sessionId}); return; }
+  const s = getSession(m.sessionId);
+  if(!s) return;
+  const planned = (s.plannedIngredients||[]).find(p=>p.name===m.foodName);
+  const existing = s.actualIngredients.find(a=>a.name===m.foodName);
+  if(existing){
+    existing.grams = r0(existing.grams + m.weight);
+    existing.nutrition = calcNutrition([{name:existing.name,grams:existing.grams}]);
+    if(!existing.measurementIds) existing.measurementIds=[];
+    existing.measurementIds.push(m.id);
+    existing.isExtra = existing.isExtra || !planned;
+  } else {
+    s.actualIngredients.push({ name:m.foodName, grams:m.weight, nutrition:m.nutrition, isExtra: !planned, measurementIds:[m.id] });
+  }
+  m.status='confirmed';
+  save();
+  toast('已保存：'+m.foodName+' '+m.weight+'g','ok');
+  replace('ingredient-list', {sessionId:s.id});
+}
+function updateMeasurementFood(measurementId, newName, newGrams){
+  const m = getMeasurement(measurementId);
+  if(!m) return;
+  m.foodName = newName;
+  if(newGrams!=null){ m.weight = newGrams; }
+  m.nutrition = calcNutrition([{name:newName,grams:m.weight}]);
+}
+function reRecognition(){
+  if(scan){ scan.status='waiting'; scan.weight=null; scan.measurement=null; }
+  back();
+}
+function removeIngredient(sessionId, name){
+  const s=getSession(sessionId); if(!s) return;
+  s.actualIngredients = s.actualIngredients.filter(a=>a.name!==name);
+  save(); render();
+}
+function addManualIngredient(sessionId, name, grams){
+  const s=getSession(sessionId); if(!s) return;
+  const planned = (s.plannedIngredients||[]).find(p=>p.name===name);
+  const ex = s.actualIngredients.find(a=>a.name===name);
+  if(ex){ ex.grams = r0(ex.grams+grams); ex.nutrition = calcNutrition([{name:name,grams:ex.grams}]); }
+  else { s.actualIngredients.push({name:name, grams:grams, nutrition:calcNutrition([{name,grams}]), isExtra:!planned, measurementIds:[]}); }
+  save();
+  toast('已添加：'+name+' '+grams+'g','ok');
+}
+function addPlanIngredient(sessionId, name, grams){
+  const s=getSession(sessionId); if(!s) return;
+  if(!s.plannedIngredients.find(i=>i.name===name)) s.plannedIngredients.push({name, grams});
+  save();
+}
+function removePlanIngredient(sessionId, name){
+  const s=getSession(sessionId); if(!s) return;
+  s.plannedIngredients = s.plannedIngredients.filter(i=>i.name!==name);
+  save();
+}
+function recordSeasoning(sessionId, name, grams, method){
+  const s=getSession(sessionId); if(!s) return;
+  const ex = s.seasonings.find(x=>x.name===name);
+  if(ex){ ex.grams = r1(ex.grams + grams); }
+  else { s.seasonings.push({name:name, grams:grams, method:method}); }
+  save();
+}
+function removeSeasoning(sessionId, name){
+  const s=getSession(sessionId); if(!s) return;
+  s.seasonings = s.seasonings.filter(x=>x.name!==name);
+  save(); render();
+}
+function completePreparation(sessionId){
+  const s=getSession(sessionId); if(!s) return;
+  s.actualMethod = s.actualMethod || s.plannedMethod || '未指定';
+  s.status = 'prepared';
+  if(consumeDraft.prepMeal) s.mealTypeHint = consumeDraft.prepMeal;
+  const dish = {
+    id: uid(), sessionId:s.id, name:s.name, mealTypeHint:s.mealTypeHint||'dinner',
+    servings: consumeDraft.prepServings || s.plannedServings||1,
+    ingredients: s.actualIngredients.map(a=>({name:a.name,grams:a.grams})),
+    seasonings: (s.seasonings||[]).map(x=>({name:x.name,grams:x.grams,method:x.method})),
+    actualMethod: s.actualMethod,
+    nutrition: sessionNutrition(s),
+    confirmed:false, createdAt: nowTime(), date: todayStr()
+  };
+  state.dishes.unshift(dish);
+  save();
+  consumeDraft = {};
+  toast('备菜完成，已生成菜品记录（待确认摄入）','ok');
+  goTab('home');
+}
+function confirmConsumption(dishId, mealType, portion){
+  const d = state.dishes.find(x=>x.id===dishId);
+  if(!d) return;
+  const nut = scaleNut(d.nutrition, portion);
+  state.consumptions.unshift({ id:uid(), dishId:d.id, mealType, portion, nutrition:nut, date:todayStr(), time:nowTime(), dishName:d.name });
+  d.confirmed = true; d.mealType = mealType; d.portion = portion;
+  save();
+}
+function saveCustomRecipe(recipe){
+  recipe.id = recipe.id || uid();
+  const idx = state.customRecipes.findIndex(r=>r.id===recipe.id);
+  if(idx>=0) state.customRecipes[idx]=recipe; else state.customRecipes.unshift(recipe);
+  save();
+}
+function removeCustomRecipe(id){
+  state.customRecipes = state.customRecipes.filter(r=>r.id!==id);
+  save();
+}
+function toggleFavRecipe(id){ const f=state.favorites.recipes; const i=f.indexOf(id); if(i>=0)f.splice(i,1); else f.push(id); save(); render(); }
+function toggleFavArticle(id){ const f=state.favorites.articles; const i=f.indexOf(id); if(i>=0)f.splice(i,1); else f.push(id); save(); render(); }
+function deleteSession(id){ state.cookingSessions = state.cookingSessions.filter(s=>s.id!==id); save(); }
+function finishOnboarding(){ state.onboardingDone=true; state.onboardStep=0; save(); goTab('home'); }
+
+/* ---------- Recipe draft (create/edit recipe) ---------- */
+function initRecipeDraft(recipeId){
+  if(recipeId){
+    const r = getRecipe(recipeId);
+    recipeDraft = { id:r.id, name:r.name, ingredients:r.ingredients.map(i=>({...i})), seasonings:r.seasonings.map(s=>({...s})), method:r.method, steps:(r.steps||[]).slice(), servings:r.servings||1, isCustom: !!state.customRecipes.find(x=>x.id===r.id) };
+  } else {
+    recipeDraft = { id:null, name:'', ingredients:[], seasonings:[], method:'炒', steps:[], servings:2, isCustom:true };
+  }
+}
+function addDraftIngredient(name, grams){ recipeDraft.ingredients.push({name, grams}); }
+function addDraftSeasoning(name, grams){ recipeDraft.seasonings.push({name, grams}); }
+function removeDraftIngredient(name){ recipeDraft.ingredients = recipeDraft.ingredients.filter(i=>i.name!==name); }
+function removeDraftSeasoning(name){ recipeDraft.seasonings = recipeDraft.seasonings.filter(s=>s.name!==name); }
+function setDraftMethod(m){ recipeDraft.method=m; render(); }
+function saveDraftRecipe(){
+  const d=recipeDraft;
+  if(!d.name.trim()){ toast('请填写菜谱名称','err'); return; }
+  if(!d.ingredients.length){ toast('请添加至少一种食材','err'); return; }
+  const rec = { id:d.id||uid(), name:d.name.trim(), img:'custom', category:'自定义', method:d.method, servings:Math.max(1,d.servings||1), tags:['自定义'],
+    ingredients:d.ingredients.map(i=>({name:i.name,grams:i.grams})), seasonings:d.seasonings.map(s=>({name:s.name,grams:s.grams})),
+    steps:d.steps.map(s=>String(s).trim()).filter(Boolean), intro:'自定义菜谱' };
+  saveCustomRecipe(rec);
+  const rid = rec.id;
+  recipeDraft = null;
+  toast('已保存菜谱','ok');
+  push('recipe-detail',{recipeId:rid});
+}
+function manualAddFood(name, grams){
+  const s = { id:uid(), name:'手动添加', recipeId:null, plannedIngredients:[], plannedMethod:null, plannedServings:1,
+    actualMethod:null, actualIngredients:[{name:name, grams:grams, nutrition:calcNutrition([{name,grams}]), isExtra:false, measurementIds:[]}],
+    seasonings:[], status:'prepping', createdAt:nowTime(), mealTypeHint:null, isFree:true };
+  state.cookingSessions.unshift(s);
+  save();
+  toast('已添加：'+name+' '+grams+'g','ok');
+  push('ingredient-list',{sessionId:s.id});
+}
+
+/*===CORE_END===*/
+
+
+/* ---------- Shared UI ---------- */
+function appbar(title, opts){
+  opts = opts||{};
+  const left = opts.noBack ? '<div class="ab-side"></div>' : '<div class="ab-side"><button class="iconbtn" onclick="back()" aria-label="返回">'+icon('back')+'</button></div>';
+  const right = opts.right ? '<div class="ab-side right">'+opts.right+'</div>' : '<div class="ab-side right"></div>';
+  return '<div class="appbar">'+left+'<div class="ab-title ellipsis">'+esc(title)+'</div>'+right+'</div>';
+}
+function nutGrid(n){
+  const cells = [ ['kcal',n.kcal,'能量'], ['g',n.fat,'脂肪'], ['g',n.protein,'蛋白质'], ['g',n.carbs,'碳水'], ['g',n.fiber,'膳食纤维'] ];
+  return '<div class="nut-grid">'+cells.map(c=>'<div class="nut-tile"><div class="v">'+c[1]+'</div><div class="k">'+c[2]+' '+c[0]+'</div></div>').join('')+'</div>';
+}
+function meter(pct, dark){ return '<div class="meter '+(dark?'dark':'')+'"><span style="width:'+pct+'%"></span></div>'; }
+function phImg(label, h){ return '<div class="ph-img" style="height:'+(h||120)+'px">'+icon('camera',26)+'<span style="margin-left:6px">'+esc(label||'图片占位')+'</span></div>'; }
+function recipeCard(r){
+  const ps = recipePerServing(r);
+  return '<div class="card tap" onclick="push(\'recipe-detail\',{recipeId:\''+r.id+'\'})">'+
+    '<div class="row gap12 align-start">'+
+      '<div class="ph-img" style="width:72px;height:72px;flex:0 0 72px">'+icon('bowl',22)+'</div>'+
+      '<div class="grow">'+
+        '<div class="row between"><div class="bold" style="font-size:16px">'+esc(r.name)+'</div></div>'+
+        '<div class="row gap6 wrap mt4">'+ (r.tags||[]).map(t=>'<span class="badge">'+esc(t)+'</span>').join('') + '<span class="badge outline">'+esc(r.method)+'</span></div>'+
+        '<div class="row gap12 mt8 t-caption"><span>'+ps.kcal+' kcal/份</span><span>·</span><span>'+r.servings+' 人份</span></div>'+
+      '</div>'+
+    '</div></div>';
+}
+function recipeListItem(r){
+  const ps = recipePerServing(r);
+  return '<div class="list-item" onclick="push(\'recipe-detail\',{recipeId:\''+r.id+'\'})">'+
+    '<div class="ph-img" style="width:46px;height:46px;flex:0 0 46px;border-radius:9px">'+icon('bowl',20)+'</div>'+
+    '<div class="grow"><div class="bold" style="font-size:15px">'+esc(r.name)+'</div><div class="t-caption">'+ps.kcal+' kcal/份 · '+esc(r.method)+' · '+r.servings+' 人份</div></div>'+
+    '<span class="muted">'+icon('chevR',18)+'</span></div>';
+}
+function switchEl(checked, onchange){
+  return '<label class="switch"><input type="checkbox" '+(checked?'checked':'')+' onchange="'+onchange+'"><span class="track"></span></label>';
+}
+
+/* ============================================================
+   RENDER DISPATCHER
+   ============================================================ */
+function render(){
+  let html = '';
+  if(!state.onboardingDone){
+    html = renderOnboarding();
+  } else {
+    const p = view ? view.params : {};
+    switch(view ? view.name : 'home'){
+      case 'home': html = renderHome(p); break;
+      case 'diary': html = renderDiary(p); break;
+      case 'scan': html = renderScanHome(p); break;
+      case 'community': html = renderCommunity(p); break;
+      case 'profile': html = renderProfile(p); break;
+      case 'recipe-library': html = renderRecipeLibrary(p); break;
+      case 'recipe-detail': html = renderRecipeDetail(p); break;
+      case 'create-recipe': html = renderCreateRecipe(p); break;
+      case 'cooking-plan': html = renderCookingPlan(p); break;
+      case 'device-connection': html = renderDeviceConnection(p); break;
+      case 'active-scan': html = renderActiveScan(p); break;
+      case 'recognition-result': html = renderRecognitionResult(p); break;
+      case 'ingredient-list': html = renderIngredientList(p); break;
+      case 'seasoning-mode': html = renderSeasoningMode(p); break;
+      case 'preparation-summary': html = renderPreparationSummary(p); break;
+      case 'meal-detail': html = renderMealDetail(p); break;
+      case 'nutrition-report': html = renderNutritionReport(p); break;
+      case 'consumption-confirm': html = renderConsumptionConfirm(p); break;
+      case 'content-detail': html = renderContentDetail(p); break;
+      case 'create-post': html = renderCreatePost(p); break;
+      case 'health-profile': html = renderHealthProfile(p); break;
+      case 'dietary-preferences': html = renderDietaryPreferences(p); break;
+      case 'nutrition-goals': html = renderNutritionGoals(p); break;
+      case 'device-management': html = renderDeviceManagement(p); break;
+      case 'reminder-settings': html = renderReminderSettings(p); break;
+      case 'favorites': html = renderFavorites(p); break;
+      case 'privacy-permissions': html = renderPrivacyPermissions(p); break;
+      case 'settings': html = renderSettings(p); break;
+      case 'help-about': html = renderHelpAbout(p); break;
+      default: html = renderHome({}); break;
+    }
+  }
+  const screen = document.getElementById('screen');
+  screen.innerHTML = html;
+  const showNav = state.onboardingDone && isTab(view ? view.name : 'home');
+  screen.classList.toggle('has-nav', showNav);
+  screen.classList.toggle('no-nav', !showNav);
+  const nav = document.getElementById('bottomnav');
+  if(showNav){
+    nav.classList.remove('hidden');
+    nav.innerHTML = renderNav();
+  } else {
+    nav.classList.add('hidden');
+    nav.innerHTML = '';
+  }
+  const key = (view ? view.name : 'home') + '|' + JSON.stringify(view ? view.params : null);
+  if(key !== lastRenderKey){ screen.scrollTop = 0; lastRenderKey = key; }
+  renderModal();
+}
+function renderNav(){
+  const tabs = [
+    ['home','首页','home'], ['diary','日记','diary'], ['scan','扫描','scan'], ['community','社区','community'], ['profile','我的','profile']
+  ];
+  return tabs.map(t=>{
+    const active = (view.name===t[0]) ? 'active' : '';
+    return '<button class="nav-item '+active+'" onclick="goTab(\''+t[0]+'\')" aria-label="'+t[1]+'"><span class="n-icon">'+icon(t[2],22)+'</span>'+t[1]+'</button>';
+  }).join('');
+}
+
+/* ============================================================
+   ONBOARDING
+   ============================================================ */
+function onboardingSteps(){
+  return [
+    {k:'welcome', title:'Gall Companion', sub:'AI 驱动的饮食营养管理', img:'scale', body:'面向胆结石及胆囊健康关注人群，让每一餐都吃得明白。'},
+    {k:'product', title:'了解产品', sub:'从计划到摄入的完整闭环', img:'bowl', body:'菜谱规划 → 食材称量 → 烹饪 → 餐后确认 → 饮食管理，帮助你建立可持续的饮食习惯。'},
+    {k:'scale', title:'智能营养秤', sub:'自动称重、拍摄与识别', img:'scale', body:'把食材放到秤上，自动检测重量、拍照并上传云端识别，减少手动记录负担。'},
+    {k:'workflow', title:'核心流程', sub:'备菜 ≠ 摄入', img:'leaf', body:'智能秤记录备菜食材，餐后你再确认实际食用的比例，App 只统计你确认的摄入量。'},
+    {k:'privacy', title:'隐私与健康数据', sub:'你的数据由你掌控', img:'info', body:'食物记录和健康数据仅用于营养计算与反馈，不会用于医疗诊断，也不会在未授权时共享。'},
+    {k:'register', title:'注册 / 登录', sub:'开始使用', img:'profile', body:''}
+  ];
+}
+function renderOnboarding(){
+  const steps = onboardingSteps();
+  const i = Math.min(Math.max(0, state.onboardStep||0), steps.length-1);
+  const st = steps[i];
+  const isLast = i===steps.length-1;
+  const hero = '<div class="logo-mark">'+icon(st.img,36)+'</div>'+
+    '<div class="t-title" style="font-size:24px">'+esc(st.title)+'</div>'+
+    '<div class="t-sub">'+esc(st.sub)+'</div>'+
+    (st.body ? '<div class="t-caption" style="font-size:14px;line-height:1.7;max-width:280px">'+esc(st.body)+'</div>' : '');
+  let inner = '';
+  if(st.k==='register'){
+    inner = '<div class="ob">'+
+      '<div class="ob-hero">'+hero+
+        '<div class="card" style="width:100%;text-align:left;margin-top:6px">'+
+          '<div class="field"><label>手机号 / 邮箱</label><input class="input" placeholder="demo@gall.app"></div>'+
+          '<div class="field"><label>昵称</label><input class="input" value="陈晓"></div>'+
+          '<div class="t-caption" style="line-height:1.6">演示环境不会真实注册。点击「进入 App」即代表已阅读并同意隐私说明。</div>'+
+        '</div>'+
+      '</div>'+
+      '<button class="btn btn-primary btn-block" onclick="finishOnboarding()">进入 App</button>'+
+      '<div class="t-caption mt8" style="text-align:center">演示环境 · 不会真实注册</div>'+
+    '</div>';
+  } else {
+    inner = '<div class="ob">'+
+      '<div class="ob-hero">'+hero+'</div>'+
+      '<div class="ob-dots mb16">'+steps.map((_,k)=>'<span class="'+(k===i?'active':'')+'"></span>').join('')+'</div>'+
+      '<button class="btn btn-primary btn-block" onclick="onboardNext()">'+(isLast?'下一步':'下一步')+'</button>'+
+      '<button class="textbtn dark" style="margin-top:4px;width:100%" onclick="finishOnboarding()">跳过引导</button>'+
+    '</div>';
+  }
+  return inner;
+}
+function onboardNext(){
+  const steps = onboardingSteps();
+  const i = state.onboardStep||0;
+  if(i < steps.length-1){ state.onboardStep = i+1; save(); render(); }
+  else { finishOnboarding(); }
+}
+
+/* ============================================================
+   TAB: HOME
+   ============================================================ */
+function renderHome(p){
+  const c = confirmedToday(); const pn = pendingToday(); const gl = goalLeft();
+  const kcalPct = pct(c.kcal, state.goals.kcal);
+  const sessions = state.cookingSessions.filter(s=>s.status!=='prepared');
+  const pend = pendingDishes();
+  const recs = state.consumptions.slice(0,3);
+  return appbar('首页',{noBack:true}) + '<div class="screen-inner">'+
+    '<div class="row between align-start">'+
+      '<div><div class="t-title">早上好，'+esc(state.user.name)+'</div><div class="t-sub mt4">'+todayStr()+' · 保持记录，吃得明白</div></div>'+
+      '<button class="iconbtn" style="background:var(--surface)" onclick="goTab(\'profile\')" aria-label="我的">'+icon('profile',22)+'</button>'+
+    '</div>'+
+
+    '<div class="card mt16">'+
+      '<div class="row between"><div class="bold">今日能量</div><div class="t-caption">已确认</div></div>'+
+      '<div class="row align-end gap8 mt8"><span class="t-num">'+c.kcal+'</span><span class="t-sub mb4">/ '+state.goals.kcal+' kcal</span></div>'+
+      meter(kcalPct)+
+      '<div class="t-caption mt4">剩余 '+Math.max(0,gl.kcal)+' kcal'+(pn.kcal>0?' · 待确认 '+pn.kcal+' kcal':'')+'</div>'+
+      '<div class="divider"></div>'+
+      '<div class="row gap8" style="justify-content:space-between">'+
+        [['脂肪',c.fat,state.goals.fat],['蛋白质',c.protein,state.goals.protein],['碳水',c.carbs,state.goals.carbs],['纤维',c.fiber,state.goals.fiber]].map(m=>(
+          '<div class="col" style="flex:1"><div class="t-caption">'+m[0]+'</div><div class="bold" style="font-size:14px">'+m[1]+'<span class="muted" style="font-weight:400">/'+m[2]+'g</span></div></div>'
+        )).join('')+
+      '</div>'+
+    '</div>'+
+
+    '<div class="row gap8 mt16">'+
+      '<button class="btn btn-primary grow" onclick="goTab(\'scan\')">'+icon('scan',20)+' 快速扫描</button>'+
+      '<button class="btn btn-secondary" onclick="push(\'recipe-library\')">'+icon('bowl',20)+' 菜谱</button>'+
+    '</div>'+
+
+    (pend.length ? '<div class="card dashed mt12 tap" onclick="enterConsumptionConfirm()">'+
+      '<div class="row between"><div class="row gap8"><span class="badge warn">待确认</span><span class="bold">'+pend.length+' 道菜待确认摄入</span></div>'+icon('chevR',18)+'</div>'+
+      '<div class="t-caption mt4">确认实际食用比例后才会计入今日营养</div></div>' : '' )+
+
+    '<div class="mt16 mb8"><div class="row between"><span class="bold">今日烹饪计划</span><button class="textbtn" style="min-height:32px" onclick="push(\'recipe-library\')">去选菜谱</button></div></div>'+
+    (sessions.length ? sessions.map(s=>{
+      const st = s.status==='prepping' ? '<span class="badge accent">备菜中</span>' : '<span class="badge">已计划</span>';
+      return '<div class="card tap mt8" onclick="push(\'cooking-plan\',{sessionId:\''+s.id+'\'})">'+
+        '<div class="row between"><div class="row gap8"><div class="li-icon" style="width:34px;height:34px;background:var(--accent-tint);color:var(--accent)">'+icon('bowl',18)+'</div><span class="bold">'+esc(s.name)+'</span></div>'+st+'</div>'+
+        '<div class="row gap8 mt8 t-caption"><span>计划 '+s.plannedIngredients.length+' 种食材</span><span>·</span><span>已称量 '+s.actualIngredients.length+'</span></div>'+
+      '</div>';
+    }).join('') : '<div class="card flat empty" style="padding:20px"><div>还没有烹饪计划</div><button class="btn btn-secondary btn-sm mt12" onclick="push(\'recipe-library\')">浏览菜谱</button></div>')+
+
+    '<div class="mt16 mb8"><span class="bold">最近饮食</span></div>'+
+    (recs.length ? recs.map(c=>'<div class="card flat pad-sm mt8" onclick="push(\'meal-detail\',{type:\'consumption\',id:\''+c.id+'\'})"><div class="row between"><div class="row gap8"><span class="badge outline">'+mealLabel(c.mealType)+'</span><span class="bold">'+esc(c.dishName)+'</span></div><span class="t-caption">'+Math.round(c.portion*100)+'%</span></div><div class="t-caption mt4">'+c.nutrition.kcal+' kcal · '+c.time+'</div></div>').join('')
+      : '<div class="card flat empty" style="padding:18px"><div class="t-caption">还没有已确认的饮食记录</div></div>')+
+
+    '<div class="mt16 mb8"><div class="row between"><span class="bold">推荐菜谱</span><button class="textbtn" style="min-height:32px" onclick="push(\'recipe-library\')">全部</button></div></div>'+
+    state.recipes.slice(0,2).map(recipeCard).join('')+
+
+    '<div class="mt16 mb8"><span class="bold">健康内容推荐</span></div>'+
+    state.articles.slice(0,2).map(a=>'<div class="card tap mt8" onclick="push(\'content-detail\',{articleId:\''+a.id+'\'})"><div class="row gap8"><span class="badge accent">'+esc(a.type)+'</span><span class="t-caption">'+esc(a.author)+'</span></div><div class="bold mt4">'+esc(a.title)+'</div></div>').join('')+
+  '</div>';
+}
+
+/* ============================================================
+   TAB: DIARY
+   ============================================================ */
+function renderDiary(p){
+  const c = confirmedToday(); const pn = pendingToday();
+  const pend = pendingDishes();
+  const meals = ['breakfast','lunch','dinner','snack'];
+  return appbar('日记',{noBack:true, right:'<button class="iconbtn" onclick="push(\'nutrition-report\')" aria-label="营养报告">'+icon('doc')+'</button>'}) + '<div class="screen-inner">'+
+    '<div class="card">'+
+      '<div class="row between"><div class="bold">今日营养</div><button class="textbtn" style="min-height:32px" onclick="push(\'nutrition-report\')">查看报告</button></div>'+
+      '<div class="row gap12 mt8" style="justify-content:space-between">'+
+        '<div class="col" style="flex:1"><div class="t-num">'+c.kcal+'</div><div class="t-caption">已确认 kcal</div></div>'+
+        '<div class="col" style="flex:1"><div class="t-num">'+pn.kcal+'</div><div class="t-caption">待确认 kcal</div></div>'+
+        '<div class="col" style="flex:1"><div class="t-num">'+state.goals.kcal+'</div><div class="t-caption">目标 kcal</div></div>'+
+      '</div>'+
+    '</div>'+
+
+    (pend.length ? '<div class="card dashed mt12 tap" onclick="enterConsumptionConfirm()">'+
+      '<div class="row between"><div class="row gap8"><span class="badge warn">待确认</span><span class="bold">'+pend.length+' 道菜待确认摄入</span></div>'+icon('chevR',18)+'</div>'+
+      '<div class="t-caption mt4">备菜完成 ≠ 实际摄入，请按实际食用比例确认</div></div>' : '')+
+
+    meals.map(m=>{
+      const list = todayConsumptions().filter(x=>x.mealType===m);
+      const label = mealLabel(m);
+      return '<div class="mt16 mb8"><div class="row between"><span class="bold">'+label+'</span>'+(list.length?'<span class="t-caption">'+list.reduce((a,x)=>a+x.nutrition.kcal,0)+' kcal</span>':'')+'</div></div>'+
+        (list.length ? list.map(x=>'<div class="card tap mt8" onclick="push(\'meal-detail\',{type:\'consumption\',id:\''+x.id+'\'})">'+
+          '<div class="row between"><span class="bold">'+esc(x.dishName)+'</span><span class="t-caption">'+Math.round(x.portion*100)+'%</span></div>'+
+          '<div class="row gap8 mt4 t-caption"><span>'+x.nutrition.kcal+' kcal</span><span>·</span><span>脂肪 '+x.nutrition.fat+'g</span><span>·</span><span>'+x.time+'</span></div></div>').join('')
+        : '<div class="card flat" style="padding:12px;border-style:dashed"><div class="t-caption">暂无'+label+'记录 · 可在扫描后归入此餐次</div></div>');
+    }).join('')+
+  '</div>';
+}
+
+/* ============================================================
+   TAB: SCAN (mode selection)
+   ============================================================ */
+function renderScanHome(p){
+  const sessions = state.cookingSessions.filter(s=>s.status==='planned'||s.status==='prepping');
+  const d = state.device;
+  return appbar('扫描',{noBack:true}) + '<div class="screen-inner">'+
+    '<div class="row gap8">'+
+      '<span class="badge '+(d.connected?'accent':'outline')+'">'+icon('scale',14)+' '+esc(d.name)+'</span>'+
+      '<span class="badge '+(d.online?'accent':'outline')+'">'+(d.online?'在线':'离线')+'</span>'+
+      '<span class="badge outline">电量 '+d.battery+'%</span>'+
+    '</div>'+
+
+    '<div class="mt16 mb8"><span class="bold">选择扫描方式</span></div>'+
+
+    '<div class="card">'+
+      '<div class="row gap10 align-start">'+
+        '<div class="li-icon" style="width:40px;height:40px;background:var(--accent-tint);color:var(--accent)">'+icon('bowl',20)+'</div>'+
+        '<div class="grow"><div class="bold">关联菜谱扫描</div><div class="t-caption mt2">将称量结果关联到已有烹饪任务，自动对比计划与实际</div></div>'+
+      '</div>'+
+      (sessions.length ? sessions.map(s=>'<div class="card flat tap mt8" onclick="startLinkedScan(\''+s.id+'\')">'+
+        '<div class="row between"><span class="bold" style="font-size:14px">'+esc(s.name)+'</span><span class="badge">'+s.actualIngredients.length+' 已称量</span></div>'+
+        '<div class="row gap6 mt4 t-caption"><span>计划 '+s.plannedIngredients.length+' 种</span><span>·</span><span>'+esc(s.plannedMethod||'未指定')+'</span></div></div>').join('')
+      : '<div class="card flat" style="border-style:dashed;padding:14px;margin-top:8px"><div class="t-caption">暂无进行中的烹饪任务</div><button class="btn btn-secondary btn-sm mt8" onclick="push(\'recipe-library\')">去创建烹饪任务</button></div>')+
+    '</div>'+
+
+    '<div class="card tap mt12" onclick="startFreeScan()">'+
+      '<div class="row gap10 align-start">'+
+        '<div class="li-icon" style="width:40px;height:40px;background:var(--surface);color:var(--text-2)">'+icon('scan',20)+'</div>'+
+        '<div class="grow"><div class="bold">自由扫描</div><div class="t-caption mt2">无需菜谱，直接称量食材，之后可归入菜品或餐次</div></div>'+icon('chevR',18)+
+      '</div></div>'+
+
+    '<button class="btn btn-ghost btn-block mt12" onclick="openModal(\'food-search\',{action:\'manual-add\'})">'+icon('search',18)+' 手动搜索并添加食物</button>'+
+
+    '<div class="card flat mt16"><div class="row gap8"><span class="t-caption">'+(d.online?'设备在线，可直接开始称量':'设备离线，请检查连接')+'</span></div></div>'+
+  '</div>';
+}
+
+/* ============================================================
+   TAB: COMMUNITY
+   ============================================================ */
+function renderCommunity(p){
+  const tab = state.communityTab || '推荐';
+  const list = tab==='推荐' ? state.articles : state.articles.filter(a=>a.role!=='用户');
+  return appbar('社区',{noBack:true, right:'<button class="iconbtn" onclick="push(\'create-post\')" aria-label="发布">'+icon('plus')+'</button>'}) + '<div class="screen-inner">'+
+    '<div class="seg"><button class="'+(tab==='推荐'?'active':'')+'" onclick="setCommunityTab(\'推荐\')">推荐</button><button class="'+(tab==='关注'?'active':'')+'" onclick="setCommunityTab(\'关注\')">关注</button></div>'+
+    '<div class="mt12">'+list.map(a=>{
+      const fav = state.favorites.articles.includes(a.id);
+      return '<div class="card tap mt8" onclick="push(\'content-detail\',{articleId:\''+a.id+'\'})">'+
+        '<div class="row gap8"><span class="badge accent">'+esc(a.type)+'</span><span class="badge outline">'+esc(a.role)+'</span><span class="grow"></span><button class="iconbtn" style="width:34px;height:34px" onclick="event.stopPropagation();toggleFavArticle(\''+a.id+'\')" aria-label="收藏">'+icon('heart',18)+'</button></div>'+
+        '<div class="bold mt4" style="font-size:15px">'+esc(a.title)+'</div>'+
+        '<div class="t-caption mt4 ellipsis">'+esc(a.body.slice(0,60))+'…</div>'+
+        '<div class="row gap12 mt8 t-caption"><span>'+esc(a.author)+'</span><span class="grow"></span><span>'+icon('heart',13)+' '+a.likes+'</span><span>'+icon('comment',13)+' '+a.comments+'</span></div>'+
+      '</div>';
+    }).join('')+'</div>'+
+  '</div>';
+}
+function setCommunityTab(t){ state.communityTab=t; save(); render(); }
+
+/* ============================================================
+   TAB: PROFILE
+   ============================================================ */
+function renderProfile(p){
+  const items = [
+    ['health-profile','健康档案', 'profile'],
+    ['dietary-preferences','饮食偏好', 'leaf'],
+    ['nutrition-goals','营养目标', 'flame'],
+    ['device-management','设备管理', 'scale'],
+    ['reminder-settings','提醒设置', 'bell'],
+    ['favorites','我的收藏', 'heart'],
+    ['privacy-permissions','隐私与授权', 'info'],
+    ['settings','设置', 'doc'],
+    ['help-about','帮助与关于', 'info']
+  ];
+  return appbar('我的',{noBack:true}) + '<div class="screen-inner">'+
+    '<div class="card"><div class="row gap12">'+
+      '<div class="ph-img" style="width:56px;height:56px;border-radius:50%;flex:0 0 56px;font-size:20px">'+esc(state.user.avatarInit||'晓')+'</div>'+
+      '<div class="grow"><div class="t-title" style="font-size:18px">'+esc(state.user.name)+'</div><div class="t-caption mt2">'+esc(state.healthProfile.condition)+'</div></div>'+
+    '</div></div>'+
+    '<div class="list mt16">'+items.map(it=>'<div class="list-item" onclick="push(\''+it[0]+'\')">'+
+      '<div class="li-icon">'+icon(it[2],18)+'</div><div class="grow" style="font-weight:500">'+it[1]+'</div>'+icon('chevR',18)+'</div>').join('')+'</div>'+
+    '<div class="t-caption mt16" style="text-align:center">Gall Companion · 低保真原型 v2.0</div>'+
+  '</div>';
+}
+
+/* ============================================================
+   RECIPE LIBRARY
+   ============================================================ */
+function renderRecipeLibrary(p){
+  const f = state.recipeFilter;
+  let list = allRecipes();
+  if(f.q){ list = list.filter(r=>r.name.includes(f.q) || (r.tags||[]).some(t=>t.includes(f.q))); }
+  if(f.category && f.category!=='全部') list = list.filter(r=>r.category===f.category);
+  if(f.method && f.method!=='全部') list = list.filter(r=>r.method===f.method);
+  if(f.sort==='低热量') list = list.slice().sort((a,b)=>recipePerServing(a).kcal-recipePerServing(b).kcal);
+  if(f.sort==='高蛋白') list = list.slice().sort((a,b)=>recipePerServing(b).protein-recipePerServing(a).protein);
+  const cats = ['全部','家常菜','高蛋白','清淡','自定义'];
+  return appbar('菜谱库',{right:'<button class="iconbtn" onclick="openModal(\'filter-sort\',{})" aria-label="筛选">'+icon('filter')+'</button>'}) + '<div class="screen-inner">'+
+    '<div class="row" style="position:relative;align-items:center">'+
+      '<span style="position:absolute;left:12px;color:var(--text-3);pointer-events:none;display:flex">'+icon('search',18)+'</span>'+
+      '<input id="rl-search" class="input grow" style="padding-left:40px" placeholder="搜索菜谱" value="'+esc(f.q)+'" oninput="setRecipeQuery(this.value)">'+
+    '</div>'+
+    '<div class="row gap8 mt12 wrap">'+
+      cats.map(c=>'<button class="chip '+(f.category===c?'active':'')+'" onclick="setRecipeCat(\''+c+'\')">'+c+'</button>').join('')+
+    '</div>'+
+    '<div class="t-caption mt12 mb4">'+list.length+' 个菜谱</div>'+
+    (list.length ? list.map(recipeListItem).join('') : '<div class="empty"><div class="e-icon">'+icon('bowl',30)+'</div>没有匹配的菜谱</div>')+
+    '<button class="btn btn-secondary btn-block mt16" onclick="initRecipeDraft(null);push(\'create-recipe\')">'+icon('plus',18)+' 创建自定义菜谱</button>'+
+  '</div>';
+}
+function setRecipeQuery(v){
+  state.recipeFilter.q=v; render();
+  const inp = document.getElementById('rl-search');
+  if(inp){ inp.focus(); try{ inp.setSelectionRange(inp.value.length, inp.value.length); }catch(e){} }
+}
+function setRecipeCat(c){ state.recipeFilter.category=c; save(); render(); }
+
+/* ============================================================
+   RECIPE DETAIL
+   ============================================================ */
+function renderRecipeDetail(p){
+  const r = getRecipe(p.recipeId);
+  if(!r) return appbar('菜谱')+'<div class="empty">未找到菜谱</div>';
+  const tot = recipeTotal(r); const ps = recipePerServing(r);
+  const isCustom = !!state.customRecipes.find(x=>x.id===r.id);
+  const fav = state.favorites.recipes.includes(r.id);
+  return appbar('菜谱详情',{right:
+    '<button class="iconbtn" onclick="toggleFavRecipe(\''+r.id+'\')" aria-label="收藏">'+icon('heart',22)+'</button>'}) + '<div class="screen-inner">'+
+    phImg(r.name,160)+
+    '<div class="row between align-start mt12">'+
+      '<div class="grow"><div class="t-title">'+esc(r.name)+'</div><div class="t-caption mt4">'+esc(r.intro||'')+'</div></div>'+
+    '</div>'+
+    '<div class="row gap6 wrap mt8">'+(r.tags||[]).map(t=>'<span class="badge">'+esc(t)+'</span>').join('')+'<span class="badge outline">'+esc(r.method)+'</span><span class="badge outline">'+r.servings+' 人份</span></div>'+
+
+    '<div class="mt16 mb8"><span class="bold">营养估算</span><span class="t-caption ml" style="margin-left:6px">每份 / 整道菜</span></div>'+
+    '<div class="card flat"><div class="t-caption mb8">每份：'+ps.kcal+' kcal · 脂肪 '+ps.fat+'g · 蛋白质 '+ps.protein+'g · 碳水 '+ps.carbs+'g</div><div class="t-caption">整道菜：'+tot.kcal+' kcal · 脂肪 '+tot.fat+'g · 蛋白质 '+tot.protein+'g · 碳水 '+tot.carbs+'g</div></div>'+
+    '<div class="t-caption mt4">'+nutTip()+'</div>'+
+
+    '<div class="mt16 mb8"><span class="bold">食材清单</span></div>'+
+    '<div class="list">'+(r.ingredients||[]).map(i=>'<div class="list-item" style="cursor:default"><div class="grow">'+esc(i.name)+'</div><span class="mono">'+i.grams+' g</span></div>').join('')+'</div>'+
+
+    '<div class="mt16 mb8"><span class="bold">调味料</span></div>'+
+    (r.seasonings&&r.seasonings.length ? '<div class="list">'+r.seasonings.map(s=>'<div class="list-item" style="cursor:default"><div class="grow">'+esc(s.name)+'</div><span class="mono">'+s.grams+' g</span></div>').join('')+'</div>' : '<div class="card flat t-caption">无</div>')+
+
+    '<div class="mt16 mb8"><span class="bold">烹饪方式</span></div>'+
+    '<div class="row gap8 wrap"><span class="chip active">'+esc(r.method)+'</span></div>'+
+
+    (r.steps&&r.steps.length ? '<div class="mt16 mb8"><span class="bold">烹饪步骤</span></div><div class="list">'+r.steps.map((s,i)=>'<div class="list-item" style="cursor:default"><div class="li-icon">'+icon('dot',10)+'</div><div class="grow">'+esc(s)+'</div></div>').join('')+'</div>' : '')+
+
+    '<div class="mt20" style="display:flex;gap:8px">'+
+      (isCustom ? '<button class="btn btn-secondary" style="flex:1" onclick="initRecipeDraft(\''+r.id+'\');push(\'create-recipe\',{recipeId:\''+r.id+'\'})">编辑</button>' : '')+
+      '<button class="btn btn-primary" style="flex:'+(isCustom?'2':'1')+'" onclick="startCookingSession(\''+r.id+'\')">加入烹饪计划</button>'+
+    '</div>'+
+    (isCustom ? '<button class="textbtn dark mt8" style="width:100%" onclick="openModal(\'confirm\',{title:\'删除菜谱\',msg:\'确定删除自定义菜谱「'+esc(r.name)+'」吗？\',action:\'delete-recipe\',recipeId:\''+r.id+'\'})">删除菜谱</button>' : '')+
+  '</div>';
+}
+
+/* ============================================================
+   CREATE RECIPE
+   ============================================================ */
+function renderCreateRecipe(p){
+  if(!recipeDraft) initRecipeDraft(p.recipeId || null);
+  const d = recipeDraft;
+  return appbar(d.id?'编辑菜谱':'创建菜谱') + '<div class="screen-inner">'+
+    '<div class="field"><label>菜谱名称</label><input class="input" value="'+esc(d.name)+'" oninput="recipeDraft.name=this.value" placeholder="例如：清蒸鲈鱼"></div>'+
+
+    '<div class="row between mb8"><span class="bold">食材</span><button class="textbtn" style="min-height:32px" onclick="openModal(\'food-search\',{action:\'recipe-ingredient\',grams:100})">+ 添加</button></div>'+
+    (d.ingredients.length ? '<div class="list">'+d.ingredients.map(i=>'<div class="list-item" style="cursor:default"><div class="grow">'+esc(i.name)+'</div><input class="input" style="width:80px;min-height:36px;height:36px;text-align:right" type="number" value="'+i.grams+'" oninput="updateDraftIngredientGrams(\''+i.name+'\',this.value)"><span class="t-caption">g</span><button class="iconbtn" style="width:34px;height:34px" onclick="removeDraftIngredient(\''+i.name+'\')" aria-label="删除">'+icon('trash',16)+'</button></div>').join('')+'</div>' : '<div class="card flat t-caption" style="border-style:dashed">尚未添加食材</div>')+
+
+    '<div class="row between mt16 mb8"><span class="bold">调味料</span><button class="textbtn" style="min-height:32px" onclick="openModal(\'food-search\',{action:\'recipe-seasoning\',grams:5})">+ 添加</button></div>'+
+    (d.seasonings.length ? '<div class="list">'+d.seasonings.map(s=>'<div class="list-item" style="cursor:default"><div class="grow">'+esc(s.name)+'</div><input class="input" style="width:80px;min-height:36px;height:36px;text-align:right" type="number" value="'+s.grams+'" oninput="updateDraftSeasoningGrams(\''+s.name+'\',this.value)"><span class="t-caption">g</span><button class="iconbtn" style="width:34px;height:34px" onclick="removeDraftSeasoning(\''+s.name+'\')" aria-label="删除">'+icon('trash',16)+'</button></div>').join('')+'</div>' : '<div class="card flat t-caption" style="border-style:dashed">尚未添加调味料</div>')+
+
+    '<div class="mt16 mb8"><span class="bold">烹饪方式</span></div>'+
+    '<div class="row gap8 wrap">'+METHODS.map(m=>'<button class="chip '+(d.method===m?'active':'')+'" onclick="setDraftMethod(\''+m+'\')">'+m+'</button>').join('')+'</div>'+
+
+    '<div class="row between mt16 mb8"><span class="bold">烹饪步骤</span><button class="textbtn" style="min-height:32px" onclick="addDraftStep()">+ 添加步骤</button></div>'+
+    (d.steps.length ? '<div class="list">'+d.steps.map((s,i)=>'<div class="list-item" style="cursor:default"><div class="t-caption" style="width:22px">'+(i+1)+'</div><input class="input grow" value="'+esc(s)+'" oninput="recipeDraft.steps['+i+']=this.value"><button class="iconbtn" style="width:34px;height:34px" onclick="removeDraftStep('+i+')" aria-label="删除">'+icon('trash',16)+'</button></div>').join('')+'</div>' : '<div class="card flat t-caption" style="border-style:dashed">可选，暂未添加步骤</div>')+
+
+    '<div class="field mt16"><label>预计份数</label><div class="row gap8"><button class="iconbtn" style="background:var(--surface)" onclick="stepDraftServings(-1)">'+icon('minus',18)+'</button><input class="input" style="width:70px;text-align:center" type="number" value="'+d.servings+'" oninput="recipeDraft.servings=parseInt(this.value||0)"><button class="iconbtn" style="background:var(--surface)" onclick="stepDraftServings(1)">'+icon('plus',18)+'</button><span class="t-caption">份</span></div></div>'+
+
+    '<div class="mt8" style="display:flex;gap:8px">'+
+      '<button class="btn btn-secondary" style="flex:1" onclick="recipeDraft=null;back()">取消</button>'+
+      '<button class="btn btn-primary" style="flex:2" onclick="saveDraftRecipe()">保存菜谱</button>'+
+    '</div>'+
+  '</div>';
+}
+function updateDraftIngredientGrams(name,v){ const it=recipeDraft.ingredients.find(i=>i.name===name); if(it) it.grams=parseFloat(v)||0; }
+function updateDraftSeasoningGrams(name,v){ const it=recipeDraft.seasonings.find(i=>i.name===name); if(it) it.grams=parseFloat(v)||0; }
+function addDraftStep(){ recipeDraft.steps.push(''); render(); }
+function removeDraftStep(i){ recipeDraft.steps.splice(i,1); render(); }
+function stepDraftServings(n){ recipeDraft.servings = Math.max(1,(recipeDraft.servings||1)+n); render(); }
+
+/* ============================================================
+   COOKING PLAN DETAIL
+   ============================================================ */
+function renderCookingPlan(p){
+  const s = getSession(p.sessionId);
+  if(!s) return appbar('烹饪计划')+'<div class="empty">未找到烹饪任务</div>';
+  const r = s.recipeId ? getRecipe(s.recipeId) : null;
+  const planned = s.plannedIngredients||[];
+  const actual = s.actualIngredients||[];
+  const nut = sessionNutrition(s);
+  const extras = actual.filter(a=>a.isExtra);
+  const missing = planned.filter(pl=>!actual.find(a=>a.name===pl.name));
+  return appbar('烹饪计划') + '<div class="screen-inner">'+
+    '<div class="card">'+
+      '<div class="row between"><div class="t-title" style="font-size:18px">'+esc(s.name)+'</div>'+(s.isFree?'<span class="badge warn">自由扫描</span>':'')+'</div>'+
+      (r ? '<div class="row gap6 mt8 t-caption">关联菜谱：<span class="accent" style="cursor:pointer" onclick="push(\'recipe-detail\',{recipeId:\''+r.id+'\'})">'+esc(r.name)+' →</span></div>' : '<div class="t-caption mt8">未关联菜谱</div>')+
+      '<div class="row gap8 mt8 t-caption"><span>计划方式：'+esc(s.plannedMethod||'未指定')+'</span><span>·</span><span>预计 '+s.plannedServings+' 人份</span></div>'+
+    '</div>'+
+
+    '<div class="mt16 mb8"><span class="bold">计划食材</span><span class="t-caption ml" style="margin-left:6px">'+planned.length+' 种</span></div>'+
+    (planned.length ? '<div class="list">'+planned.map(pl=>{
+      const act = actual.find(a=>a.name===pl.name);
+      const status = act ? '<span class="badge accent">已称量 '+act.grams+'g</span>' : '<span class="badge warn">未称量</span>';
+      return '<div class="list-item"><div class="grow"><div class="bold" style="font-weight:500">'+esc(pl.name)+'</div><div class="t-caption">计划 '+pl.grams+' g</div></div>'+status+'<button class="iconbtn" style="width:34px;height:34px" onclick="openModal(\'confirm\',{title:\'移除食材\',msg:\'从计划中移除「'+esc(pl.name)+'」？\',action:\'remove-plan-ingredient\',sessionId:\''+s.id+'\',name:\''+esc(pl.name)+'\'})" aria-label="移除">'+icon('minus',16)+'</button></div>';
+    }).join('')+'</div>' : '<div class="card flat t-caption" style="border-style:dashed">没有计划食材（自由扫描）</div>')+
+    '<button class="btn btn-ghost btn-sm mt8" onclick="openModal(\'food-search\',{action:\'plan-ingredient\',sessionId:\''+s.id+'\',grams:100})">+ 添加计划食材</button>'+
+
+    (actual.length ? '<div class="mt16 mb8"><span class="bold">实际称量</span></div><div class="list">'+actual.map(a=>{
+      const pl = planned.find(x=>x.name===a.name);
+      const diff = pl ? (a.grams-pl.grams) : null;
+      return '<div class="list-item '+(a.isExtra?'diff-row':'')+'"><div class="grow"><div class="bold" style="font-weight:500">'+esc(a.name)+'</div><div class="t-caption">实际 '+a.grams+' g'+(pl?(' · 计划 '+pl.grams+' g'):' · 计划外')+'</div></div>'+(a.isExtra?'<span class="badge warn">新增</span>':(diff>0?'<span class="badge">+'+diff+'g</span>':''))+'</div>';
+    }).join('')+'</div>' : '')+
+
+    (extras.length||missing.length ? '<div class="card dashed mt12">'+
+      '<div class="row gap8"><span class="badge warn">差异提示</span></div>'+
+      (extras.length?'<div class="t-caption mt8">· 实际称量了计划外食材：'+extras.map(a=>a.name).join('、')+'，已自动加入实际清单</div>':'')+
+      (missing.length?'<div class="t-caption mt8">· 计划中未称量：'+missing.map(m=>m.name).join('、')+'，不会自动判定为未使用</div>':'')+
+    '</div>' : '')+
+
+    '<div class="card flat mt12"><div class="row between"><span class="t-caption">已确认食材营养（整道菜）</span><span class="bold">'+nut.kcal+' kcal</span></div></div>'+
+
+    '<button class="btn btn-primary btn-block mt16" onclick="startLinkedScan(\''+s.id+'\')">开始备菜（连接智能秤）</button>'+
+  '</div>';
+}
+
+/* ============================================================
+   SCAN: DEVICE CONNECTION
+   ============================================================ */
+function renderDeviceConnection(p){
+  const d = state.device;
+  return appbar('连接智能秤') + '<div class="screen-inner">'+
+    '<div class="card">'+
+      '<div class="row gap12">'+
+        '<div class="li-icon" style="width:48px;height:48px;background:var(--accent-tint);color:var(--accent)">'+icon('scale',24)+'</div>'+
+        '<div class="grow"><div class="bold">'+esc(d.name)+'</div><div class="t-caption mt2">'+esc(d.model)+' · '+esc(d.wifi)+'</div></div>'+
+        '<span class="badge '+(d.online?'accent':'outline')+'">'+(d.online?'在线':'离线')+'</span>'+
+      '</div>'+
+      '<div class="divider"></div>'+
+      '<div class="row gap8"><span class="t-caption">'+icon('wifi',14)+' Wi-Fi 已连接</span><span class="t-caption">·</span><span class="t-caption">电量 '+d.battery+'%</span></div>'+
+    '</div>'+
+    (d.online && d.connected
+      ? '<div class="card flat mt12" style="border-style:dashed;text-align:center"><div class="t-caption">设备已就绪，开始称量后秤盘会自动检测食材</div></div>'+
+        '<button class="btn btn-primary btn-block mt16" onclick="beginScan(\''+p.sessionId+'\',\''+(p.mode||'linked')+'\')">开始扫描</button>'
+      : '<div class="card dashed mt12" style="text-align:center"><div class="t-caption">设备未连接或离线</div></div>'+
+        '<button class="btn btn-secondary btn-block mt16" onclick="state.device.connected=true;state.device.online=true;save();render();toast(\'已连接设备\',\'ok\')">重新连接</button>')+
+    '<button class="textbtn dark mt8" style="width:100%" onclick="back()">返回</button>'+
+  '</div>';
+}
+
+/* ============================================================
+   SCAN: ACTIVE SCAN
+   ============================================================ */
+function renderActiveScan(p){
+  const s = getSession(p.sessionId);
+  const idx = scan ? SCAN_STATES.findIndex(st=>st.id===scan.status) : 0;
+  const cur = Math.max(0, idx);
+  const weight = (scan && scan.weight!=null) ? scan.weight : null;
+  let candidates = [];
+  let candTitle = '模拟：放置食材';
+  if(p.mode==='linked' && s){
+    const weighed = new Set((s.actualIngredients||[]).map(a=>a.name));
+    const pending = (s.plannedIngredients||[]).filter(i=>!weighed.has(i.name));
+    candidates = pending.length ? pending : SAMPLE_FOODS.slice(0,4);
+    if(!pending.length) candTitle = '计划食材已称量完 · 可称量其他食材';
+  } else {
+    candidates = SAMPLE_FOODS;
+  }
+  return appbar('正在扫描') + '<div class="screen-inner">'+
+    '<div class="scan-pad">'+
+      '<div style="color:var(--text-3)">'+icon('scale',34)+'</div>'+
+      (weight!=null ? '<div class="sp-weight mt8">'+weight+'<span style="font-size:16px"> g</span></div>' : '<div class="t-caption mt8">秤盘空载 · 等待放置</div>')+
+    '</div>'+
+
+    '<div class="steps mt16">'+SCAN_STATES.map((st,i)=>{
+      const cls = i<cur ? 'done' : (i===cur ? 'now' : '');
+      const mark = i<cur ? icon('check',13) : '';
+      return '<div class="step '+cls+'"><div class="dot">'+mark+'</div><div class="grow"><div class="st-title">'+st.label+'</div><div class="st-sub">'+st.sub+'</div></div></div>';
+    }).join('')+'</div>'+
+
+    '<div class="divider"></div>'+
+    '<div class="mb8"><span class="bold">'+candTitle+'</span></div>'+
+    '<div class="row gap8 wrap">'+candidates.map(f=>'<button class="chip" onclick="simulatePlacement(\''+f.name+'\','+f.grams+')">'+esc(f.name)+' '+f.grams+'g</button>').join('')+'</div>'+
+    '<div class="t-caption mt12">'+icon('info',13)+' 演示环境用按钮模拟「放置食材」，真实场景由秤自动触发</div>'+
+  '</div>';
+}
+
+/* ============================================================
+   SCAN: RECOGNITION RESULT
+   ============================================================ */
+function renderRecognitionResult(p){
+  const m = getMeasurement(p.measurementId);
+  if(!m) return appbar('识别结果')+'<div class="empty">未找到识别结果</div>';
+  return appbar('识别结果') + '<div class="screen-inner">'+
+    phImg(m.foodName+' 图片',140)+
+    '<div class="card mt12">'+
+      '<div class="row between">'+
+        '<div><div class="bold" style="font-size:18px">'+esc(m.foodName)+'</div><div class="t-caption mt2">识别置信度 · 由 AI 识别，可修改</div></div>'+
+        '<button class="iconbtn" style="background:var(--surface)" onclick="openModal(\'food-search\',{action:\'edit-measurement\',measurementId:\''+m.id+'\'})" aria-label="修改食物">'+icon('edit',20)+'</button>'+
+      '</div>'+
+      '<div class="row gap8 mt8"><span class="badge outline">重量 '+m.weight+' g</span><button class="textbtn" style="min-height:30px;padding:0 4px;font-size:13px" onclick="openModal(\'weight-correction\',{measurementId:\''+m.id+'\'})">修正重量</button></div>'+
+    '</div>'+
+
+    '<div class="mt16 mb8"><span class="bold">营养摘要</span></div>'+
+    nutGrid(m.nutrition)+
+
+    '<div class="card flat mt12"><div class="row gap8 align-start"><span style="color:var(--accent)">'+icon('leaf',16)+'</span><div class="t-caption" style="color:var(--text-2);line-height:1.6">'+esc(foodTip(m.foodName))+'</div></div></div>'+
+    '<div class="t-caption mt8">'+nutTip()+'</div>'+
+
+    '<div class="mt16" style="display:flex;gap:8px">'+
+      '<button class="btn btn-secondary" style="flex:1" onclick="reRecognition()">重新识别</button>'+
+      '<button class="btn btn-primary" style="flex:2" onclick="confirmMeasurement(\''+m.id+'\')">确认</button>'+
+    '</div>'+
+    '<button class="textbtn dark mt8" style="width:100%" onclick="back()">取消</button>'+
+  '</div>';
+}
+
+/* ============================================================
+   SCAN: INGREDIENT LIST
+   ============================================================ */
+function renderIngredientList(p){
+  const s = getSession(p.sessionId);
+  if(!s) return appbar('食材清单')+'<div class="empty">未找到任务</div>';
+  const planned = s.plannedIngredients||[];
+  const actual = s.actualIngredients||[];
+  const nut = sessionNutrition(s);
+  const extras = actual.filter(a=>a.isExtra);
+  const missing = planned.filter(pl=>!actual.find(a=>a.name===pl.name));
+  return appbar('食材清单') + '<div class="screen-inner">'+
+    (s.isFree ? '<div class="card flat"><div class="t-caption">自由扫描 · 未关联菜谱，称量结果可稍后归入菜品或餐次</div></div>' : '')+
+
+    (planned.length ? '<div class="mt16 mb8"><span class="bold">计划食材</span></div><div class="list">'+planned.map(pl=>{
+      const act = actual.find(a=>a.name===pl.name);
+      return '<div class="list-item"><div class="grow"><div class="bold" style="font-weight:500">'+esc(pl.name)+'</div><div class="t-caption">计划 '+pl.grams+' g</div></div>'+(act?'<span class="badge accent">实际 '+act.grams+'g</span>':'<span class="badge warn">未称量</span>')+'</div>';
+    }).join('')+'</div>' : '')+
+
+    '<div class="mt16 mb8"><span class="bold">实际食材</span><span class="t-caption ml" style="margin-left:6px">'+actual.length+' 种</span></div>'+
+    (actual.length ? '<div class="list">'+actual.map(a=>{
+      const pl = planned.find(x=>x.name===a.name);
+      const diff = pl ? (a.grams-pl.grams) : null;
+      return '<div class="list-item '+(a.isExtra?'diff-row':'')+'"><div class="grow"><div class="bold" style="font-weight:500">'+esc(a.name)+'</div><div class="t-caption">实际 '+a.grams+' g'+(pl?(' · 计划 '+pl.grams+' g'):' · 计划外')+'</div></div>'+(a.isExtra?'<span class="badge warn">新增</span>':(diff!=null&&diff>0?'<span class="badge">+'+diff+'g</span>':''))+'<button class="iconbtn" style="width:34px;height:34px" onclick="removeIngredient(\''+s.id+'\',\''+a.name+'\')" aria-label="删除">'+icon('trash',16)+'</button></div>';
+    }).join('')+'</div>' : '<div class="card flat t-caption" style="border-style:dashed">尚未称量食材</div>')+
+
+    (extras.length||missing.length ? '<div class="card dashed mt12">'+
+      '<div class="row gap8"><span class="badge warn">差异提示</span></div>'+
+      (extras.length?'<div class="t-caption mt8">· 实际食材不在计划中：'+extras.map(a=>a.name).join('、')+'，已自动加入实际清单</div>':'')+
+      (missing.length?'<div class="t-caption mt8">· 计划中未称量：'+missing.map(m=>m.name).join('、')+'，不会自动判定为未使用</div>':'')+
+    '</div>' : '')+
+
+    (s.seasonings.length ? '<div class="mt16 mb8"><span class="bold">已记录调味料</span></div><div class="list">'+s.seasonings.map(x=>'<div class="list-item"><div class="grow">'+esc(x.name)+'</div><span class="mono">'+x.grams+' g</span></div>').join('')+'</div>' : '')+
+
+    '<div class="row gap8 mt16">'+
+      '<button class="btn btn-secondary" style="flex:1" onclick="beginScan(\''+s.id+'\',\''+sessionMode(s)+'\')">'+icon('scan',18)+' 继续称量</button>'+
+      '<button class="btn btn-secondary" style="flex:1" onclick="openModal(\'food-search\',{action:\'manual-ingredient\',sessionId:\''+s.id+'\',grams:100})">'+icon('plus',18)+' 添加食材</button>'+
+    '</div>'+
+    '<button class="btn btn-ghost btn-block mt8" onclick="push(\'seasoning-mode\',{sessionId:\''+s.id+'\'})">'+icon('drop',18)+' 添加调味料</button>'+
+    '<button class="btn btn-primary btn-block mt8" onclick="enterPreparationSummary(\''+s.id+'\')">下一步：备菜总结</button>'+
+  '</div>';
+}
+function enterPreparationSummary(sessionId){
+  const s = getSession(sessionId);
+  consumeDraft = { prepServings: s.plannedServings||1, prepMeal: s.mealTypeHint||'dinner' };
+  push('preparation-summary',{sessionId});
+}
+
+/* ============================================================
+   SCAN: SEASONING MODE
+   ============================================================ */
+function renderSeasoningMode(p){
+  const s = getSession(p.sessionId);
+  if(!s) return appbar('调味料')+'<div class="empty">未找到任务</div>';
+  if(!scan) scan = {};
+  if(!scan.seasoningMethod) scan.seasoningMethod = 'direct';
+  const method = scan.seasoningMethod;
+  return appbar('调味料称量') + '<div class="screen-inner">'+
+    '<div class="seg">'+
+      '<button class="'+(method==='direct'?'active':'')+'" onclick="scan.seasoningMethod=\'direct\';render()">直接称量</button>'+
+      '<button class="'+(method==='diff'?'active':'')+'" onclick="scan.seasoningMethod=\'diff\';render()">前后重量差</button>'+
+    '</div>'+
+
+    (method==='direct' ?
+      '<div class="card flat mt12">'+
+        '<div class="t-caption mb8">方式 A：将容器放在秤上，去皮后加入调味料，检测重量增量</div>'+
+        '<div class="mb8"><span class="bold" style="font-size:14px">选择调味料</span></div>'+
+        '<div class="row gap8 wrap">'+SEASONING_KEYS.map(k=>'<button class="chip '+(scan.selSeasoning===k?'active green':'')+'" onclick="scan.selSeasoning=\''+k+'\';render()">'+k+'</button>').join('')+'</div>'+
+        '<div class="row gap8 mt12"><input class="input" style="width:100px" type="number" placeholder="克数" value="'+(scan.seasoningGrams||'')+'" oninput="scan.seasoningGrams=this.value"><span class="t-caption">g</span></div>'+
+        '<button class="btn btn-primary btn-block mt12" '+(scan.selSeasoning?'':'disabled')+' onclick="doRecordSeasoning(\''+s.id+'\')">记录调味料</button>'+
+      '</div>'
+      :
+      '<div class="card flat mt12">'+
+        '<div class="t-caption mb8">方式 B：称量调味料容器初始重量，取用后再次称量，计算重量差</div>'+
+        '<div class="field"><label>取用前重量 (g)</label><input class="input" type="number" placeholder="例如 250" value="'+(scan.diffBefore||'')+'" oninput="scan.diffBefore=this.value"></div>'+
+        '<div class="field"><label>取用后重量 (g)</label><input class="input" type="number" placeholder="例如 245" value="'+(scan.diffAfter||'')+'" oninput="scan.diffAfter=this.value"></div>'+
+        '<div class="row between"><span class="t-caption">取用量</span><span class="bold mono">'+(scan.diffBefore&&scan.diffAfter? Math.max(0,parseFloat(scan.diffBefore)-parseFloat(scan.diffAfter))+' g':'—')+'</span></div>'+
+        '<div class="mb8 mt12"><span class="bold" style="font-size:14px">这是什么调味料</span></div>'+
+        '<div class="row gap8 wrap">'+SEASONING_KEYS.map(k=>'<button class="chip '+(scan.selSeasoning===k?'active green':'')+'" onclick="scan.selSeasoning=\''+k+'\';render()">'+k+'</button>').join('')+'</div>'+
+        '<button class="btn btn-primary btn-block mt12" '+(scan.selSeasoning?'':'disabled')+' onclick="doRecordSeasoningDiff(\''+s.id+'\')">记录调味料</button>'+
+      '</div>')+
+
+    '<div class="t-caption mt8">'+icon('info',13)+' 允许修正实际加入量：从容器取出的重量不一定全部进入菜品</div>'+
+
+    (s.seasonings.length ? '<div class="mt16 mb8"><span class="bold">已记录</span></div><div class="list">'+s.seasonings.map(x=>'<div class="list-item"><div class="grow"><span class="bold" style="font-weight:500">'+esc(x.name)+'</span><span class="t-caption ml" style="margin-left:6px">'+(x.method==='diff'?'重量差':'直接')+'</span></div><span class="mono">'+x.grams+' g</span><button class="iconbtn" style="width:34px;height:34px" onclick="removeSeasoning(\''+s.id+'\',\''+x.name+'\')" aria-label="删除">'+icon('trash',16)+'</button></div>').join('')+'</div>' : '')+
+
+    '<button class="btn btn-secondary btn-block mt16" onclick="enterPreparationSummary(\''+s.id+'\')">完成调味料，进入备菜总结</button>'+
+  '</div>';
+}
+function doRecordSeasoning(sessionId){
+  const g = parseFloat(scan.seasoningGrams)||0;
+  if(!scan.selSeasoning || g<=0){ toast('请输入克数','err'); return; }
+  recordSeasoning(sessionId, scan.selSeasoning, g, 'direct');
+  scan.selSeasoning=null; scan.seasoningGrams='';
+  toast('已记录调味料','ok');
+  render();
+}
+function doRecordSeasoningDiff(sessionId){
+  const before=parseFloat(scan.diffBefore), after=parseFloat(scan.diffAfter);
+  const diff = before&&after!=null ? Math.max(0, before-after) : 0;
+  if(!scan.selSeasoning || diff<=0){ toast('请填写前后重量','err'); return; }
+  recordSeasoning(sessionId, scan.selSeasoning, r1(diff), 'diff');
+  scan.selSeasoning=null; scan.diffBefore=''; scan.diffAfter='';
+  toast('已记录调味料','ok');
+  render();
+}
+
+/* ============================================================
+   SCAN: PREPARATION SUMMARY
+   ============================================================ */
+function renderPreparationSummary(p){
+  const s = getSession(p.sessionId);
+  if(!s) return appbar('备菜总结')+'<div class="empty">未找到任务</div>';
+  const actual = s.actualIngredients||[];
+  const nut = sessionNutrition(s);
+  const totalGrams = actual.reduce((a,x)=>a+x.grams,0) + (s.seasonings||[]).reduce((a,x)=>a+x.grams,0);
+  const planned = s.plannedIngredients||[];
+  const extras = actual.filter(a=>a.isExtra);
+  const missing = planned.filter(pl=>!actual.find(a=>a.name===pl.name));
+  const method = s.actualMethod || s.plannedMethod || '未指定';
+  return appbar('备菜总结') + '<div class="screen-inner">'+
+    '<div class="card">'+
+      '<div class="row between"><div class="t-title" style="font-size:18px">'+esc(s.name)+'</div><span class="badge accent">备菜完成前</span></div>'+
+      '<div class="row gap12 mt8 t-caption"><span>食材 '+actual.length+' 种</span><span>·</span><span>调味料 '+(s.seasonings||[]).length+' 种</span><span>·</span><span>实际总重 '+totalGrams+' g</span></div>'+
+    '</div>'+
+
+    '<div class="mt16 mb8"><span class="bold">食材总清单</span></div>'+
+    (actual.length ? '<div class="list">'+actual.map(a=>{
+      const pl = planned.find(x=>x.name===a.name);
+      return '<div class="list-item '+(a.isExtra?'diff-row':'')+'"><div class="grow"><span class="bold" style="font-weight:500">'+esc(a.name)+'</span></div><span class="mono">'+a.grams+' g</span>'+(a.isExtra?'<span class="badge warn">新增</span>':'')+'</div>';
+    }).join('')+'</div>' : '<div class="card flat t-caption" style="border-style:dashed">暂无食材</div>')+
+
+    '<div class="mt16 mb8"><span class="bold">调味料清单</span></div>'+
+    ((s.seasonings||[]).length ? '<div class="list">'+s.seasonings.map(x=>'<div class="list-item"><div class="grow">'+esc(x.name)+'</div><span class="mono">'+x.grams+' g</span></div>').join('')+'</div>' : '<div class="card flat t-caption" style="border-style:dashed">暂无调味料</div>')+
+
+    (extras.length||missing.length ? '<div class="card dashed mt12">'+
+      '<div class="row gap8"><span class="badge warn">计划与实际差异</span></div>'+
+      (extras.length?'<div class="t-caption mt8">· 新增（计划外）：'+extras.map(a=>a.name+' '+a.grams+'g').join('、')+'</div>':'')+
+      (missing.length?'<div class="t-caption mt8">· 计划未称量：'+missing.map(m=>m.name).join('、')+'</div>':'')+
+    '</div>' : '')+
+
+    '<div class="mt16 mb8"><span class="bold">整道菜营养估算</span></div>'+
+    nutGrid(nut)+
+    '<div class="t-caption mt4">'+nutTip()+'</div>'+
+
+    '<div class="mt16 mb8"><span class="bold">烹饪方式</span></div>'+
+    '<div class="row gap8 wrap">'+METHODS.map(m=>'<button class="chip '+(method===m?'active':'')+'" onclick="s.actualMethod=\''+m+'\';save();render()">'+m+'</button>').join('')+'</div>'+
+    '<div class="t-caption mt4">计划方式：'+esc(s.plannedMethod||'未指定')+' · 实际方式：'+esc(method)+'</div>'+
+
+    '<div class="row between mt16"><span class="bold">预计份数</span><div class="row gap8"><button class="iconbtn" style="background:var(--surface)" onclick="consumeDraft.prepServings=Math.max(1,(consumeDraft.prepServings||1)-1);render()">'+icon('minus',18)+'</button><span class="bold mono" style="min-width:28px;text-align:center">'+(consumeDraft.prepServings||1)+'</span><button class="iconbtn" style="background:var(--surface)" onclick="consumeDraft.prepServings=(consumeDraft.prepServings||1)+1;render()">'+icon('plus',18)+'</button></div></div>'+
+
+    '<div class="row between mt8"><span class="bold">归入餐次</span><button class="btn btn-ghost btn-xs" onclick="openModal(\'meal-type\',{action:\'prep-meal\'})">'+mealLabel(consumeDraft.prepMeal||s.mealTypeHint||'dinner')+'</button></div>'+
+
+    '<button class="btn btn-primary btn-block mt16" onclick="completePreparation(\''+s.id+'\')">完成备菜</button>'+
+    '<div class="t-caption mt8" style="text-align:center">完成后将生成菜品记录，并进入「待确认摄入」</div>'+
+  '</div>';
+}
+
+/* ============================================================
+   DIARY: MEAL DETAIL
+   ============================================================ */
+function renderMealDetail(p){
+  if(p.type==='consumption'){
+    const c = getConsumption(p.id);
+    if(!c) return appbar('餐次详情')+'<div class="empty">未找到记录</div>';
+    const d = getDish(c.dishId);
+    return appbar('餐次详情') + '<div class="screen-inner">'+
+      '<div class="card"><div class="row between"><span class="bold" style="font-size:17px">'+esc(c.dishName)+'</span><span class="badge outline">'+mealLabel(c.mealType)+'</span></div><div class="t-caption mt4">'+c.date+' '+c.time+' · 实际食用 '+Math.round(c.portion*100)+'%</div></div>'+
+      '<div class="mt16 mb8"><span class="bold">摄入营养</span></div>'+nutGrid(c.nutrition)+
+      (d ? '<div class="mt16 mb8"><span class="bold">食材记录</span></div><div class="list">'+(d.ingredients||[]).map(i=>'<div class="list-item" style="cursor:default"><div class="grow">'+esc(i.name)+'</div><span class="mono">'+i.grams+' g</span></div>').join('')+'</div>'+
+        '<div class="mt16 mb8"><span class="bold">调味料记录</span></div>'+(d.seasonings&&d.seasonings.length?'<div class="list">'+d.seasonings.map(x=>'<div class="list-item" style="cursor:default"><div class="grow">'+esc(x.name)+'</div><span class="mono">'+x.grams+' g</span></div>').join('')+'</div>':'<div class="card flat t-caption">无</div>') : '')+
+      '<div class="t-caption mt12">'+nutTip()+'</div>'+
+    '</div>';
+  }
+  const d = getDish(p.id);
+  if(!d) return appbar('菜品详情')+'<div class="empty">未找到菜品</div>';
+  return appbar('菜品详情') + '<div class="screen-inner">'+
+    '<div class="card"><div class="row between"><span class="bold" style="font-size:17px">'+esc(d.name)+'</span>'+(d.confirmed?'<span class="badge accent">已确认</span>':'<span class="badge warn">待确认</span>')+'</div><div class="t-caption mt4">'+esc(d.actualMethod||'')+' · '+d.servings+' 人份</div></div>'+
+    '<div class="mt16 mb8"><span class="bold">整道菜营养</span></div>'+nutGrid(d.nutrition)+
+    '<div class="mt16 mb8"><span class="bold">食材记录</span></div><div class="list">'+(d.ingredients||[]).map(i=>'<div class="list-item" style="cursor:default"><div class="grow">'+esc(i.name)+'</div><span class="mono">'+i.grams+' g</span></div>').join('')+'</div>'+
+    '<div class="mt16 mb8"><span class="bold">调味料记录</span></div>'+(d.seasonings&&d.seasonings.length?'<div class="list">'+d.seasonings.map(x=>'<div class="list-item" style="cursor:default"><div class="grow">'+esc(x.name)+'</div><span class="mono">'+x.grams+' g</span></div>').join('')+'</div>':'<div class="card flat t-caption">无</div>')+
+  '</div>';
+}
+
+/* ============================================================
+   DIARY: NUTRITION REPORT
+   ============================================================ */
+function renderNutritionReport(p){
+  const c = confirmedToday(); const pn = pendingToday(); const g = state.goals;
+  const rows = [ ['能量 (kcal)', c.kcal, g.kcal], ['脂肪 (g)', c.fat, g.fat], ['蛋白质 (g)', c.protein, g.protein], ['碳水 (g)', c.carbs, g.carbs], ['膳食纤维 (g)', c.fiber, g.fiber] ];
+  const trend = last7days();
+  const maxKcal = Math.max(1, ...trend.map(t=>t.kcal), g.kcal);
+  return appbar('营养报告',{right:'<button class="iconbtn" onclick="openModal(\'date-picker\',{})" aria-label="日期">'+icon('cal')+'</button>'}) + '<div class="screen-inner">'+
+    '<div class="card">'+
+      '<div class="row between"><div class="bold">今日统计</div><span class="t-caption">'+todayStr()+'</span></div>'+
+      '<div class="row gap12 mt8" style="justify-content:space-between">'+
+        '<div class="col" style="flex:1"><div class="t-num">'+c.kcal+'</div><div class="t-caption">已确认</div></div>'+
+        '<div class="col" style="flex:1"><div class="t-num">'+pn.kcal+'</div><div class="t-caption">待确认</div></div>'+
+        '<div class="col" style="flex:1"><div class="t-num">'+g.kcal+'</div><div class="t-caption">目标</div></div>'+
+      '</div>'+
+    '</div>'+
+
+    '<div class="mt16 mb8"><span class="bold">营养目标完成情况</span></div>'+
+    '<div class="card">'+rows.map(r=>{
+      const p = pct(r[1], r[2]);
+      return '<div class="mb12"><div class="row between mb4"><span class="t-caption">'+r[0]+'</span><span class="t-caption">'+r[1]+' / '+r[2]+'</span></div>'+meter(p)+'</div>';
+    }).join('')+'</div>'+
+
+    '<div class="mt16 mb8"><span class="bold">近 7 天能量趋势</span></div>'+
+    '<div class="card">'+
+      '<div class="trend-bar">'+trend.map(t=>'<div class="tb"><div class="bar" style="height:'+Math.round(t.kcal/maxKcal*100)+'%"></div></div>').join('')+'</div>'+
+      '<div class="row" style="justify-content:space-between;margin-top:6px">'+trend.map(t=>'<div class="t-caption" style="flex:1;text-align:center">'+t.label+'</div>').join('')+'</div>'+
+    '</div>'+
+    '<div class="t-caption mt8">'+nutTip()+' · 趋势为演示数据</div>'+
+  '</div>';
+}
+function last7days(){
+  const arr=[]; const now=new Date();
+  const dmap={};
+  state.consumptions.forEach(c=>{ dmap[c.date]=(dmap[c.date]||0)+c.nutrition.kcal; });
+  for(let i=6;i>=0;i--){
+    const d=new Date(now); d.setDate(d.getDate()-i);
+    const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    arr.push({ date:ds, label: (d.getMonth()+1)+'/'+d.getDate(), kcal: dmap[ds]||0 });
+  }
+  return arr;
+}
+
+/* ============================================================
+   DIARY: CONSUMPTION CONFIRMATION
+   ============================================================ */
+function enterConsumptionConfirm(){
+  consumeDraft = {};
+  pendingDishes().forEach(d=>{ consumeDraft[d.id] = {portion:0.5, mealType:d.mealTypeHint||'dinner'}; });
+  push('consumption-confirm');
+}
+function renderConsumptionConfirm(p){
+  const pend = pendingDishes();
+  if(!pend.length){
+    return appbar('确认摄入') + '<div class="screen-inner"><div class="empty">'+icon('check',36)+'<div class="bold mt8" style="color:var(--text)">所有菜品已确认</div><div class="t-caption mt4">今日营养已按实际摄入更新</div></div><button class="btn btn-primary btn-block mt12" onclick="goTab(\'diary\')">查看日记</button></div>';
+  }
+  return appbar('确认实际摄入') + '<div class="screen-inner">'+
+    '<div class="t-caption mb12">备菜完成 ≠ 实际摄入。请逐道确认你实际食用的比例，未确认的不会计入今日营养。</div>'+
+    pend.map(d=>{
+      const dd = consumeDraft[d.id] || {portion:0.5, mealType:d.mealTypeHint||'dinner'};
+      return '<div class="card mt12">'+
+        '<div class="row between"><span class="bold" style="font-size:16px">'+esc(d.name)+'</span><span class="badge warn">待确认</span></div>'+
+        '<div class="t-caption mt4">整道菜 '+d.nutrition.kcal+' kcal · '+d.servings+' 人份</div>'+
+        '<div class="mt12 mb8"><span class="bold" style="font-size:14px">食用比例</span></div>'+
+        '<div class="row gap8">'+PORTIONS.map(pp=>'<button class="chip '+(dd.portion===pp.v?'active':'')+'" onclick="consumeDraft[\''+d.id+'\'].portion='+pp.v+';render()">'+pp.label+'</button>').join('')+'<button class="chip '+(PORTIONS.every(x=>x.v!==dd.portion)?'active':'')+'" onclick="openModal(\'portion\',{dishId:\''+d.id+'\'})">自定义</button></div>'+
+        '<div class="row between mt12"><span class="bold" style="font-size:14px">归入餐次</span><button class="btn btn-ghost btn-xs" onclick="openModal(\'meal-type\',{action:\'consume-meal\',dishId:\''+d.id+'\'})">'+mealLabel(dd.mealType)+'</button></div>'+
+        '<div class="row between mt12"><span class="t-caption">本次摄入估算</span><span class="bold">'+scaleNut(d.nutrition, dd.portion).kcal+' kcal</span></div>'+
+        '<button class="btn btn-primary btn-block mt12" onclick="confirmDish(\''+d.id+'\')">确认摄入</button>'+
+      '</div>';
+    }).join('')+
+  '</div>';
+}
+function confirmDish(dishId){
+  const dd = consumeDraft[dishId] || {portion:0.5, mealType:'dinner'};
+  confirmConsumption(dishId, dd.mealType, dd.portion);
+  delete consumeDraft[dishId];
+  toast('已确认摄入','ok');
+  render();
+}
+
+/* ============================================================
+   COMMUNITY: CONTENT DETAIL + CREATE POST
+   ============================================================ */
+function renderContentDetail(p){
+  const a = state.articles.find(x=>x.id===p.articleId);
+  if(!a) return appbar('内容')+'<div class="empty">未找到内容</div>';
+  const fav = state.favorites.articles.includes(a.id);
+  return appbar('内容详情',{right:'<button class="iconbtn" onclick="toggleFavArticle(\''+a.id+'\')" aria-label="收藏">'+icon('heart',22)+'</button>'}) + '<div class="screen-inner">'+
+    '<div class="t-title" style="font-size:20px">'+esc(a.title)+'</div>'+
+    '<div class="row gap8 mt8"><span class="badge accent">'+esc(a.type)+'</span><span class="badge outline">'+esc(a.role)+'</span><span class="grow"></span><span class="t-caption">'+esc(a.author)+'</span></div>'+
+    '<div class="divider"></div>'+
+    '<div class="t-sub" style="line-height:1.8;color:var(--text)">'+esc(a.body)+'</div>'+
+    '<div class="t-caption mt12">'+icon('info',13)+' 健康内容仅供参考，不构成医疗建议。来源：'+esc(a.author)+'</div>'+
+    '<div class="row gap12 mt16 t-caption"><span>'+icon('heart',14)+' '+a.likes+' 赞</span><span>'+icon('comment',14)+' '+a.comments+' 评论</span></div>'+
+    '<div class="divider"></div>'+
+    '<div class="mb8"><span class="bold">评论</span></div>'+
+    SEED_COMMENTS.map(c=>'<div class="card flat pad-sm mt8"><div class="row gap8"><div class="ph-img" style="width:30px;height:30px;border-radius:50%;flex:0 0 30px;font-size:12px">'+esc(c.author.slice(-1))+'</div><span class="bold" style="font-size:14px">'+esc(c.author)+'</span></div><div class="t-caption mt4">'+esc(c.text)+'</div></div>').join('')+
+  '</div>';
+}
+function renderCreatePost(p){
+  return appbar('发布内容') + '<div class="screen-inner">'+
+    '<div class="field"><label>标题</label><input class="input" value="'+esc(postTitle)+'" oninput="postTitle=this.value" placeholder="分享你的经验或问题"></div>'+
+    '<div class="field"><label>内容</label><textarea class="input" oninput="postBody=this.value" placeholder="写点什么…">'+esc(postBody)+'</textarea></div>'+
+    '<div class="field"><label>类型</label><div class="seg"><button class="'+(postType==='经验'?'active':'')+'" onclick="postType=\'经验\';render()">经验</button><button class="'+(postType==='科普'?'active':'')+'" onclick="postType=\'科普\';render()">科普</button></div></div>'+
+    '<button class="btn btn-primary btn-block" onclick="publishPost()">发布</button>'+
+    '<div class="t-caption mt8" style="text-align:center">演示环境不会真实发布到社区</div>'+
+  '</div>';
+}
+let postType='经验';
+let postTitle='';
+let postBody='';
+function publishPost(){
+  const t = postTitle.trim();
+  const b = postBody.trim();
+  if(!t || !b){ toast('请填写标题和内容','err'); return; }
+  state.articles.unshift({ id:uid(), title:t, author:'@'+state.user.name, role:'用户', type:postType, tags:[postType,'我的'], likes:0, comments:0, fav:false, body:b });
+  save();
+  toast('已发布','ok');
+  back();
+}
+
+/* ============================================================
+   PROFILE SUB-PAGES
+   ============================================================ */
+function renderHealthProfile(p){
+  const h = state.healthProfile;
+  return appbar('健康档案') + '<div class="screen-inner">'+
+    '<div class="field"><label>健康关注</label><input class="input" value="'+esc(h.condition)+'" oninput="state.healthProfile.condition=this.value"></div>'+
+    '<div class="field"><label>身高 (cm)</label><input class="input" type="number" value="'+h.heightCm+'" oninput="state.healthProfile.heightCm=parseInt(this.value||0)"></div>'+
+    '<div class="field"><label>体重 (kg)</label><input class="input" type="number" value="'+h.weightKg+'" oninput="state.healthProfile.weightKg=parseInt(this.value||0)"></div>'+
+    '<div class="field"><label>性别</label><div class="seg"><button class="'+(h.sex==='女'?'active':'')+'" onclick="state.healthProfile.sex=\'女\';render()">女</button><button class="'+(h.sex==='男'?'active':'')+'" onclick="state.healthProfile.sex=\'男\';render()">男</button></div></div>'+
+    '<div class="field"><label>饮食目标</label><input class="input" value="'+esc(h.goal)+'" oninput="state.healthProfile.goal=this.value"></div>'+
+    '<div class="t-caption mb12">'+icon('info',13)+' 健康档案仅用于个性化营养目标，不用于医疗诊断。</div>'+
+    '<button class="btn btn-primary btn-block" onclick="save();toast(\'已保存\',\'ok\');back()">保存</button>'+
+  '</div>';
+}
+function renderDietaryPreferences(p){
+  const h = state.healthProfile;
+  const allAllergens = ['花生','鸡蛋','牛奶','大豆','海鲜','麸质'];
+  const allAvoid = ['油炸','肥肉','内脏','高糖','酒精','生冷'];
+  return appbar('饮食偏好') + '<div class="screen-inner">'+
+    '<div class="mb8"><span class="bold">过敏原</span></div>'+
+    '<div class="row gap8 wrap">'+allAllergens.map(a=>'<button class="chip '+(h.allergies.includes(a)?'active':'')+'" onclick="toggleAllergen(\''+a+'\')">'+a+'</button>').join('')+'</div>'+
+    '<div class="mt16 mb8"><span class="bold">忌口 / 少食</span></div>'+
+    '<div class="row gap8 wrap">'+allAvoid.map(a=>'<button class="chip '+(h.avoid.includes(a)?'active':'')+'" onclick="toggleAvoid(\''+a+'\')">'+a+'</button>').join('')+'</div>'+
+    '<button class="btn btn-primary btn-block mt20" onclick="save();toast(\'已保存\',\'ok\')">保存</button>'+
+  '</div>';
+}
+function toggleAllergen(a){ const arr=state.healthProfile.allergies; const i=arr.indexOf(a); if(i>=0)arr.splice(i,1); else arr.push(a); render(); }
+function toggleAvoid(a){ const arr=state.healthProfile.avoid; const i=arr.indexOf(a); if(i>=0)arr.splice(i,1); else arr.push(a); render(); }
+function renderNutritionGoals(p){
+  const g = state.goals;
+  const rows = [['kcal','能量目标 (kcal)'],['fat','脂肪目标 (g)'],['protein','蛋白质目标 (g)'],['carbs','碳水目标 (g)'],['fiber','膳食纤维目标 (g)']];
+  return appbar('营养目标') + '<div class="screen-inner">'+
+    rows.map(r=>'<div class="field"><label>'+r[1]+'</label><input class="input" type="number" value="'+g[r[0]]+'" oninput="state.goals.'+r[0]+'=parseInt(this.value||0)"></div>').join('')+
+    '<button class="btn btn-primary btn-block" onclick="save();toast(\'已保存\',\'ok\');back()">保存</button>'+
+  '</div>';
+}
+function renderDeviceManagement(p){
+  const d = state.device;
+  return appbar('设备管理') + '<div class="screen-inner">'+
+    '<div class="card">'+
+      '<div class="row gap12">'+
+        '<div class="li-icon" style="width:48px;height:48px;background:var(--accent-tint);color:var(--accent)">'+icon('scale',24)+'</div>'+
+        '<div class="grow"><div class="bold">'+esc(d.name)+'</div><div class="t-caption mt2">'+esc(d.model)+'</div></div>'+
+        '<span class="badge '+(d.connected?'accent':'outline')+'">'+(d.connected?'已绑定':'未绑定')+'</span>'+
+      '</div>'+
+      '<div class="divider"></div>'+
+      '<div class="row gap8"><span class="badge '+(d.online?'accent':'outline')+'">'+(d.online?'在线':'离线')+'</span><span class="badge outline">电量 '+d.battery+'%</span><span class="badge outline">'+esc(d.wifi)+'</span></div>'+
+    '</div>'+
+    (d.connected
+      ? '<button class="btn btn-danger btn-block mt16" onclick="openModal(\'confirm\',{title:\'解绑设备\',msg:\'确定解绑「'+esc(d.name)+'」吗？解绑后需重新配网。\',action:\'unbind-device\'})">解绑设备</button>'+
+        '<button class="btn btn-ghost btn-block mt8" onclick="openModal(\'device-prompt\',{})">测试网络连接</button>'
+      : '<button class="btn btn-primary btn-block mt16" onclick="simulateAddDevice()">添加设备</button>')+
+    '<div class="t-caption mt12" style="text-align:center">'+icon('info',13)+' 演示环境模拟设备在线状态</div>'+
+  '</div>';
+}
+function simulateAddDevice(){
+  state.device.connected=true; state.device.online=true; state.device.battery=100;
+  save(); render(); toast('已绑定 Gall Scale 01','ok');
+}
+function renderReminderSettings(p){
+  const r = state.reminders;
+  return appbar('提醒设置') + '<div class="screen-inner">'+
+    '<div class="card"><div class="row between"><div class="grow"><div class="bold" style="font-weight:500">进食时间提醒</div><div class="t-caption mt2">在设定时间提醒记录饮食</div></div>'+switchEl(r.mealEnabled,'state.reminders.mealEnabled=this.checked;save()')+'</div></div>'+
+    '<div class="card mt12"><div class="row between"><div class="grow"><div class="bold" style="font-weight:500">餐后确认提醒</div><div class="t-caption mt2">餐后提醒确认实际食用比例</div></div>'+switchEl(r.afterMeal!=='关闭','toggleAfterMeal(this.checked)')+'</div>'+
+    '<div class="row gap8 mt8">'+['10 分钟后','30 分钟后','1 小时后'].map(t=>'<button class="chip '+(r.afterMeal===t?'active':'')+'" onclick="state.reminders.afterMeal=\''+t+'\';save();render()">'+t+'</button>').join('')+'</div></div>'+
+    '<div class="t-caption mt12">'+icon('info',13)+' 系统不能仅凭备菜完成时间推断真实进食时间，餐后确认需你主动操作。</div>'+
+  '</div>';
+}
+function toggleAfterMeal(v){ state.reminders.afterMeal = v ? '30 分钟后' : '关闭'; save(); render(); }
+function renderFavorites(p){
+  const favRecipes = allRecipes().filter(r=>state.favorites.recipes.includes(r.id));
+  const favArticles = state.articles.filter(a=>state.favorites.articles.includes(a.id));
+  return appbar('我的收藏') + '<div class="screen-inner">'+
+    '<div class="mb8"><span class="bold">收藏菜谱</span></div>'+
+    (favRecipes.length ? favRecipes.map(recipeListItem).join('') : '<div class="card flat t-caption" style="border-style:dashed">暂无收藏菜谱</div>')+
+    '<div class="mt16 mb8"><span class="bold">收藏内容</span></div>'+
+    (favArticles.length ? favArticles.map(a=>'<div class="card tap mt8" onclick="push(\'content-detail\',{articleId:\''+a.id+'\'})"><div class="bold" style="font-size:15px">'+esc(a.title)+'</div><div class="t-caption mt4">'+esc(a.author)+'</div></div>').join('') : '<div class="card flat t-caption" style="border-style:dashed">暂无收藏内容</div>')+
+  '</div>';
+}
+function renderPrivacyPermissions(p){
+  const perms = [
+    ['camera','相机','用于拍摄食材照片', true],
+    ['photo','相册','用于上传食物图片', false],
+    ['notification','通知','用于餐后确认提醒', state.reminders.afterMeal!=='关闭'],
+    ['health','健康数据','用于个性化营养目标', true]
+  ];
+  return appbar('隐私与授权') + '<div class="screen-inner">'+
+    '<div class="card flat mb12"><div class="t-caption" style="line-height:1.6">你的食物记录与健康数据仅用于营养计算和反馈，不会用于医疗诊断，也不会在未授权时共享给第三方。</div></div>'+
+    perms.map(pp=>'<div class="card mt8"><div class="row between"><div class="grow"><div class="bold" style="font-weight:500">'+pp[1]+'</div><div class="t-caption mt2">'+pp[2]+'</div></div>'+switchEl(pp[3],'openModal(\'permission\',{name:\''+pp[1]+'\'})')+'</div></div>').join('')+
+  '</div>';
+}
+function renderSettings(p){
+  return appbar('设置') + '<div class="screen-inner">'+
+    '<div class="list">'+
+      '<div class="list-item"><div class="grow">语言</div><span class="t-caption">简体中文</span></div>'+
+      '<div class="list-item"><div class="grow">计量单位</div><span class="t-caption">克 (g)</span></div>'+
+      '<div class="list-item"><div class="grow">深色模式</div>'+switchEl(false,'toast(\'演示环境仅支持浅色\')')+'</div>'+
+    '</div>'+
+    '<button class="btn btn-secondary btn-block mt16" onclick="openModal(\'confirm\',{title:\'重置演示数据\',msg:\'清除所有本地数据并重新开始（重新进入首次引导）。\',action:\'reset-data\'})">重置演示数据</button>'+
+  '</div>';
+}
+function renderHelpAbout(p){
+  return appbar('帮助与关于') + '<div class="screen-inner">'+
+    '<div class="card" style="text-align:center"><div class="logo-mark" style="margin:0 auto">'+icon('scale',34)+'</div><div class="t-title mt8">Gall Companion</div><div class="t-caption mt4">AI 驱动的饮食营养管理 · 低保真原型 v2.0</div></div>'+
+    '<div class="list mt16">'+
+      '<div class="list-item" onclick="openModal(\'intro\',{})"><div class="grow">重新查看产品介绍</div>'+icon('chevR',18)+'</div>'+
+      '<div class="list-item" onclick="openModal(\'confirm\',{title:\'重新进入引导\',msg:\'重新播放首次引导流程（不会清除数据）。\',action:\'reset-onboarding\'})"><div class="grow">重新进入引导</div>'+icon('chevR',18)+'</div>'+
+    '</div>'+
+    '<div class="t-caption mt16" style="text-align:center;line-height:1.7">本 Demo 用于验证信息架构与交互流程。<br>营养数据来自内置食品数据库，仅供参考，不构成医疗诊断或治疗建议。</div>'+
+  '</div>';
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function renderModal(){
+  const root = document.getElementById('modal-root');
+  if(!modal){ root.className=''; root.innerHTML=''; return; }
+  root.className = 'open';
+  const m = modal;
+  let inner = '';
+  switch(m.type){
+    case 'food-search': inner = modalFoodSearch(m); break;
+    case 'weight-correction': inner = modalWeight(m); break;
+    case 'meal-type': inner = modalMealType(m); break;
+    case 'portion': inner = modalPortion(m); break;
+    case 'date-picker': inner = modalDate(m); break;
+    case 'filter-sort': inner = modalFilter(m); break;
+    case 'confirm': inner = modalConfirm(m); break;
+    case 'permission': inner = modalPermission(m); break;
+    case 'device-prompt': inner = modalDevice(m); break;
+    case 'intro': inner = modalIntro(m); break;
+    default: inner = '';
+  }
+  root.innerHTML = inner;
+}
+function scrim(){ return '<div class="scrim" onclick="closeModal()"></div>'; }
+function sheetHead(title){ return '<div class="handle"></div><div class="sheet-title">'+esc(title)+'</div>'; }
+
+function modalFoodSearch(m){
+  const p = m.params||{};
+  const q = (m.query||'').trim();
+  const list = q ? FOOD_KEYS.filter(k=>k.includes(q)) : FOOD_KEYS;
+  const needGrams = ['manual-add','recipe-ingredient','recipe-seasoning','plan-ingredient','manual-ingredient','seasoning-add'].includes(p.action);
+  const gramsLabel = (p.action==='recipe-seasoning'||p.action==='seasoning-add') ? '克数 (g)' : '克数 (g)';
+  return scrim() + '<div class="sheet">'+sheetHead(p.action==='edit-measurement'?'修改食物名称':'搜索食物')+
+    '<div class="row gap8 mt8"><div style="position:relative">'+icon('search',18)+'</div><input class="input grow" id="m-food-q" placeholder="输入食物名称搜索" value="'+esc(q)+'" oninput="modalSearchInput(this.value)"></div>'+
+    (needGrams ? '<div class="row gap8 mt8"><input class="input" id="m-food-g" style="width:120px" type="number" placeholder="克数" value="'+esc(m.grams||'')+'" oninput="modal.grams=this.value"><span class="t-caption">'+gramsLabel+'</span></div>' : '')+
+    '<div class="t-caption mt8 mb4">'+list.length+' 个候选 · 点击选择</div>'+
+    '<div class="list">'+list.slice(0,40).map(k=>{
+      const f=FOOD_DB[k];
+      return '<div class="list-item" onclick="selectFood(\''+k+'\')"><div class="grow"><span class="bold" style="font-weight:500">'+esc(k)+'</span><span class="t-caption ml" style="margin-left:6px">'+esc(f.cat)+'</span></div><span class="t-caption">'+f.kcal+' kcal/100g</span>'+icon('chevR',16)+'</div>';
+    }).join('')+'</div>'+
+    (list.length===0?'<div class="empty">没有匹配的候选，换个关键词试试</div>':'')+
+  '</div>';
+}
+function modalSearchInput(v){
+  modal.query = v;
+  renderModal();
+  const inp = document.getElementById('m-food-q');
+  if(inp){ inp.focus(); try{ inp.setSelectionRange(inp.value.length, inp.value.length); }catch(e){} }
+}
+function selectFood(name){
+  const m = modal; if(!m) return;
+  const p = m.params||{};
+  const grams = parseFloat(m.grams)||0;
+  switch(p.action){
+    case 'edit-measurement': updateMeasurementFood(p.measurementId, name, null); break;
+    case 'manual-add': manualAddFood(name, grams||100); break;
+    case 'recipe-ingredient': addDraftIngredient(name, grams||100); break;
+    case 'recipe-seasoning': addDraftSeasoning(name, grams||5); break;
+    case 'plan-ingredient': addPlanIngredient(p.sessionId, name, grams||100); break;
+    case 'manual-ingredient': addManualIngredient(p.sessionId, name, grams||100); break;
+    case 'seasoning-add': recordSeasoning(p.sessionId, name, grams||10, 'direct'); break;
+  }
+  modal = null;
+  render();
+}
+
+function modalWeight(m){
+  const p = m.params||{};
+  const cur = getMeasurement(p.measurementId);
+  return scrim() + '<div class="dialog">'+
+    '<div class="sheet-title">修正重量</div>'+
+    '<div class="field mt12"><label>实际重量 (g)</label><input class="input" id="m-weight" type="number" value="'+(cur?cur.weight:'')+'" oninput="modal.grams=this.value"></div>'+
+    '<div class="row gap8 mt8"><button class="btn btn-secondary" style="flex:1" onclick="closeModal()">取消</button><button class="btn btn-primary" style="flex:2" onclick="applyWeight(\''+p.measurementId+'\')">确认</button></div>'+
+  '</div>';
+}
+function applyWeight(measurementId){
+  const m = getMeasurement(measurementId);
+  const g = parseFloat(modal.grams);
+  if(!m || !(g>0)){ toast('请输入有效重量','err'); return; }
+  updateMeasurementFood(measurementId, m.foodName, g);
+  modal=null; render();
+  toast('已修正重量','ok');
+}
+
+function modalMealType(m){
+  const p = m.params||{};
+  return scrim() + '<div class="sheet">'+sheetHead('选择餐次')+
+    '<div class="mt8">'+MEALS.map(mm=>'<div class="list-item" onclick="applyMealType(\''+mm.id+'\')"><div class="grow">'+mm.label+'</div>'+icon('chevR',18)+'</div>').join('')+'</div>'+
+  '</div>';
+}
+function applyMealType(mealId){
+  const p = (modal&&modal.params)||{};
+  if(p.action==='prep-meal'){ consumeDraft.prepMeal = mealId; }
+  else if(p.action==='consume-meal'){ if(consumeDraft[p.dishId]) consumeDraft[p.dishId].mealType=mealId; }
+  modal=null; render();
+}
+
+function modalPortion(m){
+  const p = m.params||{};
+  const cur = consumeDraft[p.dishId] ? consumeDraft[p.dishId].portion : 0.5;
+  return scrim() + '<div class="sheet">'+sheetHead('自定义食用比例')+
+    '<div class="t-caption mt8">输入实际食用的百分比</div>'+
+    '<div class="row gap8 mt8"><input class="input" id="m-portion" style="width:120px" type="number" placeholder="50" oninput="modal.grams=this.value"><span class="t-caption">%</span></div>'+
+    '<button class="btn btn-primary btn-block mt12" onclick="applyPortion(\''+p.dishId+'\')">确认</button>'+
+  '</div>';
+}
+function applyPortion(dishId){
+  const v = parseFloat(modal.grams);
+  if(!(v>0 && v<=100)){ toast('请输入 1-100 的比例','err'); return; }
+  if(consumeDraft[dishId]) consumeDraft[dishId].portion = r1(v/100);
+  modal=null; render();
+}
+
+function modalDate(m){
+  return scrim() + '<div class="sheet">'+sheetHead('选择日期')+
+    '<div class="mt8">'+[['今天',todayStr()],['昨天',yesterdayStr()]].map(d=>'<div class="list-item" onclick="toast(\'已切换到 '+d[0]+'（演示）\');closeModal()"><div class="grow">'+d[0]+'</div><span class="t-caption">'+d[1]+'</span></div>').join('')+'</div>'+
+    '<div class="field mt12"><label>自定义日期</label><input class="input" type="date" value="'+todayStr()+'"></div>'+
+  '</div>';
+}
+function yesterdayStr(){ const d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+function modalFilter(m){
+  const f = state.recipeFilter;
+  const cats = ['全部','家常菜','高蛋白','清淡','自定义'];
+  return scrim() + '<div class="sheet">'+sheetHead('筛选与排序')+
+    '<div class="mt8 mb4"><span class="bold" style="font-size:14px">分类</span></div>'+
+    '<div class="row gap8 wrap">'+cats.map(c=>'<button class="chip '+(f.category===c?'active':'')+'" onclick="state.recipeFilter.category=\''+c+'\';renderModal()">'+c+'</button>').join('')+'</div>'+
+    '<div class="mt12 mb4"><span class="bold" style="font-size:14px">烹饪方式</span></div>'+
+    '<div class="row gap8 wrap">'+['全部'].concat(METHODS).map(mm=>'<button class="chip '+(f.method===mm?'active':'')+'" onclick="state.recipeFilter.method=\''+mm+'\';renderModal()">'+mm+'</button>').join('')+'</div>'+
+    '<div class="mt12 mb4"><span class="bold" style="font-size:14px">排序</span></div>'+
+    '<div class="row gap8 wrap">'+['推荐','低热量','高蛋白'].map(s=>'<button class="chip '+(f.sort===s?'active':'')+'" onclick="state.recipeFilter.sort=\''+s+'\';renderModal()">'+s+'</button>').join('')+'</div>'+
+    '<div class="row gap8 mt16"><button class="btn btn-secondary" style="flex:1" onclick="resetRecipeFilter()">重置</button><button class="btn btn-primary" style="flex:2" onclick="applyRecipeFilter()">应用</button></div>'+
+  '</div>';
+}
+function resetRecipeFilter(){ state.recipeFilter={category:'全部',method:'全部',sort:'推荐',q:''}; modal=null; render(); }
+function applyRecipeFilter(){ save(); modal=null; render(); }
+
+function modalConfirm(m){
+  const p = m.params||{};
+  return scrim() + '<div class="dialog">'+
+    '<div class="sheet-title">'+esc(p.title||'确认')+'</div>'+
+    '<div class="t-sub mt8" style="text-align:center">'+esc(p.msg||'')+'</div>'+
+    '<div class="row gap8 mt16"><button class="btn btn-secondary" style="flex:1" onclick="closeModal()">取消</button><button class="btn btn-danger" style="flex:2" onclick="confirmAction()">确认</button></div>'+
+  '</div>';
+}
+function confirmAction(){
+  const p = (modal&&modal.params)||{};
+  switch(p.action){
+    case 'delete-recipe': removeCustomRecipe(p.recipeId); toast('已删除菜谱'); back(); break;
+    case 'remove-plan-ingredient': removePlanIngredient(p.sessionId, p.name); toast('已移除'); break;
+    case 'delete-session': deleteSession(p.sessionId); toast('已删除烹饪任务'); back(); break;
+    case 'unbind-device': state.device.connected=false; state.device.online=false; save(); toast('已解绑设备'); break;
+    case 'reset-data': store.clear(); state=seedState(); view={name:'home',params:{}}; stack=[]; modal=null; recipeDraft=null; consumeDraft={}; scan=null; toast('已重置，重新进入首次引导'); render(); break;
+    case 'reset-onboarding': state.onboardingDone=false; state.onboardStep=0; save(); modal=null; render(); break;
+    default: break;
+  }
+  modal=null; render();
+}
+
+function modalPermission(m){
+  const p = m.params||{};
+  return scrim() + '<div class="dialog">'+
+    '<div class="sheet-title">'+esc(p.name||'权限请求')+'</div>'+
+    '<div class="t-sub mt8" style="text-align:center;line-height:1.6">App 需要相应权限才能提供服务。演示环境不会真正访问系统权限。</div>'+
+    '<div class="row gap8 mt16"><button class="btn btn-secondary" style="flex:1" onclick="closeModal()">拒绝</button><button class="btn btn-primary" style="flex:2" onclick="toast(\'已授权\',\'ok\');closeModal()">允许</button></div>'+
+  '</div>';
+}
+
+function modalIntro(m){
+  return scrim() + '<div class="sheet">'+sheetHead('产品介绍')+
+    '<div class="t-sub mt8" style="line-height:1.8;color:var(--text)">Gall Companion 面向胆结石及胆囊健康关注人群，通过智能营养秤 + AI 识别降低饮食记录成本，帮助建立可持续的饮食习惯。</div>'+
+    '<div class="steps mt12">'+['菜谱规划 → 创建烹饪任务','智能秤称量 → AI 识别食材','备菜总结 → 整道菜营养','餐后确认摄入比例','饮食日志与营养报告'].map(t=>'<div class="step"><div class="dot" style="background:var(--accent);border-color:var(--accent);color:#fff">'+icon('check',12)+'</div><div class="grow"><div class="st-title">'+t+'</div></div></div>').join('')+'</div>'+
+    '<div class="t-caption mt12">'+nutTip()+'</div>'+
+    '<button class="btn btn-primary btn-block mt12" onclick="closeModal()">知道了</button>'+
+  '</div>';
+}
+function modalDevice(m){
+  return scrim() + '<div class="dialog">'+
+    '<div class="sheet-title">网络连接测试</div>'+
+    '<div class="t-sub mt8" style="text-align:center">'+icon('wifi',22)+'</div>'+
+    '<div class="t-sub mt8" style="text-align:center">Wi-Fi 信号正常 · 云端连接正常</div>'+
+    '<button class="btn btn-primary btn-block mt16" onclick="closeModal()">知道了</button>'+
+  '</div>';
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function boot(){
+  if(!view) view = {name:'home', params:{}};
+  render();
+}
+boot();
+</script>
+</body>
+</html>

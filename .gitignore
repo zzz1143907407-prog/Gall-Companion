@@ -1,0 +1,26 @@
+
+# macOS
+.DS_Store
+
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+dist/
+
+# Editor settings
+.vscode/
+# Large original nutrition dataset
+OpenNutrition/**/data/*.zip
+
+# Temporary food capture images
+NutritionWebClient/**/last_food_capture.jpg
