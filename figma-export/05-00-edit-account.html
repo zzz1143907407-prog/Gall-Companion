@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="05-00-edit-account.html">
+<meta name="gall-label" content="05.0 编辑个人资料 / Edit Account">
+<title>账号与资料 · Edit Account</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="no-nav"><div class="appbar"><div class="ab-side"><button class="iconbtn" onclick="back()" aria-label="返回"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="ab-title ellipsis">账号与资料</div><div class="ab-side right"></div></div><div class="screen-inner"><div class="card" style="text-align:center"><div class="ph-img" style="width:68px;height:68px;border-radius:50%;margin:0 auto;font-size:24px;font-weight:700;color:var(--text)">晓</div><div class="t-caption mt8">当前登录方式：手机号登录（演示）</div></div><div class="field mt16"><label>昵称</label><input class="input" value="陈晓" oninput="state.user.name=this.value;state.user.avatarInit=(this.value||'晓').slice(0,1)"></div><div class="field"><label>头像字符</label><input class="input" maxlength="2" value="晓" oninput="state.user.avatarInit=this.value"></div><div class="field"><label>手机号</label><input class="input" type="tel" value="13800138000" oninput="state.user.phone=this.value"></div><div class="field"><label>邮箱</label><input class="input" value="demo@gall.app" oninput="state.user.email=this.value"></div><button class="btn btn-primary btn-block" onclick="save();toast('个人资料已保存','ok');back()">保存资料</button><button class="btn btn-secondary btn-block mt12" style="color:#991b1b" onclick="openModal('confirm',{title:'退出登录',msg:'退出登录后将返回登录界面，本地饮食记录保留。',action:'logout'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> 退出登录</button></div></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"edit-account","params":{}},
+  stack: [{"name":"profile","params":{}}],
+  init: function(){
+    
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

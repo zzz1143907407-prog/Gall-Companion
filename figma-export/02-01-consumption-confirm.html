@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="02-01-consumption-confirm.html">
+<meta name="gall-label" content="02.1 餐后摄入确认 / Consumption Confirm">
+<title>确认实际摄入 · Consumption Confirm</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="no-nav"><div class="appbar"><div class="ab-side"><button class="iconbtn" onclick="back()" aria-label="返回"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="ab-title ellipsis">确认实际摄入</div><div class="ab-side right"></div></div><div class="screen-inner"><div class="t-caption mb12">备菜完成与暂存记录不会自动计入今日营养。确认实际食用比例/餐次后生成 Consumption，并按实际份量计算个人摄入 Risk。</div><div class="card mt12"><div class="row between"><span class="bold" style="font-size:16px">香菇鸡胸炖菜</span><span class="badge warn">待确认菜品</span></div><div class="row between mt4"><span class="t-caption">整道菜 384 kcal · 2 人份</span><button class="textbtn" style="min-height:28px;font-size:12.5px;padding:0 2px" onclick="push('meal-detail',{type:'dish',id:'id7xhzsgtwpb'})">菜品详情 →</button></div><div class="mt12 mb8"><span class="bold" style="font-size:14px">本次食用比例</span></div><div class="row gap6 wrap"><button class="chip " onclick="consumeDraft['id7xhzsgtwpb'].portion=0.25;render()">1/4</button><button class="chip active" onclick="consumeDraft['id7xhzsgtwpb'].portion=0.5;render()">1/2</button><button class="chip " onclick="consumeDraft['id7xhzsgtwpb'].portion=0.75;render()">3/4</button><button class="chip " onclick="consumeDraft['id7xhzsgtwpb'].portion=1;render()">全部</button><button class="chip " onclick="openModal('portion',{dishId:'id7xhzsgtwpb'})">自定义</button></div><div class="row between mt12"><span class="bold" style="font-size:14px">归入餐次</span><button class="btn btn-ghost btn-xs" onclick="openModal('meal-type',{action:'consume-meal',dishId:'id7xhzsgtwpb'})">晚餐</button></div><div class="card flat mt12 pad-sm"><div class="row between"><span class="t-caption">本次摄入估算</span><span class="badge risk-low">个人摄入估算 · 低风险估算</span></div><div class="t-caption mt4">能量 192 kcal · 脂肪 3.8g · 饱和脂肪 1.1g · 胆固醇 85mg</div></div><button class="btn btn-primary btn-block mt12" onclick="confirmDish('id7xhzsgtwpb')">确认本次摄入</button></div><div class="card mt12"><div class="row between"><span class="bold" style="font-size:16px">番茄炒蛋</span><span class="badge warn">部分确认 · 剩50%</span></div><div class="row between mt4"><span class="t-caption">整道菜 286 kcal · 2 人份</span><button class="textbtn" style="min-height:28px;font-size:12.5px;padding:0 2px" onclick="push('meal-detail',{type:'dish',id:'idkd8i5prwpa'})">菜品详情 →</button></div><div class="mt12 mb8"><span class="bold" style="font-size:14px">本次食用比例</span></div><div class="row gap6 wrap"><button class="chip " onclick="consumeDraft['idkd8i5prwpa'].portion=0.25;render()">1/4</button><button class="chip active" onclick="consumeDraft['idkd8i5prwpa'].portion=0.5;render()">全部剩余 50%</button><button class="chip " onclick="openModal('portion',{dishId:'idkd8i5prwpa'})">自定义</button></div><div class="row between mt12"><span class="bold" style="font-size:14px">归入餐次</span><button class="btn btn-ghost btn-xs" onclick="openModal('meal-type',{action:'consume-meal',dishId:'idkd8i5prwpa'})">午餐</button></div><div class="card flat mt12 pad-sm"><div class="row between"><span class="t-caption">本次摄入估算</span><span class="badge risk-low">个人摄入估算 · 低风险估算</span></div><div class="t-caption mt4">能量 143 kcal · 脂肪 10.1g · 饱和脂肪 2.3g · 胆固醇 186mg</div></div><button class="btn btn-primary btn-block mt12" onclick="confirmDish('idkd8i5prwpa')">确认本次摄入</button><button class="textbtn dark mt4" style="width:100%;font-size:13px" onclick="closeDishRemaining('idkd8i5prwpa')">剩余部分不再食用（结束待确认）</button></div><div class="mt16 mb4"><span class="bold">暂存自由扫描记录</span></div><div class="card mt8"><div class="row between"><span class="bold">苹果 (180g)</span><span class="badge outline">暂存记录</span></div><div class="row between mt6"><span class="t-caption">94 kcal · 饱和脂肪 0g · 胆固醇 0mg</span><span class="badge risk-low">低风险估算</span></div><div class="row between mt10"><span class="t-caption">归入餐次</span><button class="btn btn-ghost btn-xs" onclick="openModal('meal-type',{action:'pending-food-meal',pfId:'idgostmgjwpc'})">加餐</button></div><div class="row gap8 mt10"><button class="btn btn-primary btn-sm" style="flex:2" onclick="confirmPendingFood('idgostmgjwpc','snack')">确认计入摄入</button><button class="btn btn-secondary btn-sm" style="flex:1" onclick="deletePendingFood('idgostmgjwpc')">移除</button></div></div></div></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"consumption-confirm","params":{}},
+  stack: [{"name":"home","params":{}}],
+  init: function(){
+    
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

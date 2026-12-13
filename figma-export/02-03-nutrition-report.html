@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="02-03-nutrition-report.html">
+<meta name="gall-label" content="02.3 营养报告 / Nutrition Report">
+<title>营养报告 · Nutrition Report</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="no-nav"><div class="appbar"><div class="ab-side"><button class="iconbtn" onclick="back()" aria-label="返回"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="ab-title ellipsis">营养报告</div><div class="ab-side right"><button class="iconbtn" onclick="openModal('date-picker',{})" aria-label="日期"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/></svg></button></div></div><div class="screen-inner"><div class="card"><div class="row between"><div class="bold">当日已确认统计</div><span class="t-caption">2026-12-13</span></div><div class="row gap12 mt8" style="justify-content:space-between"><div class="col" style="flex:1"><div class="t-num">237</div><div class="t-caption">已确认</div></div><div class="col" style="flex:1"><div class="t-num">621</div><div class="t-caption">待确认</div></div><div class="col" style="flex:1"><div class="t-num">1800</div><div class="t-caption">目标</div></div></div><div class="row between mt8"><span class="t-caption">当日摄入 Risk</span><span class="badge risk-low">低风险估算</span></div></div><div class="mt16 mb8"><span class="bold">营养目标完成情况</span></div><div class="card"><div class="mb12"><div class="row between mb4"><span class="t-caption">能量 (kcal)</span><span class="t-caption">237 / 1800</span></div><div class="meter "><span style="width:13%"></span></div></div><div class="mb12"><div class="row between mb4"><span class="t-caption">总脂肪 (g)</span><span class="t-caption">10.5 / 45</span></div><div class="meter "><span style="width:23%"></span></div></div><div class="mb12"><div class="row between mb4"><span class="t-caption">饱和脂肪 (g)</span><span class="t-caption">2.3 / 15</span></div><div class="meter "><span style="width:15%"></span></div></div><div class="mb12"><div class="row between mb4"><span class="t-caption">胆固醇 (mg)</span><span class="t-caption">186 / 300</span></div><div class="meter "><span style="width:62%"></span></div></div><div class="mb12"><div class="row between mb4"><span class="t-caption">蛋白质 (g)</span><span class="t-caption">8.4 / 70</span></div><div class="meter "><span style="width:12%"></span></div></div><div class="mb12"><div class="row between mb4"><span class="t-caption">碳水 (g)</span><span class="t-caption">31.2 / 220</span></div><div class="meter "><span style="width:14%"></span></div></div><div class="mb12"><div class="row between mb4"><span class="t-caption">膳食纤维 (g)</span><span class="t-caption">6.1 / 25</span></div><div class="meter "><span style="width:24%"></span></div></div></div><div class="mt16 mb8"><span class="bold">近 7 天能量趋势</span></div><div class="card"><div class="trend-bar"><div class="tb"><div class="bar" style="height:0%"></div></div><div class="tb"><div class="bar" style="height:0%"></div></div><div class="tb"><div class="bar" style="height:0%"></div></div><div class="tb"><div class="bar" style="height:6%"></div></div><div class="tb"><div class="bar" style="height:7%"></div></div><div class="tb"><div class="bar" style="height:13%"></div></div><div class="tb"><div class="bar" style="height:13%"></div></div></div><div class="row" style="justify-content:space-between;margin-top:6px"><div class="t-caption" style="flex:1;text-align:center">12/7</div><div class="t-caption" style="flex:1;text-align:center">12/8</div><div class="t-caption" style="flex:1;text-align:center">12/9</div><div class="t-caption" style="flex:1;text-align:center">12/10</div><div class="t-caption" style="flex:1;text-align:center">12/11</div><div class="t-caption" style="flex:1;text-align:center">12/12</div><div class="t-caption" style="flex:1;text-align:center">12/13</div></div></div><div class="t-caption mt8">以上营养与 Risk 数值均为基于原型规则的营养估算提示，仅供参考，不构成临床或医疗诊断建议。 · 月度趋势与营养来源分析将于 V1.5 提供。</div></div></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"nutrition-report","params":{}},
+  stack: [{"name":"home","params":{}},{"name":"diary","params":{}}],
+  init: function(){
+    
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

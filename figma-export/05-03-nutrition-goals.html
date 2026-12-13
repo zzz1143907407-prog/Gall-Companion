@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="05-03-nutrition-goals.html">
+<meta name="gall-label" content="05.3 营养目标 / Nutrition Goals">
+<title>营养目标 · Nutrition Goals</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="no-nav"><div class="appbar"><div class="ab-side"><button class="iconbtn" onclick="back()" aria-label="返回"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="ab-title ellipsis">营养目标</div><div class="ab-side right"></div></div><div class="screen-inner"><div class="field"><label>能量目标 (kcal)</label><input class="input" type="number" value="1800" oninput="state.goals.kcal=parseInt(this.value||0)"></div><div class="field"><label>总脂肪目标 (g)</label><input class="input" type="number" value="45" oninput="state.goals.fat=parseInt(this.value||0)"></div><div class="field"><label>饱和脂肪参考上限 (g)</label><input class="input" type="number" value="15" oninput="state.goals.satFat=parseInt(this.value||0)"></div><div class="field"><label>胆固醇参考上限 (mg)</label><input class="input" type="number" value="300" oninput="state.goals.chol=parseInt(this.value||0)"></div><div class="field"><label>蛋白质目标 (g)</label><input class="input" type="number" value="70" oninput="state.goals.protein=parseInt(this.value||0)"></div><div class="field"><label>碳水目标 (g)</label><input class="input" type="number" value="220" oninput="state.goals.carbs=parseInt(this.value||0)"></div><div class="field"><label>膳食纤维目标 (g)</label><input class="input" type="number" value="25" oninput="state.goals.fiber=parseInt(this.value||0)"></div><div class="t-caption mb12">目标仅供个人营养参考，具体数值应结合专业医生或营养师建议设置。</div><button class="btn btn-primary btn-block" onclick="save();toast('营养目标已保存','ok');back()">保存</button></div></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"nutrition-goals","params":{}},
+  stack: [{"name":"profile","params":{}}],
+  init: function(){
+    
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

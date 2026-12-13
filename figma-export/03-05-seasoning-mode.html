@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="03-05-seasoning-mode.html">
+<meta name="gall-label" content="03.5 调味料称量 / Seasoning Mode">
+<title>调味料称量 · Seasoning Mode</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="no-nav"><div class="appbar"><div class="ab-side"><button class="iconbtn" onclick="back()" aria-label="返回"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="ab-title ellipsis">调味料称量</div><div class="ab-side right"></div></div><div class="screen-inner"><div class="seg"><button class="" onclick="scan.seasoningMethod='direct';render()">直接称量</button><button class="active" onclick="scan.seasoningMethod='diff';render()">前后重量差</button></div><div class="card flat mt12"><div class="t-caption mb8">方式 B：称量容器前后重量差计算取用量，并允许修正实际入菜量</div><div class="field"><label>容器取用前重量 (g)</label><input class="input" type="number" placeholder="例如 250" value="250" oninput="onSeasoningDiffInput('before',this.value)"></div><div class="field"><label>容器取用后重量 (g)</label><input class="input" type="number" placeholder="例如 240" value="244" oninput="onSeasoningDiffInput('after',this.value)"></div><div class="row between mb12"><span class="t-caption">计算取用量（前重 − 后重）</span><span class="bold mono">6 g</span></div><div class="field"><label>用户确认实际入菜量 (g) · 用于营养计算</label><input class="input" type="number" placeholder="可修正实际入菜克数" value="6" oninput="scan.diffActual=this.value;scan.diffActualEdited=true"></div><div class="mb8 mt12"><span class="bold" style="font-size:14px">选择调味料</span></div><div class="row gap8 wrap"><button class="chip " onclick="scan.selSeasoning='盐';render()">盐</button><button class="chip active green" onclick="scan.selSeasoning='生抽';render()">生抽</button><button class="chip " onclick="scan.selSeasoning='白糖';render()">白糖</button><button class="chip " onclick="scan.selSeasoning='香醋';render()">香醋</button><button class="chip " onclick="scan.selSeasoning='橄榄油';render()">橄榄油</button><button class="chip " onclick="scan.selSeasoning='大蒜';render()">大蒜</button><button class="chip " onclick="scan.selSeasoning='姜';render()">姜</button></div><button class="btn btn-primary btn-block mt12"  onclick="doRecordSeasoningDiff('id3r8rdcwwp9')">确认记录调味料</button></div><div class="t-caption mt8"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg> 营养计算严格采用用户确认的「实际入菜量」，而非容器取用差值。</div><div class="mt16 mb8"><span class="bold">已记录调味料（可微调实际入菜量）</span></div><div class="list"><div class="list-item static"><div class="grow"><div class="bold" style="font-weight:500">盐</div><div class="t-caption">直接称量</div></div><input class="input" style="width:70px;min-height:34px;height:34px;text-align:right" type="number" value="2" onchange="updateSeasoningActualGrams('id3r8rdcwwp9','idv1ubbigwpa',this.value);render()"><span class="t-caption">g</span><button class="iconbtn" style="width:34px;height:34px" onclick="removeSeasoning('id3r8rdcwwp9','idv1ubbigwpa')" aria-label="删除"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div><div class="list-item static"><div class="grow"><div class="bold" style="font-weight:500">生抽</div><div class="t-caption">前后差 120→115g · 计算 5g</div></div><input class="input" style="width:70px;min-height:34px;height:34px;text-align:right" type="number" value="5" onchange="updateSeasoningActualGrams('id3r8rdcwwp9','idw295icdwpa',this.value);render()"><span class="t-caption">g</span><button class="iconbtn" style="width:34px;height:34px" onclick="removeSeasoning('id3r8rdcwwp9','idw295icdwpa')" aria-label="删除"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div></div><button class="btn btn-secondary btn-block mt16" onclick="enterPreparationSummary('id3r8rdcwwp9')">完成调味料，进入备菜总结</button></div></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"seasoning-mode","params":{"sessionId":"id3r8rdcwwp9"}},
+  stack: [{"name":"scan","params":{}},{"name":"ingredient-list","params":{"sessionId":"id3r8rdcwwp9"}}],
+  init: function(){
+    scan={sessionId:'id3r8rdcwwp9',mode:'linked',status:'waiting',weight:null,measurement:null,errorType:null,originTab:'scan',seasoningMethod:'diff',diffBefore:'250',diffAfter:'244',diffActual:'6',diffActualEdited:true,selSeasoning:'生抽'};
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

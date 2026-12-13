@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="05-02-dietary-preferences.html">
+<meta name="gall-label" content="05.2 饮食偏好 / Dietary Preferences">
+<title>饮食偏好与过敏原 · Dietary Preferences</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="no-nav"><div class="appbar"><div class="ab-side"><button class="iconbtn" onclick="back()" aria-label="返回"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="ab-title ellipsis">饮食偏好与过敏原</div><div class="ab-side right"></div></div><div class="screen-inner"><div class="t-caption mb12">设置后将在菜谱详情与识别结果中触发轻量、非阻断的过敏原/忌口提醒（独立于营养 Risk）。</div><div class="mb8"><span class="bold">过敏原</span></div><div class="row gap8 wrap"><button class="chip active" onclick="toggleAllergen('花生')">花生</button><button class="chip " onclick="toggleAllergen('鸡蛋')">鸡蛋</button><button class="chip " onclick="toggleAllergen('牛奶')">牛奶</button><button class="chip " onclick="toggleAllergen('大豆')">大豆</button><button class="chip " onclick="toggleAllergen('海鲜')">海鲜</button><button class="chip " onclick="toggleAllergen('麸质')">麸质</button></div><div class="mt16 mb8"><span class="bold">忌口 / 少食</span></div><div class="row gap8 wrap"><button class="chip active" onclick="toggleAvoid('油炸')">油炸</button><button class="chip active" onclick="toggleAvoid('肥肉')">肥肉</button><button class="chip " onclick="toggleAvoid('内脏')">内脏</button><button class="chip " onclick="toggleAvoid('高糖')">高糖</button><button class="chip " onclick="toggleAvoid('酒精')">酒精</button><button class="chip " onclick="toggleAvoid('生冷')">生冷</button></div><button class="btn btn-primary btn-block mt20" onclick="state.onboardingTasks.prefsDone=true;save();toast('饮食偏好已保存','ok');back()">保存</button></div></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"dietary-preferences","params":{}},
+  stack: [{"name":"profile","params":{}}],
+  init: function(){
+    
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

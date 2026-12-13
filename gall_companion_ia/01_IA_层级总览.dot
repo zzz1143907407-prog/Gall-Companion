@@ -1,0 +1,75 @@
+digraph G {
+ graph [label="Gall Companion｜信息架构总览（页面层级）", labelloc="t", fontsize=24, fontname="Noto Sans CJK SC", rankdir=TB, bgcolor="white", pad="0.35", nodesep="0.32", ranksep="0.55", splines=polyline];
+ node [shape=box, style="rounded,filled", fillcolor="#F7F8FA", color="#667085", penwidth=1.1, fontname="Noto Sans CJK SC", fontsize=12, margin="0.14,0.10"];
+ edge [color="#667085", fontname="Noto Sans CJK SC", fontsize=9, arrowsize=0.7];
+ "app" [label="Gall Companion App", fillcolor="#DCEBFF", shape=oval];
+ "onboard" [label="首次引导 / 注册登录\n欢迎 → 产品介绍 → 智能秤 → 核心流程 → 隐私 → 注册登录", fillcolor="#FFF2CC"];
+ "app" -> "onboard" [label="未完成引导"];
+ "onboard" -> "home" [label="登录完成"];
+ "home" [label="L1 首页（Home）",fillcolor="#D9EAD3"];
+ "diary" [label="L1 日记（Diary）",fillcolor="#D9EAD3"];
+ "scan" [label="L1 扫描（Scan）",fillcolor="#D9EAD3"];
+ "community" [label="L1 社区（Community）",fillcolor="#D9EAD3"];
+ "profile" [label="L1 我的（Profile）",fillcolor="#D9EAD3"];
+ {rank=same; "home";"diary";"scan";"community";"profile";}
+ "app" -> "home" [label="主导航入口"];
+ "app" -> "diary" [label="主导航入口"];
+ "app" -> "scan" [label="主导航入口"];
+ "app" -> "community" [label="主导航入口"];
+ "app" -> "profile" [label="主导航入口"];
+ subgraph cluster_home {label="首页相关页面";fontname="Noto Sans CJK SC";color="#A9C8A4";
+ "recipe-library" [label="L2 菜谱库"];
+ "cooking-plan" [label="L2 烹饪计划"];
+ "meal-detail" [label="L2 摄入记录 / 菜品详情"];
+ "home-content" [label="L2 内容详情"];
+ "home" -> "recipe-library"; "home" -> "cooking-plan"; "home" -> "meal-detail"; "home" -> "home-content";
+ }
+ subgraph cluster_diary {label="日记相关页面";fontname="Noto Sans CJK SC";color="#A9C8A4";
+ "nutrition-report" [label="L2 营养报告"];
+ "consumption-confirm" [label="L2 确认实际摄入"];
+ "diary" -> "nutrition-report"; "diary" -> "consumption-confirm"; "diary" -> "meal-detail";
+ }
+ subgraph cluster_scan {label="扫描与识别流程";fontname="Noto Sans CJK SC";color="#E6C86E";
+ "device-connection" [label="L2 连接智能秤"];
+ "phone-camera-scan" [label="L2 手机拍照识别"];
+ "active-scan" [label="L3 扫描中 / 自动称重识别"];
+ "recognition-result" [label="L3 识别结果（待确认）"];
+ "scan" -> "device-connection"; "device-connection" -> "active-scan"; "device-connection" -> "phone-camera-scan"; "active-scan" -> "recognition-result"; "phone-camera-scan" -> "recognition-result";
+ }
+ subgraph cluster_cooking {label="菜谱与备菜子页面";fontname="Noto Sans CJK SC";color="#A9B8D0";
+ "recipe-detail" [label="L3 菜谱详情"];
+ "create-recipe" [label="L3 创建 / 编辑自定义菜谱"];
+ "ingredient-list" [label="L3 实际食材清单"];
+ "seasoning-mode" [label="L3 调味料称量"];
+ "preparation-summary" [label="L3 备菜总结"];
+ "recipe-library" -> "recipe-detail"; "recipe-library" -> "create-recipe";
+ "recipe-detail" -> "cooking-plan"; "recipe-detail" -> "create-recipe";
+ "cooking-plan" -> "ingredient-list"; "recognition-result" -> "ingredient-list";
+ "ingredient-list" -> "seasoning-mode"; "ingredient-list" -> "preparation-summary";
+ "seasoning-mode" -> "preparation-summary"; "preparation-summary" -> "consumption-confirm";
+ }
+ subgraph cluster_community {label="社区页面";fontname="Noto Sans CJK SC";color="#A9C8A4";
+ "content-detail" [label="L2 内容详情"];
+ "community" -> "content-detail";
+ }
+ subgraph cluster_profile {label="我的 / 设置页面";fontname="Noto Sans CJK SC";color="#A9B8D0";
+ "edit-account" [label="L2 账号与资料"];
+ "health-profile" [label="L2 健康档案"];
+ "dietary-preferences" [label="L2 饮食偏好与过敏原"];
+ "nutrition-goals" [label="L2 营养目标"];
+ "device-management" [label="L2 设备管理"];
+ "device-pairing" [label="L2 智能秤配网绑定"];
+ "reminder-settings" [label="L2 提醒设置"];
+ "favorites" [label="L2 我的收藏"];
+ "privacy-permissions" [label="L2 隐私与授权"];
+ "settings" [label="L2 设置"];
+ "help-about" [label="L2 帮助与关于"];
+ "profile" -> "edit-account"; "profile" -> "health-profile"; "profile" -> "dietary-preferences"; "profile" -> "nutrition-goals";
+ "profile" -> "device-management"; "profile" -> "reminder-settings"; "profile" -> "favorites"; "profile" -> "privacy-permissions"; "profile" -> "settings"; "profile" -> "help-about";
+ "device-management" -> "device-pairing";
+ }
+ "modal-layer" [label="Modal 弹层层（覆盖当前页面，不算独立页面）",fillcolor="#FCE4D6",shape=component];
+ "modal-types" [label="食品搜索｜重量修正｜餐次选择｜食用比例｜日期选择｜筛选排序\n确认对话框｜权限请求｜设备网络提示｜产品介绍｜快速补录｜选择烹饪任务",fillcolor="#FCE4D6"];
+ "app" -> "modal-layer" [label="页面内触发"];
+ "modal-layer" -> "modal-types";
+}

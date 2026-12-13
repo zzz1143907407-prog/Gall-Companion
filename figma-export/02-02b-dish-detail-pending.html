@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="02-02b-dish-detail-pending.html">
+<meta name="gall-label" content="02.2b 菜品详情（待确认）/ Dish Detail (Pending)">
+<title>菜品详情 · Dish Detail</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="no-nav"><div class="appbar"><div class="ab-side"><button class="iconbtn" onclick="back()" aria-label="返回"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="ab-title ellipsis">菜品详情</div><div class="ab-side right"></div></div><div class="screen-inner"><div class="card"><div class="row between"><span class="bold" style="font-size:17px">香菇鸡胸炖菜</span><span class="badge warn">待确认</span></div><div class="row between mt6"><span class="t-caption">炒 → 炖 · 2 人份</span><span class="badge risk-low">整道菜估算 · 低风险估算</span></div></div><div class="mt16 mb8"><span class="bold">整道菜营养估算</span></div><div class="nut-grid-top"><div class="nut-tile"><div class="v">384</div><div class="k">能量 kcal</div></div><div class="nut-tile"><div class="v">7.6</div><div class="k">总脂肪 g</div></div><div class="nut-tile"><div class="v">64</div><div class="k">蛋白质 g</div></div></div><div class="nut-grid-sub"><div class="nut-tile compact"><div class="v">2.1</div><div class="k">饱和脂肪 g</div></div><div class="nut-tile compact"><div class="v">170</div><div class="k">胆固醇 mg</div></div><div class="nut-tile compact"><div class="v">12.2</div><div class="k">碳水 g</div></div><div class="nut-tile compact"><div class="v">4.1</div><div class="k">膳食纤维 g</div></div></div><div class="t-caption mt4">个人实际摄入 Risk 将按确认的食用比例计算。以上营养与 Risk 数值均为基于原型规则的营养估算提示，仅供参考，不构成临床或医疗诊断建议。</div><div class="mt16 mb8"><span class="bold">食材记录</span></div><div class="list"><div class="list-item static"><div class="grow">鸡胸肉</div><span class="mono">200 g</span></div><div class="list-item static"><div class="grow">香菇</div><span class="mono">50 g</span></div><div class="list-item static"><div class="grow">胡萝卜</div><span class="mono">100 g</span></div></div><div class="mt16 mb8"><span class="bold">调味料记录</span></div><div class="list"><div class="list-item static"><div class="grow">盐</div><span class="mono">2 g</span></div></div><button class="btn btn-primary btn-block mt16" onclick="enterConsumptionConfirm()">去确认食用比例</button></div></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"meal-detail","params":{"type":"dish","id":"id7xhzsgtwpb"}},
+  stack: [{"name":"home","params":{}},{"name":"consumption-confirm","params":{}}],
+  init: function(){
+    
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="03-scan.html">
+<meta name="gall-label" content="03 扫描 / Scan">
+<title>扫描 · Scan</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="has-nav"><div class="appbar"><div class="ab-side"></div><div class="ab-title ellipsis">扫描</div><div class="ab-side right"></div></div><div class="screen-inner"><div class="row gap8 wrap"><span class="badge accent"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v3M6 21h12M12 7l-6 4M12 7l6 4"/><path d="M6 11l-3.2 6.4A3.5 3.5 0 006 22M18 11l3.2 6.4A3.5 3.5 0 0118 22"/></svg> Gall Scale 01</span><span class="badge accent">在线</span><span class="badge outline">电量 78%</span></div><div class="mt16 mb8"><span class="bold">选择扫描与采集方式</span></div><div class="card"><div class="row gap10 align-start"><div class="li-icon" style="width:40px;height:40px;background:var(--accent-tint);color:var(--accent)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 01-16 0z"/><path d="M12 4v2M8 4c0 1 .5 2 1.5 2M16 4c0 1-.5 2-1.5 2"/></svg></div><div class="grow"><div class="bold">关联菜谱扫描</div><div class="t-caption mt2">将称量结果关联到正式烹饪任务，独立记录实际重量</div></div></div><div class="card flat tap mt8" onclick="startLinkedScan('id3r8rdcwwp9')"><div class="row between"><span class="bold" style="font-size:14px">西兰花炒鸡胸</span><span class="badge">3 已采集</span></div><div class="row gap6 mt4 t-caption"><span>计划 4 种</span><span>·</span><span>焯水 → 炒</span></div></div></div><div class="card tap mt12" onclick="startFreeScan()"><div class="row gap10 align-start"><div class="li-icon" style="width:40px;height:40px;background:var(--surface);color:var(--text-2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><path d="M7 12h10"/></svg></div><div class="grow"><div class="bold">自由扫描（智能秤）</div><div class="t-caption mt2">无需菜谱或烹饪任务，识别后可加入任务、暂存或直接记录摄入</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></div></div><div class="card tap mt12" onclick="startPhoneCameraScan(null,'free')"><div class="row gap10 align-start"><div class="li-icon" style="width:40px;height:40px;background:var(--surface);color:var(--text-2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div class="grow"><div class="bold">手机拍照识别</div><div class="t-caption mt2">无智能秤时直接拍照并估算重量（支持三种确认出口）</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></div></div><button class="btn btn-ghost btn-block mt12" onclick="openModal('food-search',{action:'manual-free',grams:100})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> 手动搜索食品数据库</button><div class="card flat mt16"><div class="row between"><span class="t-caption">智能秤在线，可直接称量</span></div></div></div></div>
+  <div id="bottomnav" class=""><button class="nav-item " onclick="goTab('home')" aria-label="首页"><span class="n-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg></span>首页</button><button class="nav-item " onclick="goTab('diary')" aria-label="日记"><span class="n-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></span>日记</button><button class="nav-item active" onclick="goTab('scan')" aria-label="扫描"><span class="n-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><path d="M7 12h10"/></svg></span>扫描</button><button class="nav-item " onclick="goTab('community')" aria-label="社区"><span class="n-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/></svg></span>社区</button><button class="nav-item " onclick="goTab('profile')" aria-label="我的"><span class="n-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0116 0"/></svg></span>我的</button></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"scan","params":{}},
+  stack: [],
+  init: function(){
+    
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

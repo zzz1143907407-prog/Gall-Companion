@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="00-02-onboarding-product.html">
+<meta name="gall-label" content="00.2 了解产品 / Product Intro">
+<title>了解产品 · Onboarding</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="no-nav"><div class="ob"><div class="ob-hero"><div class="logo-mark"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 01-16 0z"/><path d="M12 4v2M8 4c0 1 .5 2 1.5 2M16 4c0 1-.5 2-1.5 2"/></svg></div><div class="t-title" style="font-size:24px">了解产品</div><div class="t-sub">从计划到摄入的完整闭环</div><div class="t-caption" style="font-size:14px;line-height:1.7;max-width:280px">菜谱规划 → 食材称量 → 烹饪 → 餐后确认 → 饮食管理，帮助你建立可持续的饮食习惯。</div></div><div class="ob-dots mb16"><span class=""></span><span class="active"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div><div class="row gap8"><button class="btn btn-secondary" style="flex:1" onclick="onboardPrev()">上一步</button><button class="btn btn-primary" style="flex:2" onclick="onboardNext()">下一步</button></div><button class="textbtn dark" style="margin-top:4px;width:100%" onclick="finishOnboarding('phone')">跳过引导</button></div></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"home","params":{}},
+  stack: [],
+  init: function(){
+    state.onboardingDone=false;state.onboardStep=1;
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

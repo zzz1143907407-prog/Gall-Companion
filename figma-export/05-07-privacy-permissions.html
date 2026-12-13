@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="05-07-privacy-permissions.html">
+<meta name="gall-label" content="05.7 隐私与授权 / Privacy &amp; Permissions">
+<title>隐私与授权 · Privacy &amp; Permissions</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="no-nav"><div class="appbar"><div class="ab-side"><button class="iconbtn" onclick="back()" aria-label="返回"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="ab-title ellipsis">隐私与授权</div><div class="ab-side right"></div></div><div class="screen-inner"><div class="card flat mb12"><div class="t-caption" style="line-height:1.6">你的食物记录与健康数据仅用于营养计算和反馈，不会用于医疗诊断，也不会在未授权时共享给第三方。</div></div><div class="card mt8"><div class="row between"><div class="grow"><div class="bold" style="font-weight:500">相机</div><div class="t-caption mt2">用于手机拍照识别食材</div></div><label class="switch"><input type="checkbox" checked onchange="openModal('permission',{key:'camera',name:'相机'})"><span class="track"></span></label></div></div><div class="card mt8"><div class="row between"><div class="grow"><div class="bold" style="font-weight:500">相册</div><div class="t-caption mt2">用于从相册选择食物图片</div></div><label class="switch"><input type="checkbox"  onchange="openModal('permission',{key:'photo',name:'相册'})"><span class="track"></span></label></div></div><div class="card mt8"><div class="row between"><div class="grow"><div class="bold" style="font-weight:500">通知</div><div class="t-caption mt2">用于餐后摄入确认提醒</div></div><label class="switch"><input type="checkbox" checked onchange="openModal('permission',{key:'notification',name:'通知'})"><span class="track"></span></label></div></div><div class="card mt8"><div class="row between"><div class="grow"><div class="bold" style="font-weight:500">健康数据</div><div class="t-caption mt2">用于个性化营养目标设置</div></div><label class="switch"><input type="checkbox" checked onchange="openModal('permission',{key:'health',name:'健康数据'})"><span class="track"></span></label></div></div></div></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"privacy-permissions","params":{}},
+  stack: [{"name":"profile","params":{}}],
+  init: function(){
+    
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

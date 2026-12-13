@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="gall-page" content="04-01-content-detail.html">
+<meta name="gall-label" content="04.1 内容详情 / Content Detail">
+<title>内容详情 · Content Detail</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="statusbar"><span class="sb-time">9:41</span><span class="sb-right"><span class="sb-dot"></span><span class="sb-dot"></span><span class="sb-dot"></span></span></div>
+  <div id="screen" class="no-nav"><div class="appbar"><div class="ab-side"><button class="iconbtn" onclick="back()" aria-label="返回"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="ab-title ellipsis">内容详情</div><div class="ab-side right"><button class="iconbtn fav-on" onclick="toggleFavArticle('a1')" aria-label="收藏"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M12 20s-7-4.6-9.2-9A5.2 5.2 0 0112 6.6 5.2 5.2 0 0121.2 11C19 15.4 12 20 12 20z"/></svg></button></div></div><div class="screen-inner"><div class="t-title" style="font-size:20px">胆囊健康人群的饮食原则</div><div class="row gap8 mt8 wrap"><span class="badge accent">精选科普</span><span class="badge outline">营养师</span><span class="grow"></span><span class="t-caption">李医生 · 注册营养师</span></div><div class="divider"></div><div class="t-sub" style="line-height:1.8;color:var(--text)">胆囊健康关注人群通常建议合理控制总脂肪与饱和脂肪摄入、保持规律进餐、增加膳食纤维。具体目标应结合个人耐受与医生/营养师建议设定，不能将单一固定上限套用到所有人。</div><div class="card flat mt16"><div class="t-caption" style="line-height:1.6"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg> 来源：平台审核营养知识库 · 李医生 · 注册营养师。本内容为健康科普参考，不构成医疗诊断或治疗建议。</div></div><div class="t-caption mt16" style="text-align:center">V1.0 仅开放精选内容只读与收藏；发帖、评论、点赞与关注将在 V2.0 开放。</div></div></div>
+  <div id="bottomnav" class="hidden"></div>
+</div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+window.GALL_PAGE = {
+  view: {"name":"content-detail","params":{"articleId":"a1"}},
+  stack: [{"name":"home","params":{}},{"name":"community","params":{}}],
+  init: function(){
+    
+  }
+};
+</script>
+<script src="shared/seed.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>
