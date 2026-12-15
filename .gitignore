@@ -24,3 +24,10 @@ OpenNutrition/**/data/*.zip
 
 # Temporary food capture images
 NutritionWebClient/**/last_food_capture.jpg.agents/mcp_config.json
+
+# Local MCP configuration
+.agents/mcp_config.json
+
+# Temporary food capture images
+NutritionWebClient/last_food_capture.jpg
+NutritionWebClient/tm_food/last_food_capture.jpg
