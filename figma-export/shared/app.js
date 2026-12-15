@@ -1246,7 +1246,7 @@ function renderHome(p){
 
     (pendCnt ? '<div class="card dashed mt12 tap" onclick="enterConsumptionConfirm()">'+
       '<div class="row between"><div class="row gap8"><span class="badge warn">待确认</span><span class="bold">'+pendCnt+' 项待确认摄入</span></div>'+icon('chevR',18)+'</div>'+
-      '<div class="t-caption mt4">包含已备菜菜品或暂存自由扫描，确认比例/餐次后计入今日营养</div></div>' : '' )+
+      '<div class="t-caption mt4">含已备菜菜品或暂存自由扫描，确认比例/餐次后计入今日营养</div></div>' : '' )+
 
     '<div class="mt16 mb8"><div class="row between"><span class="bold">今日烹饪计划</span><button class="textbtn" style="min-height:32px" onclick="push(\'recipe-library\')">去选菜谱</button></div></div>'+
     (sessions.length ? sessions.map(s=>{
