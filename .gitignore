@@ -20,10 +20,11 @@ dist/
 # Editor settings
 .vscode/
 # Large original nutrition dataset
-OpenNutrition/**/data/*.zip
+/05-Technical/OpenNutrition/**/data/*.zip
 
 # Temporary food capture images
-NutritionWebClient/**/last_food_capture.jpg.agents/mcp_config.json
+/05-Technical/NutritionWebClient/last_food_capture.jpg
+/05-Technical/NutritionWebClient/tm_food/last_food_capture.jpg
 
 # Local MCP configuration
 .agents/mcp_config.json
