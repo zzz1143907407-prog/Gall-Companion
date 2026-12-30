@@ -1,0 +1,167 @@
+/*
+ * Gall Companion — Design System Tokens
+ * Visual authority: ../../DESIGN.md (§3–§6, §12).
+ * Component usage: ../../Component-Usage.md.
+ * Token values are the implementation source per ../../DESIGN.md §15.
+ * Do not add ad-hoc visual values here without a corresponding DESIGN.md decision.
+ */
+
+:root {
+  /* Brand */
+  --color-brand-primary: #FED415;
+  --color-brand-secondary: #6DACAA;
+  /* Derived soft supporting surface: existing pale teal supporting token used by
+     the "Supporting" badge variant (../../DESIGN.md §3.1; ../docs/decisions.md). */
+  --color-brand-secondary-soft: #E2F0EF;
+  /* Derived strong supporting accent: brand teal #6DACAA is <3:1 against white
+     and the secondary surface, so progress fills and accent text/icons use this
+     focus-teal value. Documented in ../docs/decisions.md; do not use as body text
+     without re-checking the rendered pair. */
+  --color-brand-secondary-strong: #287B8A;
+
+  /* Text */
+  --color-text-primary: #272831;
+  --color-text-secondary: #626570;
+  --color-text-tertiary: #858995;
+  --color-text-disabled: #A8ABB2;
+
+  /* Surface */
+  --color-canvas: #F7F9FC;
+  --color-surface-primary: #FFFFFF;
+  --color-surface-secondary: #F0F4F8;
+
+  /* Border */
+  --color-border-default: #E3E8EF;
+  --color-border-strong: #C8CED8;
+
+  /* System feedback */
+  --color-success: #5FC756;
+  --color-success-bg: #EAF7E8;
+  --color-success-text: #287B28;
+  --color-warning: #FDA014;
+  --color-warning-bg: #FFF3DC;
+  --color-warning-text: #995600;
+  --color-error: #E14535;
+  --color-error-bg: #FCE9E6;
+  --color-error-text: #B52D22;
+
+  /* Decorative fills — restricted decoration only (../../DESIGN.md §3.1) */
+  --color-decor-yellow: #FFDA00;
+  --color-decor-red: #FF4141;
+  --color-decor-pink: #FFBAC4;
+  --color-decor-sky: #91D8EC;
+  --color-decor-green: #16AB59;
+  --color-decor-sunbeam: #FFE54D;
+
+  /* Focus */
+  --color-focus-ring: #287B8A;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Overlay scrim (derived from text-primary for modal isolation) */
+  --color-scrim: rgba(39, 40, 49, 0.52);
+
+  /* Typography — families (../../DESIGN.md §4.1, §4.2)
+     English: SF Pro Text (system font, never loaded from a webfont service).
+     Chinese: PingFang SC (system font, never loaded from a webfont service).
+     Display and body intentionally share one bilingual stack; Latin glyphs use
+     SF Pro Text and Chinese glyphs fall back to PingFang SC. JetBrains Mono is
+     reserved for code and technical identifiers, not ordinary nutrition numbers. */
+  --font-display: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Typography — weights (../../DESIGN.md §4.3) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Typography — scale (../../DESIGN.md §4.3) */
+  --type-display-size: 32px;
+  --type-display-line: 40px;
+  --type-heading-lg-size: 28px;
+  --type-heading-lg-line: 36px;
+  --type-heading-md-size: 24px;
+  --type-heading-md-line: 32px;
+  --type-heading-sm-size: 20px;
+  --type-heading-sm-line: 28px;
+  --type-body-lg-size: 18px;
+  --type-body-lg-line: 27px;
+  --type-body-md-size: 16px;
+  --type-body-md-line: 24px;
+  --type-body-sm-size: 14px;
+  --type-body-sm-line: 21px;
+  --type-caption-size: 12px;
+  --type-caption-line: 18px;
+
+  /* Layering (structural; native dialog uses the top layer) */
+  --z-dock: 20;
+  --z-toast: 60;
+
+  /* Spacing — 4px base (../../DESIGN.md §5.1) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius (../../DESIGN.md §6.1) */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Component radii — semantic aliases (../../DESIGN.md §6.1) */
+  --radius-input: 16px;
+  --radius-card: 20px;
+  --radius-feature: 24px;
+  --radius-sheet: 24px;
+
+  /* Shadows (../../DESIGN.md §6.3) */
+  --shadow-card: none;
+  --shadow-feature: 0 2px 0 #272831;
+  --shadow-button: 0 4px 0 #272831;
+  --shadow-overlay: 0 8px 24px rgba(39, 40, 49, .12);
+  --shadow-dock: 0 6px 24px rgba(39, 40, 49, .12);
+
+  /* Layout (../../DESIGN.md §5.1) */
+  --page-padding-x: 20px;
+  --page-padding-top: 16px;
+  --page-padding-x-compact: 16px;
+  --page-padding-x-standard: 20px;
+  --page-padding-bottom-extra: 16px;
+  --section-gap: 32px;
+  --touch-target-min: 44px;
+  --bottom-dock-height: 72px;
+
+  /* Component sizing (../../DESIGN.md §8; ../../Component-Usage.md) */
+  --button-height-sm: 36px;
+  --button-height-md: 44px;
+  --button-height-lg: 52px;
+  --input-height: 50px;
+  --checkbox-size: 22px;
+  --progress-height: 8px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-size-xl: 32px;
+
+  /* Motion (../../DESIGN.md §12) */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-slow: 240ms;
+  --motion-sheet: 280ms;
+  --motion-emphasis: 320ms;
+  --ease-standard: ease-in-out;
+  --ease-out: ease-out;
+  --ease-sheet: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

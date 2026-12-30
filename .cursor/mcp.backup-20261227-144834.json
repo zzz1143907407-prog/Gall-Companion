@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "figwright": {
+      "command": "/opt/homebrew/opt/node/bin/npx",
+      "args": [
+        "-y",
+        "@figwright/mcp@latest"
+      ]
+    }
+  }
+}

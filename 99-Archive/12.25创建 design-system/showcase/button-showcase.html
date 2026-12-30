@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Gall Companion Design System — Button component showcase and visual QA surface.">
+  <title>Gall Companion — Button Showcase</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FED415'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23272831'/%3E%3C/svg%3E">
+
+  <!-- Preview fonts only: JetBrains Mono for technical labels and Noto Sans SC as a
+       cross-platform Chinese fallback. SF Pro Text and PingFang SC are system fonts
+       and are never requested from Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="button-showcase.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to showcase content</a>
+
+  <div class="page">
+    <header class="hero">
+      <div class="hero__copy">
+        <div class="eyebrow">
+          <span class="pill pill--brand">Foundations · Pilot 01</span>
+          <span class="eyebrow__path">design-system / button</span>
+        </div>
+        <h1 class="hero__title">
+          Button
+          <span class="hero__title-zh" lang="zh-Hans">按钮</span>
+        </h1>
+        <p class="hero__lead">
+          One reusable action component for Gall Companion. Brand yellow leads, neutral surfaces support,
+          and every control stays clear, calm, and touch-friendly.
+        </p>
+        <p class="hero__lead-zh" lang="zh-Hans">
+          可复用的操作按钮组件：以品牌黄引导主操作，以中性色支撑次要操作，并保持清晰的触控与无障碍体验。
+        </p>
+        <ul class="hero__facts" aria-label="Button pilot summary">
+          <li><strong>4</strong> variants</li>
+          <li><strong>3</strong> sizes</li>
+          <li><strong>44 px</strong> min target</li>
+          <li><strong>AA</strong> baseline</li>
+        </ul>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <span class="art-shape art-shape--yellow"></span>
+        <span class="art-shape art-shape--pink"></span>
+        <span class="art-shape art-shape--teal"></span>
+        <span class="art-shape art-shape--sky"></span>
+      </div>
+    </header>
+
+    <main class="showcase" id="main" tabindex="-1">
+
+      <!-- 01 · Variants x sizes -->
+      <section class="panel" id="variants" aria-labelledby="variants-title">
+        <header class="section-head">
+          <span class="section-index" aria-hidden="true">01</span>
+          <div>
+            <h2 id="variants-title">Variants × sizes</h2>
+            <p>
+              Four action roles, three sizes. Small keeps its 36px visual height while its interactive
+              target expands to 44×44px without changing the pill.
+            </p>
+          </div>
+        </header>
+
+        <div class="variant-grid">
+          <article class="variant-card">
+            <div class="variant-card__head">
+              <h3>Primary <span lang="zh-Hans">主要操作</span></h3>
+              <p>Main action in a view. Brand yellow with charcoal text.</p>
+            </div>
+            <div class="sample-list">
+              <div class="sample-row">
+                <span class="size-meta">Small · 36px</span>
+                <button class="gc-button gc-button--primary gc-button--sm" type="button" data-demo="Primary · Small clicked (demo only)">Save meal</button>
+              </div>
+              <div class="sample-row">
+                <span class="size-meta">Medium · 44px</span>
+                <button class="gc-button gc-button--primary gc-button--md" type="button" data-demo="Primary · Medium clicked (demo only)">Save meal</button>
+              </div>
+              <div class="sample-row">
+                <span class="size-meta">Large · 52px</span>
+                <button class="gc-button gc-button--primary gc-button--lg" type="button" data-demo="Primary · Large clicked (demo only)">Save meal</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="variant-card">
+            <div class="variant-card__head">
+              <h3>Secondary <span lang="zh-Hans">次要操作</span></h3>
+              <p>Supporting action. White surface with a 1px default border.</p>
+            </div>
+            <div class="sample-list">
+              <div class="sample-row">
+                <span class="size-meta">Small · 36px</span>
+                <button class="gc-button gc-button--secondary gc-button--sm" type="button" data-demo="Secondary · Small clicked (demo only)">View details</button>
+              </div>
+              <div class="sample-row">
+                <span class="size-meta">Medium · 44px</span>
+                <button class="gc-button gc-button--secondary gc-button--md" type="button" data-demo="Secondary · Medium clicked (demo only)">View details</button>
+              </div>
+              <div class="sample-row">
+                <span class="size-meta">Large · 52px</span>
+                <button class="gc-button gc-button--secondary gc-button--lg" type="button" data-demo="Secondary · Large clicked (demo only)">View details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="variant-card">
+            <div class="variant-card__head">
+              <h3>Tertiary <span lang="zh-Hans">文字操作</span></h3>
+              <p>Low-emphasis inline action. Transparent surface with charcoal text.</p>
+            </div>
+            <div class="sample-list">
+              <div class="sample-row">
+                <span class="size-meta">Small · 36px</span>
+                <button class="gc-button gc-button--tertiary gc-button--sm" type="button" data-demo="Tertiary · Small clicked (demo only)">Cancel</button>
+              </div>
+              <div class="sample-row">
+                <span class="size-meta">Medium · 44px</span>
+                <button class="gc-button gc-button--tertiary gc-button--md" type="button" data-demo="Tertiary · Medium clicked (demo only)">Cancel</button>
+              </div>
+              <div class="sample-row">
+                <span class="size-meta">Large · 52px</span>
+                <button class="gc-button gc-button--tertiary gc-button--lg" type="button" data-demo="Tertiary · Large clicked (demo only)">Cancel</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="variant-card">
+            <div class="variant-card__head">
+              <h3>Destructive <span lang="zh-Hans">危险操作</span></h3>
+              <p>Error semantic treatment with an explicit label, for irreversible actions only.</p>
+            </div>
+            <div class="sample-list">
+              <div class="sample-row">
+                <span class="size-meta">Small · 36px</span>
+                <button class="gc-button gc-button--destructive gc-button--sm" type="button" data-demo="Destructive · Small clicked — nothing was deleted (demo only)">Delete entry</button>
+              </div>
+              <div class="sample-row">
+                <span class="size-meta">Medium · 44px</span>
+                <button class="gc-button gc-button--destructive gc-button--md" type="button" data-demo="Destructive · Medium clicked — nothing was deleted (demo only)">Delete entry</button>
+              </div>
+              <div class="sample-row">
+                <span class="size-meta">Large · 52px</span>
+                <button class="gc-button gc-button--destructive gc-button--lg" type="button" data-demo="Destructive · Large clicked — nothing was deleted (demo only)">Delete entry</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout">
+          <div>
+            <strong>Optional brand emphasis</strong>
+            <p>
+              The hard-offset feature shadow is reserved for a high-emphasis primary moment,
+              not applied to every primary button.
+            </p>
+          </div>
+          <button class="gc-button gc-button--primary gc-button--emphasis gc-button--lg" type="button" data-demo="Emphasis primary clicked (demo only)">
+            <span class="gc-button__icon" data-icon="scan" aria-hidden="true"></span>
+            <span class="gc-button__label">Start scan</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 02 · State rack -->
+      <section class="panel" id="states" aria-labelledby="states-title">
+        <header class="section-head">
+          <span class="section-index" aria-hidden="true">02</span>
+          <div>
+            <h2 id="states-title">State rack</h2>
+            <p>
+              Visual QA states. Hover, pressed, and focus-visible samples use the showcase-only
+              <code>data-force-state</code> hook; production buttons use native interaction states.
+            </p>
+          </div>
+        </header>
+
+        <div class="state-grid">
+          <!-- Primary states -->
+          <article class="state-card">
+            <h3>Primary</h3>
+            <div class="state-list">
+              <div class="state-item">
+                <span class="state-label">Default</span>
+                <button class="gc-button gc-button--primary gc-button--md" type="button" data-demo="Primary · Default clicked (demo only)">Save meal</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Hover <em>forced</em></span>
+                <button class="gc-button gc-button--primary gc-button--md" type="button" data-force-state="hover" data-demo="Primary · Hover clicked (demo only)">Save meal</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Pressed <em>forced</em></span>
+                <button class="gc-button gc-button--primary gc-button--md" type="button" data-force-state="pressed" data-demo="Primary · Pressed clicked (demo only)">Save meal</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Focus-visible <em>forced</em></span>
+                <button class="gc-button gc-button--primary gc-button--md" type="button" data-force-state="focus" data-demo="Primary · Focus clicked (demo only)">Save meal</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Loading</span>
+                <button class="gc-button gc-button--primary gc-button--md is-loading" type="button" aria-busy="true" aria-disabled="true">
+                  <span class="gc-button__spinner" aria-hidden="true"></span>
+                  <span class="gc-button__label">Save meal</span>
+                </button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Disabled</span>
+                <button class="gc-button gc-button--primary gc-button--md" type="button" disabled>Save meal</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Success</span>
+                <button class="gc-button gc-button--primary gc-button--md is-success" type="button">
+                  <span class="gc-button__icon" data-icon="check" aria-hidden="true"></span>
+                  <span class="gc-button__label">Saved</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Secondary states -->
+          <article class="state-card">
+            <h3>Secondary</h3>
+            <div class="state-list">
+              <div class="state-item">
+                <span class="state-label">Default</span>
+                <button class="gc-button gc-button--secondary gc-button--md" type="button" data-demo="Secondary · Default clicked (demo only)">View details</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Hover <em>forced</em></span>
+                <button class="gc-button gc-button--secondary gc-button--md" type="button" data-force-state="hover" data-demo="Secondary · Hover clicked (demo only)">View details</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Pressed <em>forced</em></span>
+                <button class="gc-button gc-button--secondary gc-button--md" type="button" data-force-state="pressed" data-demo="Secondary · Pressed clicked (demo only)">View details</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Focus-visible <em>forced</em></span>
+                <button class="gc-button gc-button--secondary gc-button--md" type="button" data-force-state="focus" data-demo="Secondary · Focus clicked (demo only)">View details</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Loading</span>
+                <button class="gc-button gc-button--secondary gc-button--md is-loading" type="button" aria-busy="true" aria-disabled="true">
+                  <span class="gc-button__spinner" aria-hidden="true"></span>
+                  <span class="gc-button__label">View details</span>
+                </button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Disabled</span>
+                <button class="gc-button gc-button--secondary gc-button--md" type="button" disabled>View details</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Success</span>
+                <button class="gc-button gc-button--secondary gc-button--md is-success" type="button">
+                  <span class="gc-button__icon" data-icon="check" aria-hidden="true"></span>
+                  <span class="gc-button__label">Saved</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tertiary states -->
+          <article class="state-card">
+            <h3>Tertiary</h3>
+            <div class="state-list">
+              <div class="state-item">
+                <span class="state-label">Default</span>
+                <button class="gc-button gc-button--tertiary gc-button--md" type="button" data-demo="Tertiary · Default clicked (demo only)">Cancel</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Hover <em>forced</em></span>
+                <button class="gc-button gc-button--tertiary gc-button--md" type="button" data-force-state="hover" data-demo="Tertiary · Hover clicked (demo only)">Cancel</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Pressed <em>forced</em></span>
+                <button class="gc-button gc-button--tertiary gc-button--md" type="button" data-force-state="pressed" data-demo="Tertiary · Pressed clicked (demo only)">Cancel</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Focus-visible <em>forced</em></span>
+                <button class="gc-button gc-button--tertiary gc-button--md" type="button" data-force-state="focus" data-demo="Tertiary · Focus clicked (demo only)">Cancel</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Loading</span>
+                <button class="gc-button gc-button--tertiary gc-button--md is-loading" type="button" aria-busy="true" aria-disabled="true">
+                  <span class="gc-button__spinner" aria-hidden="true"></span>
+                  <span class="gc-button__label">Cancel</span>
+                </button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Disabled</span>
+                <button class="gc-button gc-button--tertiary gc-button--md" type="button" disabled>Cancel</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Success</span>
+                <button class="gc-button gc-button--tertiary gc-button--md is-success" type="button">
+                  <span class="gc-button__icon" data-icon="check" aria-hidden="true"></span>
+                  <span class="gc-button__label">Saved</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Destructive states -->
+          <article class="state-card">
+            <h3>Destructive</h3>
+            <div class="state-list">
+              <div class="state-item">
+                <span class="state-label">Default</span>
+                <button class="gc-button gc-button--destructive gc-button--md" type="button" data-demo="Destructive · Default clicked — nothing was deleted (demo only)">Delete entry</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Hover <em>forced</em></span>
+                <button class="gc-button gc-button--destructive gc-button--md" type="button" data-force-state="hover" data-demo="Destructive · Hover clicked — nothing was deleted (demo only)">Delete entry</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Pressed <em>forced</em></span>
+                <button class="gc-button gc-button--destructive gc-button--md" type="button" data-force-state="pressed" data-demo="Destructive · Pressed clicked — nothing was deleted (demo only)">Delete entry</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Focus-visible <em>forced</em></span>
+                <button class="gc-button gc-button--destructive gc-button--md" type="button" data-force-state="focus" data-demo="Destructive · Focus clicked — nothing was deleted (demo only)">Delete entry</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Loading</span>
+                <button class="gc-button gc-button--destructive gc-button--md is-loading" type="button" aria-busy="true" aria-disabled="true">
+                  <span class="gc-button__spinner" aria-hidden="true"></span>
+                  <span class="gc-button__label">Delete entry</span>
+                </button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Disabled</span>
+                <button class="gc-button gc-button--destructive gc-button--md" type="button" disabled>Delete entry</button>
+              </div>
+              <div class="state-item">
+                <span class="state-label">Success</span>
+                <button class="gc-button gc-button--destructive gc-button--md is-success" type="button">
+                  <span class="gc-button__icon" data-icon="check" aria-hidden="true"></span>
+                  <span class="gc-button__label">Removed</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="async-demo">
+          <div class="async-demo__copy">
+            <span class="eyebrow eyebrow--small">Live behavior</span>
+            <h3>Loading → success</h3>
+            <p>
+              Click once. Duplicate activation is blocked while loading, focus and width are preserved,
+              and completion is confirmed with text and color. Demo only — no data is saved.
+            </p>
+          </div>
+          <div class="async-demo__stage">
+            <div class="async-demo__slot" id="async-slot"></div>
+            <p class="async-demo__status" id="async-status" role="status" aria-live="polite" aria-atomic="true">
+              Ready — demo only, no data is saved.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · Icons and labels -->
+      <section class="panel" id="content" aria-labelledby="content-title">
+        <header class="section-head">
+          <span class="section-index" aria-hidden="true">03</span>
+          <div>
+            <h2 id="content-title">Icons, languages &amp; content slots</h2>
+            <p>
+              Text-only, leading icon, trailing icon, and icon-only forms share the same pill proportions.
+              Icons inherit currentColor and use a 1.8px rounded outline.
+            </p>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <article class="subcard">
+            <h3>Content combinations</h3>
+            <p>Optional icons never replace a clear accessible name.</p>
+
+            <div class="combo-list">
+              <div class="combo-row">
+                <span class="combo-label">Text only</span>
+                <button class="gc-button gc-button--primary gc-button--md" type="button" data-demo="Text-only button clicked (demo only)">Add meal</button>
+              </div>
+
+              <div class="combo-row">
+                <span class="combo-label">Leading icon</span>
+                <button class="gc-button gc-button--primary gc-button--md" type="button" data-demo="Leading-icon button clicked (demo only)">
+                  <span class="gc-button__icon" data-icon="plus" aria-hidden="true"></span>
+                  <span class="gc-button__label">Add meal</span>
+                </button>
+              </div>
+
+              <div class="combo-row">
+                <span class="combo-label">Trailing icon</span>
+                <button class="gc-button gc-button--secondary gc-button--md" type="button" data-demo="Trailing-icon button clicked (demo only)">
+                  <span class="gc-button__label">Continue</span>
+                  <span class="gc-button__icon" data-icon="arrowRight" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="combo-row combo-row--icons">
+                <span class="combo-label">Icon only</span>
+                <div class="icon-only-list">
+                  <div class="icon-only-sample">
+                    <button class="gc-button gc-button--primary gc-button--sm gc-button--icon-only" type="button" aria-label="More options (small)" data-demo="Icon-only small clicked (demo only)">
+                      <span class="gc-button__icon" data-icon="more" aria-hidden="true"></span>
+                    </button>
+                    <span class="icon-only-caption">SM · 36 visual<br>44 target</span>
+                  </div>
+                  <div class="icon-only-sample">
+                    <button class="gc-button gc-button--primary gc-button--md gc-button--icon-only" type="button" aria-label="More options (medium)" data-demo="Icon-only medium clicked (demo only)">
+                      <span class="gc-button__icon" data-icon="more" aria-hidden="true"></span>
+                    </button>
+                    <span class="icon-only-caption">MD · 44</span>
+                  </div>
+                  <div class="icon-only-sample">
+                    <button class="gc-button gc-button--primary gc-button--lg gc-button--icon-only" type="button" aria-label="More options (large)" data-demo="Icon-only large clicked (demo only)">
+                      <span class="gc-button__icon" data-icon="more" aria-hidden="true"></span>
+                    </button>
+                    <span class="icon-only-caption">LG · 52</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="inline-note">
+              Icon-only controls always carry an <code>aria-label</code>. The small icon-only button keeps its
+              36px pill while the hit area extends to 44×44px.
+            </p>
+          </article>
+
+          <article class="subcard">
+            <h3>Bilingual labels</h3>
+            <p>English uses SF Pro Text; Chinese uses PingFang SC. Labels stay on one line.</p>
+
+            <div class="bilingual-list">
+              <div class="bilingual-row">
+                <span class="bilingual-label">Primary</span>
+                <div class="bilingual-pair">
+                  <button class="gc-button gc-button--primary gc-button--md" type="button" lang="zh-Hans" data-demo="主按钮中文示例 clicked (demo only)">保存餐食</button>
+                  <button class="gc-button gc-button--primary gc-button--md" type="button" data-demo="Primary English sample clicked (demo only)">Save meal</button>
+                </div>
+              </div>
+              <div class="bilingual-row">
+                <span class="bilingual-label">Secondary</span>
+                <div class="bilingual-pair">
+                  <button class="gc-button gc-button--secondary gc-button--md" type="button" lang="zh-Hans" data-demo="次按钮中文示例 clicked (demo only)">继续扫描</button>
+                  <button class="gc-button gc-button--secondary gc-button--md" type="button" data-demo="Secondary English sample clicked (demo only)">Continue scanning</button>
+                </div>
+              </div>
+              <div class="bilingual-row">
+                <span class="bilingual-label">Tertiary</span>
+                <div class="bilingual-pair">
+                  <button class="gc-button gc-button--tertiary gc-button--md" type="button" lang="zh-Hans" data-demo="文字按钮中文示例 clicked (demo only)">查看详情</button>
+                  <button class="gc-button gc-button--tertiary gc-button--md" type="button" data-demo="Tertiary English sample clicked (demo only)">View details</button>
+                </div>
+              </div>
+              <div class="bilingual-row">
+                <span class="bilingual-label">Destructive</span>
+                <div class="bilingual-pair">
+                  <button class="gc-button gc-button--destructive gc-button--md" type="button" lang="zh-Hans" data-demo="危险操作中文示例 clicked — nothing was deleted (demo only)">删除条目</button>
+                  <button class="gc-button gc-button--destructive gc-button--md" type="button" data-demo="Destructive English sample clicked — nothing was deleted (demo only)">Delete item</button>
+                </div>
+              </div>
+              <div class="bilingual-row">
+                <span class="bilingual-label">Long label</span>
+                <div class="bilingual-pair">
+                  <button class="gc-button gc-button--primary gc-button--md" type="button" lang="zh-Hans" data-demo="长标签中文示例 clicked (demo only)">保存并继续添加</button>
+                  <button class="gc-button gc-button--primary gc-button--md" type="button" data-demo="Long English label clicked (demo only)">Save and add more</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04 · Interactive playground -->
+      <section class="panel" id="playground" aria-labelledby="playground-title">
+        <header class="section-head">
+          <span class="section-index" aria-hidden="true">04</span>
+          <div>
+            <h2 id="playground-title">Interactive playground</h2>
+            <p>
+              Configure the button and click it to test native hover, press, and focus states.
+              The preview is rendered live with <code>GCButton.create()</code>.
+            </p>
+          </div>
+        </header>
+
+        <div class="playground">
+          <form class="playground__controls" id="playground-form" aria-label="Button preview controls">
+            <fieldset class="control-group">
+              <legend>Variant</legend>
+              <div class="choice-row">
+                <label class="choice">
+                  <input type="radio" name="variant" value="primary" checked>
+                  <span>Primary</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="variant" value="secondary">
+                  <span>Secondary</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="variant" value="tertiary">
+                  <span>Tertiary</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="variant" value="destructive">
+                  <span>Destructive</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend>Size</legend>
+              <div class="choice-row">
+                <label class="choice">
+                  <input type="radio" name="size" value="sm">
+                  <span>Small</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="size" value="md" checked>
+                  <span>Medium</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="size" value="lg">
+                  <span>Large</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend>Language</legend>
+              <div class="choice-row">
+                <label class="choice">
+                  <input type="radio" name="language" value="en" checked>
+                  <span lang="en">English</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="language" value="zh">
+                  <span lang="zh-Hans">中文</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend>Content</legend>
+              <div class="choice-row">
+                <label class="choice">
+                  <input type="radio" name="content" value="text">
+                  <span>Text only</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="content" value="leading" checked>
+                  <span>Leading icon</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="content" value="trailing">
+                  <span>Trailing icon</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="content" value="icon">
+                  <span>Icon only</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend>State</legend>
+              <div class="choice-row">
+                <label class="choice">
+                  <input type="radio" name="disabled" value="no" checked>
+                  <span>Enabled</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="disabled" value="yes">
+                  <span>Disabled</span>
+                </label>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="playground__stage">
+            <div class="stage__top">
+              <span class="eyebrow eyebrow--small">Live preview</span>
+              <span class="stage__summary" id="preview-summary">Primary · Medium · English · Leading icon</span>
+              <button class="gc-button gc-button--tertiary gc-button--sm" type="button" id="playground-reset">Reset</button>
+            </div>
+
+            <div class="stage__canvas" id="preview-stage"></div>
+
+            <pre class="stage__code" aria-label="Generated Button markup"><code id="preview-code"></code></pre>
+
+            <p class="stage__event" id="playground-event" role="status" aria-live="polite" aria-atomic="true">
+              Click the preview to test it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · Usage and interaction contract -->
+      <section class="panel" id="specs" aria-labelledby="specs-title">
+        <header class="section-head">
+          <span class="section-index" aria-hidden="true">05</span>
+          <div>
+            <h2 id="specs-title">Usage &amp; interaction contract</h2>
+            <p>
+              The implementation contract for every Button variant. See the component README for the full
+              API, token references, and usage notes.
+            </p>
+          </div>
+        </header>
+
+        <div class="spec-grid">
+          <article class="subcard">
+            <h3>Anatomy &amp; tokens</h3>
+            <dl class="spec-list">
+              <div>
+                <dt>Radius</dt>
+                <dd>Pill · <code>--radius-pill</code> (999px)</dd>
+              </div>
+              <div>
+                <dt>Heights</dt>
+                <dd>36 / 44 / 52px · Small hit area expands to 44×44px</dd>
+              </div>
+              <div>
+                <dt>Padding</dt>
+                <dd>12 / 16 / 20px horizontal · Icon gap 8px</dd>
+              </div>
+              <div>
+                <dt>Labels</dt>
+                <dd>14 / 16 / 18px · Weight 500 · SF Pro Text (English) / PingFang SC (Chinese)</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>2px solid <code>#287B8A</code>, 2px offset (4px on emphasis)</dd>
+              </div>
+              <div>
+                <dt>Motion</dt>
+                <dd>180ms base ease-in-out · 120ms fast ease-out for pressed feedback</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="subcard">
+            <h3>Do / Don't</h3>
+            <div class="do-dont">
+              <div class="do-dont__card do-dont__card--do">
+                <h4>Do</h4>
+                <ul>
+                  <li>Keep one primary action per section.</li>
+                  <li>Use explicit verbs: “Save meal”, “Delete entry”.</li>
+                  <li>Provide an accessible name for icon-only buttons.</li>
+                  <li>Preserve label and focus while loading.</li>
+                  <li>Pair success with a live-region message when needed.</li>
+                </ul>
+              </div>
+              <div class="do-dont__card do-dont__card--dont">
+                <h4>Don't</h4>
+                <ul>
+                  <li>Don't use destructive styling for ordinary cancel actions.</li>
+                  <li>Don't rely on color alone for loading or success.</li>
+                  <li>Don't shrink the 44×44px interactive target.</li>
+                  <li>Don't put the hard shadow on every primary button.</li>
+                  <li>Don't use white text on yellow or teal surfaces.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="table-hint">Scroll horizontally to read all columns on small screens.</p>
+        <div class="table-wrap" role="region" aria-label="Button interaction specification" tabindex="0">
+          <table class="spec-table">
+            <caption class="visually-hidden">Button interaction specification: component, trigger, behavior, state, motion, and fallback.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Component</th>
+                <th scope="col">Trigger</th>
+                <th scope="col">Behavior</th>
+                <th scope="col">State</th>
+                <th scope="col">Motion</th>
+                <th scope="col">Fallback</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="8" class="spec-table__component">
+                  <strong>Button</strong>
+                  <span>All variants &amp; sizes</span>
+                </td>
+                <th scope="row">Pointer click</th>
+                <td>Invokes the action once; active feedback appears immediately.</td>
+                <td>Pressed → Default, Loading, or Success</td>
+                <td>Surface <code>motion.base</code> 180ms; pressed <code>motion.fast</code> 120ms ease-out</td>
+                <td>Native <code>&lt;button&gt;</code> behavior works without JS.</td>
+              </tr>
+              <tr>
+                <th scope="row">Keyboard Enter / Space</th>
+                <td>Invokes the focused button; focus stays on the control.</td>
+                <td>Focus-visible → Pressed</td>
+                <td>Same pressed feedback; no motion required for meaning.</td>
+                <td>Native button semantics and tab order.</td>
+              </tr>
+              <tr>
+                <th scope="row">Loading</th>
+                <td><code>GCButton.setLoading(button, true)</code> blocks duplicate clicks, sets <code>aria-busy</code> and <code>aria-disabled</code>, keeps label, focus, and measured width.</td>
+                <td>Loading</td>
+                <td>Spinner uses <code>motion.emphasis</code> × 2, linear; transitions <code>motion.base</code></td>
+                <td>Reduced motion: static ring, preserved label, <code>aria-busy</code> and status text.</td>
+              </tr>
+              <tr>
+                <th scope="row">Disabled</th>
+                <td>Native <code>disabled</code> prevents activation and removes the control from tab order.</td>
+                <td>Disabled</td>
+                <td>No hover, shadow, or lift.</td>
+                <td>Native disabled semantics; neutral surface and disabled text token.</td>
+              </tr>
+              <tr>
+                <th scope="row">Success</th>
+                <td>Toggle <code>.is-success</code> temporarily; pair with a live-region confirmation message.</td>
+                <td>Success</td>
+                <td>Surface transition <code>motion.base</code> 180ms.</td>
+                <td>Text and icon carry the meaning; never color alone.</td>
+              </tr>
+              <tr>
+                <th scope="row">Focus-visible</th>
+                <td>Keyboard focus shows a persistent 2px outline with 2px offset until focus moves.</td>
+                <td>Focus-visible</td>
+                <td>Immediate; no transition.</td>
+                <td>Forced-colors mode uses system <code>Highlight</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Hover</th>
+                <td>Pointer hover darkens the surface or strengthens the border on hover-capable devices only.</td>
+                <td>Hover</td>
+                <td>Background and border <code>motion.base</code> 180ms ease-in-out.</td>
+                <td>Skipped on touch / no-hover environments.</td>
+              </tr>
+              <tr>
+                <th scope="row">Reduced motion</th>
+                <td><code>prefers-reduced-motion: reduce</code> removes transitions and stops spinner rotation.</td>
+                <td>Any</td>
+                <td>None.</td>
+                <td>Label, icon, motion-independent state color, and live-region text remain.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Gall Companion Design System · Button pilot · Spec source: <code>../../DESIGN.md</code> §8.1 / §12; <code>../../Component-Usage.md</code> §3.1.</p>
+      <p><a href="../components/button/README.md">Button usage documentation</a></p>
+    </footer>
+  </div>
+
+  <!-- Visual-only feedback; the visually hidden live region carries the announcement. -->
+  <div class="demo-toast" id="demo-toast" hidden aria-hidden="true">
+    <span class="demo-toast__dot" aria-hidden="true"></span>
+    <span id="demo-toast-text"></span>
+  </div>
+  <p class="visually-hidden" id="sr-status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <script src="../components/button/button.js"></script>
+  <script src="button-showcase.js"></script>
+</body>
+</html>

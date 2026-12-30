@@ -1,0 +1,343 @@
+/*
+ * Gall Companion — Button
+ * Spec: ../../../DESIGN.md §3.1, §6.1, §6.3, §8.1, §11–§12, §15;
+ *       ../../../Component-Usage.md §3.1
+ * Uses tokens from ../../tokens/tokens.css. No new global tokens.
+ *
+ * Showcase / QA hook:
+ *   [data-force-state="hover|pressed|focus"] forces a state for visual review.
+ *   Production UI should rely on native :hover, :active, :focus-visible.
+ */
+
+.gc-button,
+.gc-button::before,
+.gc-button__spinner {
+  box-sizing: border-box;
+}
+
+.gc-button {
+  /* Sizing defaults — size modifiers override these. */
+  --_height: var(--button-height-md);
+  --_padding-x: var(--space-4);
+  --_font-size: 16px;
+  --_line-height: 24px;
+  --_icon-size: var(--icon-size-md);
+  --_focus-offset: 2px;
+  --_press-travel: 0px;
+
+  /* State defaults — variant modifiers override these. */
+  --_bg: transparent;
+  --_bg-hover: var(--_bg);
+  --_bg-pressed: var(--_bg);
+  --_fg: var(--color-text-primary);
+  --_border: transparent;
+  --_border-hover: var(--_border);
+  --_border-pressed: var(--_border);
+  --_shadow: none;
+  --_shadow-hover: var(--_shadow);
+  --_shadow-pressed: var(--_shadow);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--touch-target-min);
+  min-height: var(--_height);
+  padding: 0 var(--_padding-x);
+  border: 1px solid var(--_border);
+  border-radius: var(--radius-pill);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--font-body);
+  font-size: var(--_font-size);
+  font-weight: 500;
+  line-height: var(--_line-height);
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  box-shadow: var(--_shadow);
+  transform: translateY(0);
+  transition:
+    background-color var(--motion-base) var(--ease-standard),
+    border-color var(--motion-base) var(--ease-standard),
+    color var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out);
+}
+
+/*
+ * Small keeps its specified 36px visual height. Its absolutely positioned
+ * ::before is sized from the 34px padding box (36px minus the 1px borders), so
+ * inset -5px reaches 4px beyond the outer border and yields a 44×44px target.
+ * Keep ≥8px between small controls so adjacent expanded targets do not overlap.
+ */
+.gc-button--sm::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+/* ---------- Sizes ---------- */
+
+.gc-button--sm {
+  --_height: var(--button-height-sm);
+  --_padding-x: var(--space-3);
+  --_font-size: 14px;
+  --_line-height: 21px;
+  --_icon-size: var(--icon-size-sm);
+}
+
+.gc-button--md {
+  --_height: var(--button-height-md);
+  --_padding-x: var(--space-4);
+  --_font-size: 16px;
+  --_line-height: 24px;
+  --_icon-size: var(--icon-size-md);
+}
+
+.gc-button--lg {
+  --_height: var(--button-height-lg);
+  --_padding-x: var(--space-5);
+  --_font-size: 18px;
+  --_line-height: 27px;
+  --_icon-size: var(--icon-size-lg);
+}
+
+/* ---------- Variants ---------- */
+
+.gc-button--primary {
+  --_bg: var(--color-brand-primary);
+  --_bg-hover: var(--color-brand-primary);
+  --_bg-hover: color-mix(in srgb, var(--color-brand-primary), var(--color-text-primary) 5%);
+  --_bg-pressed: var(--color-brand-primary);
+  --_bg-pressed: color-mix(in srgb, var(--color-brand-primary), var(--color-text-primary) 10%);
+  --_fg: var(--color-text-primary);
+  --_border: transparent;
+  --_border-hover: transparent;
+  --_border-pressed: transparent;
+  --_shadow: none;
+  --_shadow-hover: none;
+  --_shadow-pressed: none;
+}
+
+/*
+ * Optional brand-moment elevation. ../../../DESIGN.md §8.1 / §6.3 allows the hard-offset
+ * shadow on a primary button only in high-emphasis moments, not on every button.
+ */
+.gc-button--primary.gc-button--emphasis {
+  --_shadow: var(--shadow-button);
+  --_shadow-hover: var(--shadow-button);
+  --_shadow-pressed: var(--shadow-feature);
+  --_press-travel: 2px;
+  --_focus-offset: 4px;
+}
+
+.gc-button--secondary {
+  --_bg: var(--color-surface-primary);
+  --_bg-hover: var(--color-surface-secondary);
+  --_bg-pressed: var(--color-border-default);
+  --_fg: var(--color-text-primary);
+  --_border: var(--color-border-default);
+  --_border-hover: var(--color-border-strong);
+  --_border-pressed: var(--color-border-strong);
+  --_shadow: none;
+  --_shadow-hover: none;
+  --_shadow-pressed: none;
+}
+
+.gc-button--tertiary {
+  --_bg: transparent;
+  --_bg-hover: var(--color-surface-secondary);
+  --_bg-pressed: var(--color-border-default);
+  --_fg: var(--color-text-primary);
+  --_border: transparent;
+  --_border-hover: transparent;
+  --_border-pressed: transparent;
+  --_shadow: none;
+  --_shadow-hover: none;
+  --_shadow-pressed: none;
+}
+
+.gc-button--destructive {
+  --_bg: var(--color-error-bg);
+  --_bg-hover: var(--color-error-bg);
+  --_bg-hover: color-mix(in srgb, var(--color-error-bg), var(--color-error) 6%);
+  --_bg-pressed: var(--color-error-bg);
+  --_bg-pressed: color-mix(in srgb, var(--color-error-bg), var(--color-error) 10%);
+  --_fg: var(--color-error-text);
+  --_border: var(--color-error);
+  --_border-hover: var(--color-error-text);
+  --_border-pressed: var(--color-error-text);
+  --_shadow: none;
+  --_shadow-hover: none;
+  --_shadow-pressed: none;
+}
+
+/* ---------- Content slots ---------- */
+
+.gc-button__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--_icon-size);
+  height: var(--_icon-size);
+}
+
+.gc-button__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gc-button__label {
+  display: inline-block;
+}
+
+.gc-button--icon-only {
+  width: var(--_height);
+  min-width: var(--_height);
+  padding: 0;
+}
+
+/* ---------- Interactive states ---------- */
+
+/* Hover: pointer devices only; never the sole cue on touch. */
+@media (hover: hover) {
+  .gc-button:not(:disabled):not([aria-disabled="true"]):not(.is-loading):not(.is-success):hover {
+    background-color: var(--_bg-hover);
+    border-color: var(--_border-hover);
+    box-shadow: var(--_shadow-hover);
+  }
+}
+
+/* Forced preview equivalent for the Showcase / QA surface. */
+.gc-button:not(:disabled):not([aria-disabled="true"]):not(.is-loading):not(.is-success)[data-force-state="hover"] {
+  background-color: var(--_bg-hover);
+  border-color: var(--_border-hover);
+  box-shadow: var(--_shadow-hover);
+}
+
+/* Pressed: immediate surface feedback without layout shift. */
+.gc-button:not(:disabled):not([aria-disabled="true"]):not(.is-loading):not(.is-success):active,
+.gc-button:not(:disabled):not([aria-disabled="true"]):not(.is-loading):not(.is-success)[data-force-state="pressed"] {
+  background-color: var(--_bg-pressed);
+  border-color: var(--_border-pressed);
+  box-shadow: var(--_shadow-pressed);
+  transform: translateY(var(--_press-travel));
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Focus-visible: persistent visible outline until focus moves. */
+.gc-button:focus-visible,
+.gc-button[data-force-state="focus"] {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: var(--_focus-offset);
+}
+
+/* Disabled: native disabled or aria-disabled; neutral, flat, clearly inactive. */
+.gc-button:disabled,
+.gc-button[aria-disabled="true"] {
+  background-color: var(--color-surface-secondary);
+  border-color: var(--color-border-default);
+  color: var(--color-text-disabled);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* ---------- Loading ---------- */
+
+.gc-button__spinner {
+  display: none;
+  flex: 0 0 auto;
+  width: var(--_icon-size);
+  height: var(--_icon-size);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-circle);
+  animation: gc-button-spin calc(var(--motion-emphasis) * 2) linear infinite;
+}
+
+/* Keep the variant surface visible while loading; label stays in place. */
+.gc-button.is-loading,
+.gc-button.is-loading:disabled,
+.gc-button.is-loading[aria-disabled="true"] {
+  background-color: var(--_bg);
+  border-color: var(--_border);
+  color: var(--_fg);
+  box-shadow: var(--_shadow);
+  transform: none;
+  cursor: progress;
+}
+
+.gc-button.is-loading .gc-button__spinner {
+  display: inline-block;
+}
+
+.gc-button.is-loading .gc-button__icon {
+  display: none;
+}
+
+@keyframes gc-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Success (temporary confirmation only) ---------- */
+
+.gc-button.is-success,
+.gc-button.is-success:disabled,
+.gc-button.is-success[aria-disabled="true"] {
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success-text);
+  color: var(--color-success-text);
+  box-shadow: none;
+  transform: none;
+  cursor: default;
+}
+
+.gc-button.is-success .gc-button__spinner {
+  display: none;
+}
+
+.gc-button.is-success .gc-button__icon {
+  display: inline-flex;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-button {
+    transition: none;
+  }
+
+  .gc-button__spinner {
+    /* Static ring; label + aria-busy/status text still communicate loading. */
+    animation: none;
+  }
+}
+
+/* ---------- High contrast / forced colors ---------- */
+
+@media (forced-colors: active) {
+  .gc-button {
+    border: 1px solid ButtonText;
+  }
+
+  .gc-button:focus-visible,
+  .gc-button[data-force-state="focus"] {
+    outline-color: Highlight;
+  }
+}

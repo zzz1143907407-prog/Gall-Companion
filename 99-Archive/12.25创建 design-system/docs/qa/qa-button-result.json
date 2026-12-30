@@ -1,0 +1,61 @@
+{
+  "total": 35,
+  "passed": 35,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "fontEvidence": {
+    "enButton": [
+      {
+        "family": "SF Pro Text",
+        "glyphs": 9,
+        "custom": false
+      }
+    ],
+    "zhButton": [
+      {
+        "family": "PingFang SC",
+        "glyphs": 4,
+        "custom": false
+      }
+    ]
+  },
+  "page": {
+    "title": "Gall Companion — Button Showcase",
+    "fontsStatus": "loaded",
+    "fonts": {
+      "mono": true,
+      "labelFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "zhLabelFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "googleLinks": [
+        "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      ]
+    },
+    "fontResources": [
+      "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    ],
+    "sections": [
+      "variants",
+      "states",
+      "content",
+      "playground",
+      "specs"
+    ],
+    "totalButtons": 60,
+    "hoverMedia": true,
+    "reducedMotionMedia": false
+  },
+  "screenshots": [
+    "/private/var/folders/6f/qdzn9_390kb8glp7y8zq8tjh0000gn/T/opencode/gc-button-shots/desktop-top.png",
+    "/private/var/folders/6f/qdzn9_390kb8glp7y8zq8tjh0000gn/T/opencode/gc-button-shots/desktop-states.png",
+    "/private/var/folders/6f/qdzn9_390kb8glp7y8zq8tjh0000gn/T/opencode/gc-button-shots/desktop-playground.png",
+    "/private/var/folders/6f/qdzn9_390kb8glp7y8zq8tjh0000gn/T/opencode/gc-button-shots/mobile-top.png",
+    "/private/var/folders/6f/qdzn9_390kb8glp7y8zq8tjh0000gn/T/opencode/gc-button-shots/mobile-states.png",
+    "/private/var/folders/6f/qdzn9_390kb8glp7y8zq8tjh0000gn/T/opencode/gc-button-shots/mobile-content.png",
+    "/private/var/folders/6f/qdzn9_390kb8glp7y8zq8tjh0000gn/T/opencode/gc-button-shots/mobile-playground.png",
+    "/private/var/folders/6f/qdzn9_390kb8glp7y8zq8tjh0000gn/T/opencode/gc-button-shots/mobile-320-top.png",
+    "/private/var/folders/6f/qdzn9_390kb8glp7y8zq8tjh0000gn/T/opencode/gc-button-shots/mobile-320-content.png"
+  ],
+  "consoleErrors": [],
+  "logErrors": []
+}

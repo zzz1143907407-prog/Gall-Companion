@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "figwright": {
+      "command": "/opt/homebrew/opt/node/bin/node",
+      "args": [
+        "/opt/homebrew/lib/node_modules/npm/bin/npx-cli.js",
+        "-y",
+        "@figwright/mcp@latest"
+      ],
+      "env": {
+        "PATH": "/opt/homebrew/opt/node/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      }
+    }
+  }
+}

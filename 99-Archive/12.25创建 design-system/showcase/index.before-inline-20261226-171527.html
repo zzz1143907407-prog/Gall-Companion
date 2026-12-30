@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Gall Companion Design System — unified component library showcase for Foundations, Basic, Composition and Business components.">
+  <title>Gall Companion — Component Library Showcase</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FED415'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23272831'/%3E%3C/svg%3E">
+
+  <!-- Preview fonts only: JetBrains Mono for technical labels and Noto Sans SC as a
+       cross-platform Chinese fallback. SF Pro Text and PingFang SC are system fonts
+       and are never requested from Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="../components/basic/basic.css">
+  <link rel="stylesheet" href="../components/composition/composition.css">
+  <link rel="stylesheet" href="../components/business/business.css">
+  <link rel="stylesheet" href="showcase.css">
+</head>
+<body data-lang="en">
+  <a class="skip-link" href="#showcase-content" data-i18n-en="Skip to showcase content" data-i18n-zh="跳至展示内容">Skip to showcase content</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html" aria-label="Gall Companion Design System home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">
+          <span class="brand__name">Gall Companion</span>
+          <span class="brand__sub">Design System · Showcase</span>
+        </span>
+      </a>
+      <div class="topbar__actions">
+        <a class="topbar__link" href="button-showcase.html" data-i18n-en="Button pilot ↗" data-i18n-zh="Button 试点 ↗">Button pilot ↗</a>
+        <a class="topbar__link" href="../docs/components.md" target="_blank" rel="noopener" data-i18n-en="Usage docs" data-i18n-zh="使用文档">Usage docs</a>
+        <a class="topbar__link" href="../docs/decisions.md" target="_blank" rel="noopener" data-i18n-en="Decisions" data-i18n-zh="决策记录">Decisions</a>
+        <a class="topbar__link" href="../docs/qa-report.md" target="_blank" rel="noopener" data-i18n-en="QA report" data-i18n-zh="QA 报告">QA report</a>
+        <button class="topbar__lang" id="lang-toggle" type="button" aria-label="Switch showcase language to Chinese">中文</button>
+      </div>
+    </div>
+    <div class="topnav" id="topnav"></div>
+  </header>
+
+  <div class="page">
+    <aside class="sidebar">
+      <div class="sidebar__sticky">
+        <p class="sidebar__label" id="sidebar-label">Sections</p>
+        <div id="sidebar-nav"></div>
+        <div class="sidebar__note">
+          <p data-i18n-en="Vanilla HTML, CSS and JS. No build step." data-i18n-zh="原生 HTML、CSS 与 JS，无构建步骤。">Vanilla HTML, CSS and JS. No build step.</p>
+          <p><a href="button-showcase.html" data-i18n-en="Button Pilot (35-check QA) ↗" data-i18n-zh="Button 试点（35 项 QA）↗">Button Pilot (35-check QA) ↗</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="showcase-main" tabindex="-1">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">
+            <span class="hero__pill">v1.0 · Playful Swiss × Friendly Health Tech</span>
+            <span class="hero__path">design-system / showcase</span>
+          </p>
+          <h1 class="hero__title" data-i18n-en="Component library" data-i18n-zh="组件库">Component library</h1>
+          <p class="hero__lead" data-i18n-en="A reusable, accessible Gall Companion design system: foundations, basic controls, composition patterns and Gall business components — all built from shared tokens with no framework or build step."
+            data-i18n-zh="可复用、可访问的 Gall Companion 设计系统：基础规范、基础控件、组合模式与 Gall 业务组件——全部基于共享 token 构建，无需框架或构建步骤。">A reusable, accessible Gall Companion design system: foundations, basic controls, composition patterns and Gall business components — all built from shared tokens with no framework or build step.</p>
+          <ul class="hero__facts" aria-label="Library summary">
+            <li><strong>25</strong> <span data-i18n-en="components" data-i18n-zh="个组件">components</span></li>
+            <li><strong>5</strong> <span data-i18n-en="showcase sections" data-i18n-zh="个展区">showcase sections</span></li>
+            <li><strong>44 px</strong> <span data-i18n-en="minimum target" data-i18n-zh="最小触控目标">minimum target</span></li>
+            <li><strong>EN / 中文</strong> <span data-i18n-en="live toggle" data-i18n-zh="实时切换">live toggle</span></li>
+          </ul>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <span class="hero__shape hero__shape--yellow"></span>
+          <span class="hero__shape hero__shape--pink"></span>
+          <span class="hero__shape hero__shape--sky"></span>
+          <span class="hero__shape hero__shape--teal"></span>
+          <span class="hero__art-icon"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M8 8.5c0-1.8 1-2.7 2-3.5M13 8.5c0-1.8 1-2.7 2-3.5"/></svg></span>
+        </div>
+      </header>
+
+      <div id="showcase-content" class="showcase-content">
+        <noscript>
+          <p class="noscript-note">This showcase renders components with JavaScript. Enable JavaScript to inspect the library.</p>
+        </noscript>
+      </div>
+    </main>
+  </div>
+
+  <script src="../foundations/icons.js"></script>
+  <script src="../components/core.js"></script>
+  <script src="../components/button/button.js"></script>
+  <script src="../components/basic/basic.js"></script>
+  <script src="../components/composition/composition.js"></script>
+  <script src="../components/business/business.js"></script>
+  <script src="showcase.js"></script>
+</body>
+</html>

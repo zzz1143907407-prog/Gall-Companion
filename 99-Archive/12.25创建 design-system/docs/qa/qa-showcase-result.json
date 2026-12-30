@@ -1,0 +1,1361 @@
+{
+  "generatedAt": "2026-12-26T03:01:52.467Z",
+  "pass": 42,
+  "fail": 0,
+  "total": 42,
+  "results": [
+    {
+      "name": "Unified showcase loads at 1440px with all five sections and zero console errors",
+      "pass": true,
+      "detail": {
+        "snapshot": {
+          "title": "Gall Companion — Component Library Showcase",
+          "lang": "en",
+          "sections": [
+            {
+              "id": "foundations",
+              "cards": 9,
+              "heading": "Foundations · 基础规范"
+            },
+            {
+              "id": "basic",
+              "cards": 4,
+              "heading": "Basic components · 基础组件"
+            },
+            {
+              "id": "composition",
+              "cards": 8,
+              "heading": "Composition · 组合组件"
+            },
+            {
+              "id": "business",
+              "cards": 9,
+              "heading": "Gall business components · 业务组件"
+            },
+            {
+              "id": "responsive",
+              "cards": 1,
+              "heading": "Responsive preview · 响应式预览"
+            }
+          ],
+          "fonts": {
+            "mono": true,
+            "displayStack": "\"SF Pro Text\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+            "bodyStack": "\"SF Pro Text\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+            "googleLinks": [
+              "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+            ]
+          },
+          "modules": {
+            "icons": true,
+            "ui": true,
+            "button": true,
+            "basic": true,
+            "composition": true,
+            "business": true
+          },
+          "iconCount": 47,
+          "tokens": {
+            "borderDefault": "#E3E8EF",
+            "brandPrimary": "#FED415",
+            "focusRing": "#287B8A",
+            "touchMin": "44px",
+            "motionFast": "120ms"
+          },
+          "toasterMounted": true,
+          "sidebarLinks": 5,
+          "topnavLinks": 5,
+          "bodyScrollWidth": 1440,
+          "innerWidth": 1440
+        },
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    {
+      "name": "No horizontal page overflow at 1440px (English)",
+      "pass": true,
+      "detail": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "offenders": [],
+        "sidebarDisplay": "block",
+        "topnavDisplay": "none"
+      }
+    },
+    {
+      "name": "No horizontal page overflow at 1024px (English)",
+      "pass": true,
+      "detail": {
+        "innerWidth": 1024,
+        "scrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "offenders": [],
+        "sidebarDisplay": "none",
+        "topnavDisplay": "block"
+      }
+    },
+    {
+      "name": "No horizontal page overflow at 768px (English)",
+      "pass": true,
+      "detail": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "offenders": [],
+        "sidebarDisplay": "none",
+        "topnavDisplay": "block"
+      }
+    },
+    {
+      "name": "No horizontal page overflow at 390px (English)",
+      "pass": true,
+      "detail": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "offenders": [],
+        "sidebarDisplay": "none",
+        "topnavDisplay": "block"
+      }
+    },
+    {
+      "name": "No horizontal page overflow at 320px (English)",
+      "pass": true,
+      "detail": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "offenders": [],
+        "sidebarDisplay": "none",
+        "topnavDisplay": "block"
+      }
+    },
+    {
+      "name": "No horizontal page overflow at 320px in Chinese (?lang=zh)",
+      "pass": true,
+      "detail": {
+        "info": {
+          "lang": "zh-Hans",
+          "title": "Gall Companion — 组件库展示",
+          "innerWidth": 320,
+          "scrollWidth": 320,
+          "bodyScrollWidth": 320,
+          "panelTitle": "业务组件 · Gall business components",
+          "dockLabels": [
+            "首页",
+            "日记",
+            "扫描",
+            "社区",
+            "我的"
+          ],
+          "dockItems": [
+            "首页",
+            "日记",
+            "扫描",
+            "社区",
+            "我的"
+          ],
+          "languageButton": "EN"
+        },
+        "consoleErrors": []
+      }
+    },
+    {
+      "name": "All interactive targets are at least 44×44px (desktop, English)",
+      "pass": true,
+      "detail": {
+        "targetCount": 190,
+        "targetIssues": [],
+        "nameIssues": [],
+        "inputNameIssues": [],
+        "ariaRefIssues": [],
+        "dupIds": [],
+        "clipIssues": [],
+        "chosenMin": [],
+        "switchMin": []
+      }
+    },
+    {
+      "name": "All controls have accessible names and ARIA references resolve (desktop, English)",
+      "pass": true,
+      "detail": {
+        "nameIssues": [],
+        "inputNameIssues": [],
+        "ariaRefIssues": [],
+        "dupIds": []
+      }
+    },
+    {
+      "name": "No truncated labels in badges, tags, buttons, tabs, chips or dock (desktop)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "No truncated labels at 320px viewport (English and Chinese)",
+      "pass": true,
+      "detail": {
+        "all": [],
+        "enTargetIssues": [],
+        "zhTargetIssues": [],
+        "zhNameIssues": [],
+        "zhInputNames": [],
+        "zhAriaRefs": [],
+        "zhDupIds": []
+      }
+    },
+    {
+      "name": "All interactive targets are at least 44×44px at 320px (English and Chinese)",
+      "pass": true,
+      "detail": {
+        "enTargetIssues": [],
+        "zhTargetIssues": [],
+        "enChoiceMin": [],
+        "zhChoiceMin": [],
+        "enSwitchMin": [],
+        "zhSwitchMin": []
+      }
+    },
+    {
+      "name": "ARIA names and references resolve at 320px in Chinese",
+      "pass": true,
+      "detail": {
+        "nameIssues": [],
+        "inputNameIssues": [],
+        "ariaRefIssues": [],
+        "dupIds": []
+      }
+    },
+    {
+      "name": "Search input clear action empties value and returns focus",
+      "pass": true,
+      "detail": {
+        "before": {
+          "value": "rice",
+          "hasAction": true
+        },
+        "value": "",
+        "focused": true,
+        "helper": "Search cleared."
+      }
+    },
+    {
+      "name": "Filter chip toggles aria-pressed by mouse click and real Space / Enter keys",
+      "pass": true,
+      "detail": {
+        "start": {
+          "pressed": "true",
+          "focused": true
+        },
+        "afterSpace": {
+          "pressed": "false",
+          "focused": true,
+          "toast": "Filter High fiber: off"
+        },
+        "afterEnter": {
+          "pressed": "true",
+          "focused": true,
+          "toast": "Filter High fiber: on"
+        },
+        "afterClick": "false"
+      }
+    },
+    {
+      "name": "Removable chip removes and moves focus to next chip / reset action",
+      "pass": true,
+      "detail": {
+        "before": 3,
+        "after": 2,
+        "labelsAfter": [
+          "Dairy",
+          "Shellfish"
+        ],
+        "focusOnNextOrReset": true,
+        "activeClass": "gc-chip__remove",
+        "restored": 3,
+        "resetFound": true
+      }
+    },
+    {
+      "name": "Checkbox, radio and switch update native state and live status",
+      "pass": true,
+      "detail": {
+        "before": false,
+        "afterCheck": true,
+        "radioChecked": true,
+        "checkedCount": [
+          "dinner"
+        ],
+        "beforeSwitch": true,
+        "afterSwitch": false,
+        "switchRole": "switch",
+        "switchType": "checkbox",
+        "switchAriaChecked": null,
+        "status": "Home priorities: hidden"
+      }
+    },
+    {
+      "name": "Selection controls expose error text with role=alert and aria-invalid",
+      "pass": true,
+      "detail": {
+        "errorCount": 3,
+        "alerts": [
+          "Enter a food name.",
+          "Confirm the portion before saving.",
+          "Choose a portion to continue."
+        ],
+        "invalid": [
+          "true",
+          "true",
+          "true"
+        ],
+        "disabled": [
+          "text",
+          "checkbox",
+          "checkbox"
+        ]
+      }
+    },
+    {
+      "name": "Interactive card toggles selected state via native button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "before": {
+          "pressed": "false",
+          "selected": false,
+          "text": "Not selected"
+        },
+        "after": {
+          "pressed": "true",
+          "selected": true,
+          "text": "Selected"
+        }
+      }
+    },
+    {
+      "name": "Tabs use roving tabindex, arrow keys, Home/End and skip disabled tab",
+      "pass": true,
+      "detail": {
+        "initial": [
+          {
+            "selected": "true",
+            "tabindex": "0",
+            "disabled": false
+          },
+          {
+            "selected": "false",
+            "tabindex": "-1",
+            "disabled": false
+          },
+          {
+            "selected": "false",
+            "tabindex": "-1",
+            "disabled": false
+          },
+          {
+            "selected": "false",
+            "tabindex": "-1",
+            "disabled": true
+          }
+        ],
+        "afterArrow": {
+          "selectedIndex": 1,
+          "focused": true
+        },
+        "afterEnd": {
+          "selectedIndex": 2,
+          "focused": true
+        },
+        "afterHome": {
+          "selectedIndex": 0,
+          "focused": true
+        },
+        "disabledDisabled": true,
+        "panels": [
+          {
+            "hidden": false,
+            "label": "showcase-tabs-tab-overview"
+          },
+          {
+            "hidden": true,
+            "label": "showcase-tabs-tab-nutrients"
+          },
+          {
+            "hidden": true,
+            "label": "showcase-tabs-tab-portions"
+          },
+          {
+            "hidden": true,
+            "label": "showcase-tabs-tab-notes"
+          }
+        ],
+        "ariaControls": "showcase-tabs-panel-overview"
+      }
+    },
+    {
+      "name": "Segmented control switches checked option and status text",
+      "pass": true,
+      "detail": {
+        "role": "radiogroup",
+        "before": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "after": [
+          "false",
+          "true",
+          "false",
+          "false"
+        ],
+        "afterRight": [
+          "false",
+          "false",
+          "true",
+          "false"
+        ],
+        "status": "Week view — compare confirmed daily totals.",
+        "yearDisabled": true,
+        "focusAfter": "Month"
+      }
+    },
+    {
+      "name": "Progress range update clamps bar at 100% but exposes real value in text and aria-valuetext",
+      "pass": true,
+      "detail": {
+        "output": "132 g",
+        "valuenow": "100",
+        "valuemax": "100",
+        "valuetext": "132 g of 100 g, above target",
+        "text": "Fat · demo value132 g / 100 gDemo reference target 100 g — illustrative, not medical guidance. Above target — the actual value stays visible; the bar clamps at 100%.",
+        "fillStyle": "width: 100%;"
+      }
+    },
+    {
+      "name": "Progress without target renders value and no track",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "tracks": 0,
+        "text": "Cholesterol140 mgNo validated target — measured value only, no misleading bar."
+      }
+    },
+    {
+      "name": "Dialog opens top-layer, traps focus, closes on Escape and restores trigger focus",
+      "pass": true,
+      "detail": {
+        "open": {
+          "exists": true,
+          "isModal": true,
+          "activeInside": true,
+          "title": "Discard changes?",
+          "closeName": "Close dialog",
+          "buttons": [
+            "Close dialog",
+            "Keep editing",
+            "Discard changes"
+          ]
+        },
+        "closed": {
+          "openDialog": false,
+          "remaining": 0,
+          "activeId": "qa-dialog-trigger"
+        }
+      }
+    },
+    {
+      "name": "Bottom sheet opens, traps focus, closes via close action and restores trigger focus",
+      "pass": true,
+      "detail": {
+        "open": {
+          "exists": true,
+          "isModal": true,
+          "activeInside": true,
+          "checkboxes": 3,
+          "hasDragHandle": false,
+          "closeName": "Close filter sheet",
+          "text": "Filter communityChoose topics to show in the feed. Your selection is applied only when you confirm.High fiber mealsSample filterQuick mealsSample filterVegetarianSample filterNo drag handle is shown b"
+        },
+        "closed": {
+          "openSheet": false,
+          "remaining": 0,
+          "activeId": "qa-sheet-trigger"
+        }
+      }
+    },
+    {
+      "name": "Toast region is a polite live region, single-item, dismissible, and errors use tone class",
+      "pass": true,
+      "detail": {
+        "ariaLive": "polite",
+        "role": "status",
+        "ariaAtomic": "true",
+        "first": {
+          "count": 1,
+          "text": "Meal saved (demo only).",
+          "tone": "gc-toast gc-toast--success",
+          "closeName": "Dismiss notification",
+          "action": "Undo"
+        },
+        "second": {
+          "count": 1,
+          "text": "Could not sync. Your data is kept.",
+          "tone": "gc-toast gc-toast--error"
+        },
+        "afterClose": 0,
+        "closeSize": {
+          "w": 44,
+          "h": 44
+        }
+      }
+    },
+    {
+      "name": "Dismissible inline message removes itself and returns focus to Restore action",
+      "pass": true,
+      "detail": {
+        "before": "Dismissible inline messageDismissing removes it and returns focus to a restore action so keyboard users are not stranded.",
+        "focusBefore": true,
+        "after": {
+          "text": "Restore message",
+          "focused": true
+        },
+        "restoreHeight": 36,
+        "restoreEffectiveHeight": 46,
+        "restored": {
+          "hasMessage": true,
+          "focusedDismiss": true
+        }
+      }
+    },
+    {
+      "name": "Dock has five fixed destinations, contained preview, 44px+ items, and updates aria-current",
+      "pass": true,
+      "detail": {
+        "dockPosition": "absolute",
+        "stageHeight": 291,
+        "dockWithinStage": true,
+        "labels": [
+          "Home",
+          "Diary",
+          "Scan",
+          "Community",
+          "Profile"
+        ],
+        "firstState": [
+          {
+            "current": "page",
+            "selected": true,
+            "label": "Home"
+          },
+          {
+            "current": null,
+            "selected": false,
+            "label": "Diary"
+          },
+          {
+            "current": null,
+            "selected": false,
+            "label": "Scan"
+          },
+          {
+            "current": null,
+            "selected": false,
+            "label": "Community"
+          },
+          {
+            "current": null,
+            "selected": false,
+            "label": "Profile"
+          }
+        ],
+        "afterState": [
+          {
+            "current": null,
+            "selected": false
+          },
+          {
+            "current": "page",
+            "selected": true
+          },
+          {
+            "current": null,
+            "selected": false
+          },
+          {
+            "current": null,
+            "selected": false
+          },
+          {
+            "current": null,
+            "selected": false
+          }
+        ],
+        "rects": [
+          {
+            "w": 96,
+            "h": 56
+          },
+          {
+            "w": 96,
+            "h": 56
+          },
+          {
+            "w": 96,
+            "h": 56
+          },
+          {
+            "w": 124,
+            "h": 56
+          },
+          {
+            "w": 98,
+            "h": 56
+          }
+        ],
+        "status": "Active destination: Diary",
+        "fixedDockCountOutsideStage": 0
+      }
+    },
+    {
+      "name": "Nutrition Summary shows confirmed primary value, target contexts, no-target rule and demo disclaimer",
+      "pass": true,
+      "detail": {
+        "text": "TodayNutrition summaryConfirmed intakeConfirmed intake1,240kcalConfirmed foods only · fictional sample dataActive prioritiesPersonal goal · demoFat32 g / 60 gTarget type: personal goal (illustrative demo value).Demo referenceSaturated fat11 g / 20 gTarget type: illustrative demo reference only.Measured value onlyCholesterol140 mgNo validated target — value only, no bar.Fictional sample. Targets are illustrative demo values, not medical guidance.View nutrition",
+        "primaryValue": "1,240",
+        "primaryUnit": "kcal",
+        "nutrientCount": 3,
+        "cholTracks": 0,
+        "cholText": "Measured value onlyCholesterol140 mgNo validated target — value only, no bar.",
+        "action": "View nutrition"
+      }
+    },
+    {
+      "name": "Nutrient Progress handles normal, over-target and no-target states",
+      "pass": true,
+      "detail": {
+        "count": 3,
+        "fat": {
+          "now": "32",
+          "max": "60",
+          "text": "32 g of 60 g"
+        },
+        "sat": {
+          "now": "20",
+          "max": "20",
+          "text": "26 g of 20 g, above target",
+          "visible": "Demo referenceAbove demo targetSaturated fat26 g / 20 gTarget type: illustrative demo reference only. Actual value stays visible; the bar clamps at 100%."
+        },
+        "cholHasBar": false,
+        "cholText": "No validated targetCholesterol140 mgMeasured value only — no progress bar is shown.",
+        "fillRatio": 1
+      }
+    },
+    {
+      "name": "Food Item cards show all five distinct source labels without truncation",
+      "pass": true,
+      "detail": [
+        {
+          "cls": "gc-card gc-card--standard gc-card--padding-sm gc-food-item gc-food-item--scale",
+          "badge": "Measured by scale",
+          "clipped": false,
+          "hasEdit": true,
+          "text": "Chicken rice bowl · weighedEdit320 gMeasured by scaleNutrition: 520 kcal · Fat 14 g · Carbs 68 g"
+        },
+        {
+          "cls": "gc-card gc-card--standard gc-card--padding-sm gc-food-item gc-food-item--ai-candidate",
+          "badge": "AI candidate",
+          "clipped": false,
+          "hasEdit": true,
+          "text": "Chicken rice bowl · estimateEdit1 bowlAI candidateEstimated nutrition: Approx. 540 kcal · Fat 15 g"
+        },
+        {
+          "cls": "gc-card gc-card--standard gc-card--padding-sm gc-food-item gc-food-item--user-confirmed",
+          "badge": "User confirmed",
+          "clipped": false,
+          "hasEdit": true,
+          "text": "Oatmeal with berriesEdit240 gUser confirmedNutrition: 310 kcal · Fat 6 g"
+        },
+        {
+          "cls": "gc-card gc-card--standard gc-card--padding-sm gc-food-item gc-food-item--manual",
+          "badge": "Manually entered",
+          "clipped": false,
+          "hasEdit": true,
+          "text": "Olive oilEdit1 tspManually entered"
+        },
+        {
+          "cls": "gc-card gc-card--standard gc-card--padding-sm gc-food-item gc-food-item--planned",
+          "badge": "Planned ingredient",
+          "clipped": false,
+          "hasEdit": true,
+          "text": "Brown rice (dry)Edit150 gPlanned ingredientPlanned ingredient — not counted as consumed."
+        }
+      ]
+    },
+    {
+      "name": "Recognition correction form validates inline then saves edited food name and weight",
+      "pass": true,
+      "detail": {
+        "stateAfterEdit": "needs-correction",
+        "errors": [
+          "Enter a food name.",
+          "Enter a weight greater than 0."
+        ],
+        "focusedAfterInvalid": true,
+        "stateAfterSave": "candidate",
+        "titleAfterSave": "Oatmeal bowl",
+        "weightText": "280 g",
+        "stateAfterConfirm": "confirmed",
+        "badge": "Confirmed record",
+        "stateAfterDone": "idle",
+        "stateAfterStart": "recognizing",
+        "stateAfterTimer": "candidate",
+        "stateFailed": "failed",
+        "stateManual": "needs-correction",
+        "stateAfterCancel": "candidate",
+        "activeStateButton": "Candidate"
+      }
+    },
+    {
+      "name": "Risk Indicator only shows allowed insufficient state with no risk thresholds or error colour",
+      "pass": true,
+      "detail": {
+        "text": "Not enough informationThe risk logic has not received enough validated information for this record, so no risk level is shown.AffectedNutrient context: fat · chicken rice bowl, lunch portion (sample)Suggested next stepReview the portion and nutrient details before relying on this record.Why is no risk level shown?Risk labels and thresholds require validated product logic. This component never invents thresholds or reuses error red as an automatic health-risk signal. Until that logic exists, the only allowed risk state is “Not enough information”.Informational support only — not a medical diagnosis.",
+        "labels": [
+          "Not enough information"
+        ],
+        "badgeVariants": [
+          "gc-badge gc-badge--health-risk gc-badge--md"
+        ],
+        "insufficient": "true",
+        "beforeOpen": false,
+        "afterOpen": true,
+        "summary": "Why is no risk level shown?",
+        "summaryHeight": 44,
+        "errorBadge": false,
+        "pct": false,
+        "summaryTag": "SUMMARY"
+      }
+    },
+    {
+      "name": "Weighing Status exposes all six states, persistent Simulation Mode badge and honest labels",
+      "pass": true,
+      "detail": {
+        "count": 6,
+        "out": [
+          {
+            "btn": "Disconnected",
+            "state": "disconnected",
+            "simulated": "true",
+            "labels": [
+              "Simulation Mode",
+              "Disconnected"
+            ],
+            "hasProgress": false,
+            "hasSpinner": false,
+            "text": "Gall scaleSimulated device · demo dataSimulation ModeDisconnectedReconnect the scale to start weighing.Reconnect"
+          },
+          {
+            "btn": "Connecting",
+            "state": "connecting",
+            "simulated": "true",
+            "labels": [
+              "Simulation Mode",
+              "Connecting"
+            ],
+            "hasProgress": true,
+            "hasSpinner": false,
+            "text": "Gall scaleSimulated device · demo dataSimulation ModeConnectingGall scaleConnecting…Keep the scale nearby and turned on."
+          },
+          {
+            "btn": "Connected",
+            "state": "connected",
+            "simulated": "true",
+            "labels": [
+              "Simulation Mode",
+              "Connected"
+            ],
+            "hasProgress": false,
+            "hasSpinner": false,
+            "text": "Gall scaleSimulated device · demo dataSimulation ModeConnectedReady — place food on the scale to begin."
+          },
+          {
+            "btn": "Weighing",
+            "state": "weighing",
+            "simulated": "true",
+            "labels": [
+              "Simulation Mode",
+              "Weighing"
+            ],
+            "hasProgress": false,
+            "hasSpinner": true,
+            "text": "Gall scaleSimulated device · demo dataSimulation ModeWeighingMeasuring — waiting for the scale to report a stable reading."
+          },
+          {
+            "btn": "Weight captured",
+            "state": "captured",
+            "simulated": "true",
+            "labels": [
+              "Simulation Mode",
+              "Weight captured"
+            ],
+            "hasProgress": false,
+            "hasSpinner": false,
+            "text": "Gall scaleSimulated device · demo dataSimulation ModeWeight captured320gSimulated value — not a real scale reading.Stable reading received. Use this weight or place another item.Use this weight"
+          },
+          {
+            "btn": "Connection failed",
+            "state": "failed",
+            "simulated": "true",
+            "labels": [
+              "Simulation Mode",
+              "Connection failed"
+            ],
+            "hasProgress": false,
+            "hasSpinner": false,
+            "text": "Gall scaleSimulated device · demo dataSimulation ModeConnection failedThe scale could not be reached. Check that it is nearby and turned on.Retry"
+          }
+        ],
+        "toast": "Simulation only — no hardware connection is attempted (state: captured）。"
+      }
+    },
+    {
+      "name": "Meal record enforces awaiting portion, confirms selected portion, and supports edit/sync-failure retry",
+      "pass": true,
+      "detail": {
+        "stateCount": 6,
+        "initial": {
+          "state": "awaiting",
+          "text": "Today · fictional sampleLunch12:40Awaiting portionChicken rice bowl320 gMeasured by scaleOlive oil dressing1 tspManually enteredAwaiting portion confirmation — excluded from confirmed intake totals until the portion is confirmed.Choose consumed portion1/41/23/4AllConfirm portionEdit recordDetails",
+          "totals": 0,
+          "badge": "Awaiting portion"
+        },
+        "confirmed": {
+          "state": "confirmed",
+          "text": "Today · fictional sampleLunch12:40ConfirmedChicken rice bowl320 gMeasured by scaleOlive oil dressing1 tspManually enteredConfirmed portion1/2Confirmed nutrition260kcalFat 7 g · Saturated fat 2.4 g · Cholesterol 70 mg (sample)Edit recordDetails",
+          "totals": "260",
+          "badge": "Confirmed",
+          "portion": "1/2"
+        },
+        "afterEdit": {
+          "state": "awaiting",
+          "totals": 0,
+          "text": "Today · fictional sampleLunch12:40Awaiting portionChicken rice bowl320 gMeasured by scaleOlive oil dressing1 tspManually enteredAwaiting portion confirmation — excluded from confirmed intake totals until the portion is confirmed.Choose consumed portion1/41/23/4AllConfirm portionEdit recordDetails"
+        },
+        "draft": {
+          "state": "draft",
+          "badge": "Draft",
+          "totalsCount": 0,
+          "totalsNumber": null,
+          "text": "Today · fictional sampleLunch12:40DraftChicken rice bowl320 gMeasured by scaleOlive oil dressing1 tspManually enteredConfirmed portion1/2Edit recordDetails"
+        },
+        "confirmedState": {
+          "state": "confirmed",
+          "badge": "Confirmed",
+          "totalsCount": 1,
+          "totalsNumber": "260",
+          "text": "Today · fictional sampleLunch12:40ConfirmedChicken rice bowl320 gMeasured by scaleOlive oil dressing1 tspManually enteredConfirmed portion1/2Confirmed nutrition260kcalFat 7 g · Saturated fat 2.4 g · Cholesterol 70 mg (sample)Edit recordDetails"
+        },
+        "syncFailed": {
+          "state": "sync-failed",
+          "badge": "Sync failed",
+          "totalsCount": 1,
+          "totalsNumber": "260",
+          "text": "Today · fictional sampleLunch12:40Sync failedChicken rice bowl320 gMeasured by scaleOlive oil dressing1 tspManually enteredConfirmed portion1/2Confirmed nutrition260kcalFat 7 g · Saturated fat 2.4 g · Cholesterol 70 mg (sample)This record could not be synced. Your data is kept; retry when connected.Retry syncEdit recordDetails"
+        },
+        "hadRetry": true,
+        "syncing": {
+          "state": "syncing",
+          "text": "Today · fictional sampleLunch12:40SyncingChicken rice bowl320 gMeasured by scaleOlive oil dressing1 tspManually enteredConfirmed portion1/2Confirmed nutrition260kcalFat 7 g · Saturated fat 2.4 g · Cholesterol 70 mg (sample)Saving this record to your diary…Edit recordDetails"
+        },
+        "afterRetry": {
+          "state": "confirmed",
+          "text": "Today · fictional sampleLunch12:40ConfirmedChicken rice bowl320 gMeasured by scaleOlive oil dressing1 tspManually enteredConfirmed portion1/2Confirmed nutrition260kcalFat 7 g · Saturated fat 2.4 g · Cholesterol 70 mg (sample)Edit recordDetails",
+          "toast": "Demo sync complete. No data was sent."
+        }
+      }
+    },
+    {
+      "name": "Community card like, bookmark and comment actions update state, counts and accessible names",
+      "pass": true,
+      "detail": {
+        "before": {
+          "likeLabel": "24",
+          "likeAria": "Like — 24 likes",
+          "likePressed": "false",
+          "bookmarkLabel": "Save",
+          "bookmarkPressed": "false",
+          "bookmarkAria": "Save post",
+          "shareAria": "Share post"
+        },
+        "afterLike": {
+          "label": "25",
+          "aria": "Unlike — 25 likes",
+          "pressed": "true"
+        },
+        "afterBookmark": {
+          "label": "Saved",
+          "aria": "Remove saved post",
+          "pressed": "true"
+        },
+        "toast1": "Comment composer is not implemented in this demo.",
+        "toast2": "Share is a demo callback only.",
+        "secondInitial": {
+          "pressed": "true",
+          "label": "Saved"
+        }
+      }
+    },
+    {
+      "name": "Responsive preview shows 320/390/430 frames with contained docks and interactive navigation",
+      "pass": true,
+      "detail": {
+        "frameWidths": [
+          320,
+          390,
+          430
+        ],
+        "labels": [
+          null,
+          null,
+          null
+        ],
+        "overflows": [
+          [],
+          [],
+          []
+        ],
+        "pageOverflow": false,
+        "trackScrollable": true,
+        "trackClientWidth": 310,
+        "trackScrollWidth": 1156,
+        "itemHeights": [
+          [
+            56,
+            56,
+            56,
+            56,
+            56
+          ],
+          [
+            56,
+            56,
+            56,
+            56,
+            56
+          ],
+          [
+            56,
+            56,
+            56,
+            56,
+            56
+          ]
+        ],
+        "dockLabels": [
+          [
+            {
+              "text": "Home",
+              "clipped": false
+            },
+            {
+              "text": "Diary",
+              "clipped": false
+            },
+            {
+              "text": "Scan",
+              "clipped": false
+            },
+            {
+              "text": "Community",
+              "clipped": false
+            },
+            {
+              "text": "Profile",
+              "clipped": false
+            }
+          ],
+          [
+            {
+              "text": "Home",
+              "clipped": false
+            },
+            {
+              "text": "Diary",
+              "clipped": false
+            },
+            {
+              "text": "Scan",
+              "clipped": false
+            },
+            {
+              "text": "Community",
+              "clipped": false
+            },
+            {
+              "text": "Profile",
+              "clipped": false
+            }
+          ],
+          [
+            {
+              "text": "Home",
+              "clipped": false
+            },
+            {
+              "text": "Diary",
+              "clipped": false
+            },
+            {
+              "text": "Scan",
+              "clipped": false
+            },
+            {
+              "text": "Community",
+              "clipped": false
+            },
+            {
+              "text": "Profile",
+              "clipped": false
+            }
+          ]
+        ],
+        "nav": {
+          "current": [
+            null,
+            null,
+            "page",
+            null,
+            null
+          ],
+          "toast": "Preview dock: Scan",
+          "activeLabel": "Scan"
+        }
+      }
+    },
+    {
+      "name": "Language toggle re-renders to Chinese, updates URL and static text, then returns to English",
+      "pass": true,
+      "detail": {
+        "zh": {
+          "lang": "zh-Hans",
+          "url": "?lang=zh",
+          "title": "Gall Companion — 组件库展示",
+          "htmlLang": "zh-Hans",
+          "toggleText": "EN",
+          "toggleLabel": "Switch showcase language to English",
+          "toggleLang": "en",
+          "focusedToggle": true,
+          "sidebarLabel": "展区",
+          "skipLink": "跳至展示内容",
+          "brandNote": "组件库",
+          "sectionIds": [
+            "foundations",
+            "basic",
+            "composition",
+            "business",
+            "responsive"
+          ],
+          "cardCounts": [
+            9,
+            4,
+            8,
+            9,
+            1
+          ],
+          "toasterCount": 1
+        },
+        "en": {
+          "lang": "en",
+          "url": "",
+          "title": "Gall Companion — Component Library Showcase",
+          "toggleText": "中文",
+          "heroTitle": "Component library",
+          "focusedToggle": true,
+          "toasterCount": 1
+        },
+        "consoleErrors": []
+      }
+    },
+    {
+      "name": "Font system: SF Pro Text (English), PingFang SC (Chinese), tabular SF Pro Text numbers, no Inter/Manrope webfonts",
+      "pass": true,
+      "detail": {
+        "enInfo": {
+          "lang": "en",
+          "styles": {
+            "heading": {
+              "selector": ".hero__title",
+              "text": "Component library",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "700",
+              "fontVariantNumeric": "normal"
+            },
+            "body": {
+              "selector": ".hero__lead",
+              "text": "A reusable, accessible Gall Companion design sys",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "400",
+              "fontVariantNumeric": "normal"
+            },
+            "button": {
+              "selector": "#basic .gc-button--primary",
+              "text": "Save meal",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "500",
+              "fontVariantNumeric": "normal"
+            },
+            "number": {
+              "selector": "#business .gc-summary__primary-number",
+              "text": "1,240",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "700",
+              "fontVariantNumeric": "tabular-nums"
+            },
+            "specimenEn": {
+              "selector": ".type-sample--heading-md[lang=\"en\"]",
+              "text": "Confirmed intake, calmly shown",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "600",
+              "fontVariantNumeric": "normal"
+            },
+            "specimenZh": {
+              "selector": ".type-sample--heading-md[lang=\"zh-Hans\"]",
+              "text": "平静呈现已确认摄入",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "600",
+              "fontVariantNumeric": "normal"
+            },
+            "tech": {
+              "selector": ".hero__path",
+              "text": "design-system / showcase",
+              "fontFamily": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+              "fontWeight": "400",
+              "fontVariantNumeric": "normal"
+            }
+          },
+          "googleLinks": [
+            "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+          ],
+          "fontResources": [
+            "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+            "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2"
+          ]
+        },
+        "zhInfo": {
+          "lang": "zh-Hans",
+          "styles": {
+            "heading": {
+              "selector": ".hero__title",
+              "text": "组件库",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "700",
+              "fontVariantNumeric": "normal"
+            },
+            "body": {
+              "selector": ".hero__lead",
+              "text": "可复用、可访问的 Gall Companion 设计系统：基础规范、基础控件、组合模式与 Gal",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "400",
+              "fontVariantNumeric": "normal"
+            },
+            "button": {
+              "selector": "#basic .gc-button--primary",
+              "text": "保存餐食",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "500",
+              "fontVariantNumeric": "normal"
+            },
+            "number": {
+              "selector": "#business .gc-summary__primary-number",
+              "text": "1,240",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "700",
+              "fontVariantNumeric": "tabular-nums"
+            },
+            "specimenEn": {
+              "selector": ".type-sample--heading-md[lang=\"en\"]",
+              "text": "Confirmed intake, calmly shown",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "600",
+              "fontVariantNumeric": "normal"
+            },
+            "specimenZh": {
+              "selector": ".type-sample--heading-md[lang=\"zh-Hans\"]",
+              "text": "平静呈现已确认摄入",
+              "fontFamily": "\"SF Pro Text\", -apple-system, \"system-ui\", \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+              "fontWeight": "600",
+              "fontVariantNumeric": "normal"
+            },
+            "tech": {
+              "selector": ".hero__path",
+              "text": "design-system / showcase",
+              "fontFamily": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+              "fontWeight": "400",
+              "fontVariantNumeric": "normal"
+            }
+          },
+          "googleLinks": [
+            "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+          ],
+          "fontResources": [
+            "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+            "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2"
+          ]
+        },
+        "enFonts": {
+          "heading": [
+            {
+              "family": "SF Pro Text",
+              "glyphs": 17,
+              "custom": false
+            }
+          ],
+          "body": [
+            {
+              "family": "SF Pro Text",
+              "glyphs": 193,
+              "custom": false
+            }
+          ],
+          "button": [
+            {
+              "family": "SF Pro Text",
+              "glyphs": 9,
+              "custom": false
+            }
+          ],
+          "number": [
+            {
+              "family": "SF Pro Text",
+              "glyphs": 5,
+              "custom": false
+            }
+          ],
+          "specimenEn": [
+            {
+              "family": "SF Pro Text",
+              "glyphs": 30,
+              "custom": false
+            }
+          ],
+          "specimenZh": [
+            {
+              "family": "PingFang SC",
+              "glyphs": 9,
+              "custom": false
+            }
+          ],
+          "tech": [
+            {
+              "family": "JetBrains Mono",
+              "glyphs": 24,
+              "custom": true
+            }
+          ]
+        },
+        "zhFonts": {
+          "heading": [
+            {
+              "family": "PingFang SC",
+              "glyphs": 3,
+              "custom": false
+            }
+          ],
+          "body": [
+            {
+              "family": "PingFang SC",
+              "glyphs": 51,
+              "custom": false
+            },
+            {
+              "family": "SF Pro Text",
+              "glyphs": 30,
+              "custom": false
+            }
+          ],
+          "button": [
+            {
+              "family": "PingFang SC",
+              "glyphs": 4,
+              "custom": false
+            }
+          ],
+          "number": [
+            {
+              "family": "SF Pro Text",
+              "glyphs": 5,
+              "custom": false
+            }
+          ],
+          "specimenEn": [
+            {
+              "family": "SF Pro Text",
+              "glyphs": 30,
+              "custom": false
+            }
+          ],
+          "specimenZh": [
+            {
+              "family": "PingFang SC",
+              "glyphs": 9,
+              "custom": false
+            }
+          ]
+        },
+        "checks": {
+          "enOk": true,
+          "zhOk": true,
+          "numbersOk": true,
+          "techOk": true,
+          "webfontOk": true
+        },
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    {
+      "name": "Visible focus ring appears on keyboard Tab with 2px focus token",
+      "pass": true,
+      "detail": {
+        "tag": "A",
+        "cls": "skip-link",
+        "text": "Skip to showcase content",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(40, 123, 138)",
+        "outlineOffset": "2px",
+        "skipLinkTransform": "matrix(1, 0, 0, 1, 0, 0)",
+        "skipLinkRect": {
+          "top": 12,
+          "height": 44
+        }
+      }
+    },
+    {
+      "name": "Reduced-motion preference disables animations, transitions and smooth scrolling",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "scrollBehavior": "auto",
+        "cardTransition": "0s",
+        "toggleTransition": "0s",
+        "rangeAccent": "rgb(40, 123, 138)",
+        "probeAnimation": "none",
+        "toastAnimation": "none",
+        "toastTransition": "0s"
+      }
+    },
+    {
+      "name": "No console errors were logged during the entire QA session",
+      "pass": true,
+      "detail": {
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    }
+  ]
+}

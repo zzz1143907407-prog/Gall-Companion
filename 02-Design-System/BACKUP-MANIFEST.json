@@ -1,0 +1,106 @@
+{
+  "project_dir": "/Users/hazel/Projects/Gall-Companion",
+  "backup_dir": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229",
+  "created": "2026-12-29T11:13:04.237002",
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/DESIGN.md",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/DESIGN.md",
+      "bytes": 28143,
+      "sha256": "3aed4cf9775d8443218affa57b0ad8e059fbda90ff14ea28d8571b5e78f568c7",
+      "backup_sha256": "3aed4cf9775d8443218affa57b0ad8e059fbda90ff14ea28d8571b5e78f568c7",
+      "verified": true
+    },
+    {
+      "path": "Component-Usage.md",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/Component-Usage.md",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/Component-Usage.md",
+      "bytes": 71369,
+      "sha256": "3db4b02eaeef9ce384ce40332b5f9e5b34206507740acb57abe8fcd54ab29e89",
+      "backup_sha256": "3db4b02eaeef9ce384ce40332b5f9e5b34206507740acb57abe8fcd54ab29e89",
+      "verified": true
+    },
+    {
+      "path": "design-system/tokens/tokens.css",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/design-system/tokens/tokens.css",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/design-system/tokens/tokens.css",
+      "bytes": 5464,
+      "sha256": "b433f202df44638d612e92ea1471a075b26fb5f8ead8219a667c8d783e75770e",
+      "backup_sha256": "b433f202df44638d612e92ea1471a075b26fb5f8ead8219a667c8d783e75770e",
+      "verified": true
+    },
+    {
+      "path": "design-system/components/button/button.css",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/design-system/components/button/button.css",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/design-system/components/button/button.css",
+      "bytes": 9477,
+      "sha256": "645f0b2f942e72bce620f411b15466bd28ac6c6cae2d491e1c6aac4e7818e24d",
+      "backup_sha256": "645f0b2f942e72bce620f411b15466bd28ac6c6cae2d491e1c6aac4e7818e24d",
+      "verified": true
+    },
+    {
+      "path": "design-system/components/basic/basic.css",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/design-system/components/basic/basic.css",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/design-system/components/basic/basic.css",
+      "bytes": 23589,
+      "sha256": "0e69ab574fd386f65e84380d9c6eb930691072bf4add7d3369a9bcb0553a760a",
+      "backup_sha256": "0e69ab574fd386f65e84380d9c6eb930691072bf4add7d3369a9bcb0553a760a",
+      "verified": true
+    },
+    {
+      "path": "design-system/components/composition/composition.css",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/design-system/components/composition/composition.css",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/design-system/components/composition/composition.css",
+      "bytes": 22224,
+      "sha256": "a87eb43e3f2eab4eec19bdcc12bedf0f93e08b08780952b7d27ac08b8f105023",
+      "backup_sha256": "a87eb43e3f2eab4eec19bdcc12bedf0f93e08b08780952b7d27ac08b8f105023",
+      "verified": true
+    },
+    {
+      "path": "design-system/components/business/business.css",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/design-system/components/business/business.css",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/design-system/components/business/business.css",
+      "bytes": 27888,
+      "sha256": "29a692f7628806c2f6de4f71fae7193c072cba367829b32dfb3c8a3e6cc58ce5",
+      "backup_sha256": "29a692f7628806c2f6de4f71fae7193c072cba367829b32dfb3c8a3e6cc58ce5",
+      "verified": true
+    },
+    {
+      "path": "design-system/components/business/business.js",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/design-system/components/business/business.js",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/design-system/components/business/business.js",
+      "bytes": 52387,
+      "sha256": "1fcea8dc446296e5a86c76f96df8e5674bc616ca2154d78f5713a60a1121568f",
+      "backup_sha256": "1fcea8dc446296e5a86c76f96df8e5674bc616ca2154d78f5713a60a1121568f",
+      "verified": true
+    },
+    {
+      "path": "design-system/showcase/showcase.js",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/design-system/showcase/showcase.js",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/design-system/showcase/showcase.js",
+      "bytes": 105773,
+      "sha256": "7eb726f903db752912e062180f1ddd7386af9cf5bc8c9adbb0453ced13f3a748",
+      "backup_sha256": "7eb726f903db752912e062180f1ddd7386af9cf5bc8c9adbb0453ced13f3a748",
+      "verified": true
+    },
+    {
+      "path": "design-system/showcase/showcase.css",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/design-system/showcase/showcase.css",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/design-system/showcase/showcase.css",
+      "bytes": 42537,
+      "sha256": "280d9c1db8d96fd442364c03085b93e47cd688416bed78f807e0e77986caa903",
+      "backup_sha256": "280d9c1db8d96fd442364c03085b93e47cd688416bed78f807e0e77986caa903",
+      "verified": true
+    },
+    {
+      "path": "design-system/showcase/index.html",
+      "original_path": "/Users/hazel/Projects/Gall-Companion/design-system/showcase/index.html",
+      "backup_path": "/Users/hazel/Projects/Gall-Companion-phase3-backup-20261229/design-system/showcase/index.html",
+      "bytes": 354424,
+      "sha256": "7d975d24d7ee0e17057b1d73b3d796e877d9cc91ee805a57bb05bf1b22795361",
+      "backup_sha256": "7d975d24d7ee0e17057b1d73b3d796e877d9cc91ee805a57bb05bf1b22795361",
+      "verified": true
+    }
+  ]
+}
